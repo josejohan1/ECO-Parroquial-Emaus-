@@ -406,7 +406,7 @@ body{padding-bottom:64px}
 <div class="card"><h2 class="ch">Otros ingresos (USD)</h2><div id="pb-inc"></div><button type="button" class="sm" id="pb-iadd">Agregar ingreso</button><div class="ms" style="margin-top:8px">Ventas, fondos recaudados, donaciones u otros. Todo se suma a los ingresos del presupuesto.</div></div>
 <div class="card"><h2 class="ch">Gastos (USD)</h2><div id="pb-rows"></div><button type="button" class="sm" id="pb-add">Agregar gasto</button></div>
 <div class="card" id="pb-res"></div>
-<div><button type="button" class="act alt" id="pb-copy" style="margin-right:8px">Copiar presupuesto</button><button type="button" class="act" id="pb-pdf" style="margin-right:8px">Descargar PDF</button><button type="button" class="sm dng" id="pb-reset">Restablecer ejemplo</button></div>
+<div><button type="button" class="act alt" id="pb-copy" style="margin-right:8px">Copiar presupuesto</button><button type="button" class="act" id="pb-pdf" style="margin-right:8px">Descargar PDF</button><button type="button" class="sm dng" id="pb-reset">Restablecer presupuesto</button></div>
 <div id="pb-st" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
 <textarea id="pb-tx" readonly style="display:none;width:100%;height:180px;margin-top:8px;font:.8rem system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
 </div>
@@ -1028,8 +1028,8 @@ function pbRender(){pbFields();pbInc();pbRows();pbRes()}
 [['pb-cam','cam',1],['pb-ser','ser',1],['pb-cc','cc',0],['pb-cs','cs',0]].forEach(function(x){$(x[0]).addEventListener('input',function(){var v=Math.max(0,num(this.value));PB[x[1]]=x[2]?Math.floor(v):v;PB.example=false;pbSave();pbRes()})});
 $('pb-iadd').addEventListener('click',function(){PB.inc.push({id:uid(),cat:'Ventas',amt:0});PB.example=false;pbSave();pbInc();pbRes();var i=$('pb-inc').querySelectorAll('input');i[i.length-1].focus()});
 $('pb-add').addEventListener('click',function(){PB.rows.push({id:uid(),name:'Nuevo gasto',amt:0,mode:'tot'});PB.example=false;pbSave();pbRows();pbRes();var i=$('pb-rows').querySelectorAll('input[type=text]');i[i.length-1].focus();i[i.length-1].select()});
-$('pb-reset').addEventListener('click',function(){var b=this;if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='¿Seguro? Toca otra vez';return}
-b.removeAttribute('data-armed');b.textContent='Restablecer ejemplo';PB=pbDefault();pbSave();pbRender();$('pb-st').textContent='Se restablecieron los valores de ejemplo.'});
+$('pb-reset').addEventListener('click',function(){var b=this;if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='¿Seguro? Toca otra vez';$('pb-st').textContent='Se descargará una copia en PDF y luego se borrarán los datos del presupuesto.';setTimeout(function(){if(b.getAttribute('data-armed')==='1'){b.removeAttribute('data-armed');b.textContent='Restablecer presupuesto';$('pb-st').textContent=''}},6000);return}
+b.removeAttribute('data-armed');b.textContent='Restablecer presupuesto';try{$('pb-pdf').click()}catch(e){}PB={inc:[],cam:0,ser:0,cc:0,cs:0,example:false,rows:[]};pbSave();pbRender();$('pb-st').textContent='Presupuesto restablecido a 0. Se descargó una copia en PDF con la última versión.'});
 $('pb-pdf').addEventListener('click',function(){var c=pbCalc(),R=window.ECO_PDF,ok=c.res>=0,ex=[];
 var ir=[['Contribución de caminantes',String(PB.cam),money(PB.cc),money(PB.cam*PB.cc)],['Contribución de servidores',String(PB.ser),money(PB.cs),money(PB.ser*PB.cs)]];
 PB.inc.forEach(function(q){ir.push([q.cat,'','',money(q.amt)])});ir.push({cells:['Total de ingresos','','',money(c.inc)],bold:true,fill:R.OKBG,noZebra:true});
