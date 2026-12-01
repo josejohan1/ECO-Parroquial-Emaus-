@@ -207,7 +207,7 @@ body.locked>*:not(#login):not(script):not(style){display:none!important}
 .lgc{width:100%;max-width:380px}.lgh{text-align:center;margin-bottom:16px}.lgh b{display:block;font:700 2rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1em;color:var(--a)}.lgh span{font:.82rem/1.4 system-ui,sans-serif;color:var(--muted)}
 .acct{border-top:1px solid var(--line);margin:12px 16px 0;padding-top:12px;font:.85rem system-ui,sans-serif}.acct b{display:block}.acct span{display:block;color:var(--muted);margin-bottom:8px}
 #ctoast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--text);color:var(--bg);font:.9rem system-ui,sans-serif;padding:12px 14px;border-radius:12px;z-index:50;text-align:center}
-body[data-role]:not([data-role="admin"]) #bsave,body[data-role]:not([data-role="admin"]) #bnew,body[data-role]:not([data-role="admin"]) #saved [data-op="del"]{display:none!important}
+body[data-role]:not([data-role="admin"]):not([data-role="coordinador"]) #bsave,body[data-role]:not([data-role="admin"]):not([data-role="coordinador"]) #bnew,body[data-role]:not([data-role="admin"]):not([data-role="coordinador"]) #saved [data-op="del"]{display:none!important}
 body[data-rod] #v-directorio button,body[data-rod] #v-directorio input{display:none!important}
 /* ===== Escritorio: menú lateral fijo y contenido más ancho (≥1000px) ===== */
 @media (min-width:1000px){
@@ -888,7 +888,7 @@ b.removeAttribute('data-armed');b.textContent='Borrar ejemplos';filt=null;render
 var CATS=['Retiro','Reuniones','Formación','Donaciones','Materiales','Otros'];
 /* Rol del usuario. Sin login todos son administrador; con Firebase aquí se leerá el rol real. */
 var CLOUD=!!(window.ECO_FIREBASE&&window.ECO_FIREBASE.apiKey&&window.ECO_FIREBASE.projectId);
-var ROLE=CLOUD?'none':'admin';function isAdmin(){return ROLE==='admin'}
+var ROLE=CLOUD?'none':'admin';function isAdmin(){return ROLE==='admin'||ROLE==='coordinador'}
 var TSS={r:{opening:0,folder:'',moves:[]},h:{opening:0,folder:'',moves:[]}},TK='r',TS=TSS.r,tfilt='all',ttab='m',TKEY={r:'eco:tes',h:'eco:tes-h'};
 function money(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD'})}
 function num(v){var x=parseFloat(v);return isFinite(x)?x:0}
@@ -1316,13 +1316,13 @@ var FB=null,AUTH=null,DB=null,ME=null,UNSUB=[];
 var SYNCK=['eco:dir','eco:miembros','eco:reuniones','eco:tes','eco:tes-h','eco:presu','eco:acts','eco:contactos','eco:cal-url','emaus:retiros'];
 var ROLES={admin:'Administrador',coordinador:'Coordinador',secretario:'Secretario',tesorero_retiro:'Tesorero del retiro',tesorero_hermandad:'Tesorero de la hermandad',miembro:'Miembro'};
 var ALLREAD=['eco:dir','eco:acts','emaus:retiros','eco:cal-url'];
-function writable(r,k){if(r==='admin')return true;var W={secretario:['eco:miembros','eco:reuniones'],tesorero_retiro:['eco:tes','eco:presu'],coordinador:['eco:tes','eco:presu'],tesorero_hermandad:['eco:tes-h']}[r];return !!W&&W.indexOf(k)>=0}
-function readable(r,k){if(r==='admin'||ALLREAD.indexOf(k)>=0)return true;if(k==='eco:contactos')return r!=='miembro'&&r!=='none';return writable(r,k)}
+function writable(r,k){if(r==='admin'||r==='coordinador')return true;var W={secretario:['eco:miembros','eco:reuniones'],tesorero_retiro:['eco:tes','eco:presu'],tesorero_hermandad:['eco:tes-h']}[r];return !!W&&W.indexOf(k)>=0}
+function readable(r,k){if(r==='admin'||r==='coordinador'||ALLREAD.indexOf(k)>=0)return true;if(k==='eco:contactos')return r!=='miembro'&&r!=='none';return writable(r,k)}
 function canWriteKey(k){return writable(ROLE,k)}
 function canSee(v){if(v==='usuarios')return CLOUD&&ROLE==='admin';if(!CLOUD)return true;var r=ROLE;if(r==='none')return v==='inicio';
 if(v==='inicio'||v==='calendario'||v==='general'||v==='directorio')return true;
-if(v==='miembros')return r==='admin'||r==='secretario';
-if(v==='tesoreria')return r==='admin'||r==='tesorero_retiro'||r==='coordinador';if(v==='hermandad')return r==='admin'||r==='tesorero_hermandad';
+if(v==='miembros')return r==='admin'||r==='coordinador'||r==='secretario';
+if(v==='tesoreria')return r==='admin'||r==='tesorero_retiro'||r==='coordinador';if(v==='hermandad')return r==='admin'||r==='tesorero_hermandad'||r==='coordinador';
 if(v==='contactos')return r!=='miembro';return false}
 window.ECO_CAN=canSee;
 function toast(x){var t=$('ctoast');t.textContent=x;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},6000)}
@@ -1336,7 +1336,7 @@ function applyRemote(k,v){Store.setq(k,v);try{REFRESH[k]()}catch(e){}}
 function subscribe(){UNSUB.forEach(function(f){try{f()}catch(e){}});UNSUB=[];
 SYNCK.forEach(function(k){if(!readable(ROLE,k))return;UNSUB.push(DB.collection('datos').doc(docId(k)).onSnapshot(function(s){if(s.metadata&&s.metadata.hasPendingWrites)return;if(!s.exists)return;var v;try{v=JSON.parse(s.data().v)}catch(e){return}applyRemote(k,v)},function(){}))})}
 function wipeLocal(){SYNCK.forEach(function(k){Store.clear(k)})}
-function setRoleUI(){document.body.setAttribute('data-role',ROLE);if(ROLE==='admin')document.body.removeAttribute('data-rod');else document.body.setAttribute('data-rod','1');
+function setRoleUI(){document.body.setAttribute('data-role',ROLE);if(isAdmin())document.body.removeAttribute('data-rod');else document.body.setAttribute('data-rod','1');
 document.querySelectorAll('#drawer a[data-v],#tabs a[data-v]').forEach(function(a){a.hidden=!canSee(a.getAttribute('data-v'))});
 document.querySelectorAll('.tile').forEach(function(a){var v=(a.getAttribute('href')||'').replace('#','');a.hidden=!canSee(v)});
 var ac=$('acct');ac.hidden=!CLOUD||!ME;if(ME){$('acctn').textContent=ME.nombre||ME.email;$('acctr').textContent=ROLES[ROLE]||''}}
