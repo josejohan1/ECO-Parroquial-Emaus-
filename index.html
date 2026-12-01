@@ -861,7 +861,7 @@ card.appendChild(el('h3',{text:'Visitantes (no son miembros)',style:'font:700 1r
 var vl=el('datalist',{id:'mf-vl'});visAgg().forEach(function(v){vl.appendChild(el('option',{value:v.name}))});card.appendChild(vl);
 var vi=el('input',{type:'text',id:'mf-vn',placeholder:'Nombre del visitante',maxlength:'80',autocomplete:'off',list:'mf-vl'}),vb=el('button',{type:'button',cls:'sm',text:'Agregar visitante',style:'margin:0'}),vbox=el('div',{id:'mf-vb'});
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'mf-vn',text:'Nombre'}),vi]));card.appendChild(vb);card.appendChild(vbox);
-function drawV(){vbox.textContent='';vis.forEach(function(n,i){var q=el('button',{type:'button',cls:'sm',text:'Quitar',style:'margin:0'});q.setAttribute('aria-label','Quitar a '+n);q.addEventListener('click',function(){vis.splice(i,1);drawV();cnt()});vbox.appendChild(el('div',{style:'display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font:1rem system-ui,sans-serif'},[el('span',{text:n,style:'min-width:0;overflow-wrap:anywhere'}),q]))})}
+function drawV(){vbox.textContent='';vis.forEach(function(n,i){var q=el('button',{type:'button',cls:'sm',text:'Eliminar',style:'margin:0'});q.setAttribute('aria-label','Eliminar a '+n);q.addEventListener('click',function(){if(q.getAttribute('data-armed')!=='1'){q.setAttribute('data-armed','1');q.textContent='¿Seguro?';setTimeout(function(){q.removeAttribute('data-armed');q.textContent='Eliminar'},4000);return}vis.splice(i,1);drawV();cnt()});vbox.appendChild(el('div',{style:'display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font:1rem system-ui,sans-serif'},[el('span',{text:n,style:'min-width:0;overflow-wrap:anywhere'}),q]))})}
 function addV(){var n=vi.value.trim();if(!n)return;if(vis.some(function(x){return x.toLowerCase()===n.toLowerCase()})){vi.value='';return}vis.push(n);vi.value='';drawV();cnt();vi.focus()}
 vb.addEventListener('click',addV);vi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addV()}});
 card.appendChild(el('div',{id:'mf-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
@@ -1004,12 +1004,12 @@ PB.rows.forEach(function(r,i){var row=el('div',{cls:'pr'});
 var n=el('input',{type:'text',value:r.name,maxlength:'60','aria-label':'Nombre del gasto '+(i+1),autocomplete:'off'});
 var a=el('input',{type:'number',value:String(r.amt),inputmode:'decimal',min:'0',step:'0.01','aria-label':'Monto de '+r.name});
 var m=el('select',{'aria-label':'Cómo se cobra '+r.name},[el('option',{value:'tot',text:'Total'}),el('option',{value:'pp',text:'Por persona'})]);m.value=r.mode;
-var x=el('button',{type:'button',cls:'sm dng',text:'Quitar',style:'margin:0'});x.setAttribute('aria-label','Quitar '+r.name);
+var x=el('button',{type:'button',cls:'sm dng',text:'Eliminar',style:'margin:0'});x.setAttribute('aria-label','Eliminar '+r.name);
 [n,a,m].forEach(function(e){e.style.cssText='box-sizing:border-box;min-width:0;width:100%;font:1rem system-ui,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)'});
 n.addEventListener('input',function(){r.name=n.value;PB.example=false;pbSave()});
 a.addEventListener('input',function(){r.amt=Math.max(0,num(a.value));PB.example=false;pbSave();pbRes()});
 m.addEventListener('change',function(){r.mode=m.value;PB.example=false;pbSave();pbRes()});
-x.addEventListener('click',function(){PB.rows=PB.rows.filter(function(q){return q!==r});PB.example=false;pbSave();pbRows();pbRes()});
+x.addEventListener('click',function(){if(x.getAttribute('data-armed')!=='1'){x.setAttribute('data-armed','1');x.textContent='¿Seguro?';setTimeout(function(){x.removeAttribute('data-armed');x.textContent='Eliminar'},4000);return}PB.rows=PB.rows.filter(function(q){return q!==r});PB.example=false;pbSave();pbRows();pbRes()});
 row.appendChild(n);row.appendChild(el('div',{cls:'g3'},[a,m,x]));box.appendChild(row)});
 if(!PB.rows.length)box.appendChild(el('div',{cls:'days',text:'No hay gastos. Toca "Agregar gasto".'}))}
 function pbFields(){$('pb-cam').value=PB.cam;$('pb-ser').value=PB.ser;$('pb-cc').value=PB.cc;$('pb-cs').value=PB.cs}
@@ -1017,11 +1017,11 @@ function pbInc(){var box=$('pb-inc');box.textContent='';
 PB.inc.forEach(function(q){var row=el('div',{cls:'pr'});
 var k=el('select',{'aria-label':'Categoría del ingreso'},ICATS.map(function(c){return el('option',{value:c,text:c})}));k.value=q.cat;
 var a=el('input',{type:'number',value:q.amt?String(q.amt):'',inputmode:'decimal',min:'0',step:'0.01',placeholder:'0.00','aria-label':'Monto de '+q.cat});
-var x=el('button',{type:'button',cls:'sm dng',text:'Quitar',style:'margin:0'});x.setAttribute('aria-label','Quitar ingreso de '+q.cat);
+var x=el('button',{type:'button',cls:'sm dng',text:'Eliminar',style:'margin:0'});x.setAttribute('aria-label','Eliminar ingreso de '+q.cat);
 [k,a].forEach(function(e){e.style.cssText='box-sizing:border-box;min-width:0;width:100%;font:1rem system-ui,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)'});
 k.addEventListener('change',function(){q.cat=k.value;PB.example=false;pbSave();pbRes()});
 a.addEventListener('input',function(){q.amt=Math.max(0,num(a.value));PB.example=false;pbSave();pbRes()});
-x.addEventListener('click',function(){PB.inc=PB.inc.filter(function(z){return z!==q});PB.example=false;pbSave();pbInc();pbRes()});
+x.addEventListener('click',function(){if(x.getAttribute('data-armed')!=='1'){x.setAttribute('data-armed','1');x.textContent='¿Seguro?';setTimeout(function(){x.removeAttribute('data-armed');x.textContent='Eliminar'},4000);return}PB.inc=PB.inc.filter(function(z){return z!==q});PB.example=false;pbSave();pbInc();pbRes()});
 row.appendChild(el('div',{cls:'g3',style:'grid-template-columns:1.6fr 1fr auto'},[k,a,x]));box.appendChild(row)});
 if(!PB.inc.length)box.appendChild(el('div',{cls:'days',text:'Aún no hay otros ingresos. Toca "Agregar ingreso".'}))}
 function pbRender(){pbFields();pbInc();pbRows();pbRes()}
@@ -1370,7 +1370,7 @@ USERS.forEach(function(u){var row=el('div',{cls:'mrow'});row.appendChild(el('div
 if(ME&&u.uid===ME.uid){row.appendChild(el('div',{cls:'ms',text:'Esta eres tú.'}))}else{
 var sel=el('select',{'aria-label':'Rol de '+(u.nombre||u.email),style:'font:1rem system-ui,sans-serif;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)'});Object.keys(ROLES).forEach(function(r){sel.appendChild(el('option',{value:r,text:ROLES[r]}))});sel.value=u.rol;
 sel.addEventListener('change',function(){DB.collection('usuarios').doc(u.uid).update({rol:sel.value}).then(function(){toast('Rol actualizado.')}).catch(function(x){toast(authErr(x))})});
-var rm=el('button',{type:'button',cls:'sm dng',text:'Quitar acceso',style:'margin:0'});rm.addEventListener('click',function(){if(rm.getAttribute('data-armed')!=='1'){rm.setAttribute('data-armed','1');rm.textContent='¿Seguro? Toca otra vez';return}DB.collection('usuarios').doc(u.uid).delete().then(function(){toast('Acceso quitado.')}).catch(function(x){toast(authErr(x))})});
+var rm=el('button',{type:'button',cls:'sm dng',text:'Eliminar acceso',style:'margin:0'});rm.addEventListener('click',function(){if(rm.getAttribute('data-armed')!=='1'){rm.setAttribute('data-armed','1');rm.textContent='¿Seguro? Toca otra vez';return}DB.collection('usuarios').doc(u.uid).delete().then(function(){toast('Acceso eliminado.')}).catch(function(x){toast(authErr(x))})});
 row.appendChild(el('div',{cls:'clinks'},[sel,rm]))}
 box.appendChild(row)})}
 $('uadd').addEventListener('click',function(){var n=$('un').value.trim(),em=$('ue').value.trim(),pw=$('up').value,r=$('ur').value,m=$('umsg');
