@@ -386,8 +386,7 @@ body{padding-bottom:64px}
 </div>
 <details class="card" id="tper"><summary id="tpersum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Filtrar por fechas</summary><div class="g2" style="margin-top:10px"><div class="fld" style="margin:0"><label for="tfrom">Desde</label><input type="date" id="tfrom"></div><div class="fld" style="margin:0"><label for="tto">Hasta</label><input type="date" id="tto"></div></div><div class="ms" style="margin-top:6px">Déjalo vacío para ver todo el historial.</div><button type="button" class="sm" id="tclr" style="margin-top:8px">Quitar filtro</button></details>
 <div class="stats4" id="tstats"></div>
-<details class="card" id="tact" open><summary id="tactsum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Movimientos por actividad</summary><div id="tactb" style="margin-top:8px"></div></details>
-<div class="mact"><button type="button" class="act" id="tadd">Agregar movimiento</button><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tpdf">Descargar PDF</button></div>
+<div class="mact"><button type="button" class="act" id="tadd">Registrar ingreso o gasto</button><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tpdf">Descargar PDF</button></div>
 <div class="seg" role="group" aria-label="Filtrar"><button type="button" id="tfa" aria-pressed="true">Todos</button><button type="button" id="tfi" aria-pressed="false">Ingresos</button><button type="button" id="tfe" aria-pressed="false">Gastos</button></div>
 <div class="card"><div id="tlist"></div><div id="tst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
 <textarea id="ttx" readonly style="display:none;width:100%;height:160px;margin-top:8px;font:.8rem system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea></div>
@@ -900,7 +899,7 @@ function tsave(){Store.set(TKEY[TK],TS)}
 function tseed(){if(CLOUD||Store.get('eco:tes-seeded',false))return;var t=today();TS=TSS.r;TK='r';
 [['in',-24,'Donación de la parroquia',300,'Donaciones'],['in',-17,'Ofrenda de la reunión',120,'Reuniones'],['out',-10,'Impresión de materiales',35,'Materiales'],['out',-3,'Refrigerio de la reunión de formación',80,'Reuniones']].forEach(function(x,i){
 TS.moves.push({id:'ext'+i,type:x[0],date:iso(addD(t,x[1])),concept:x[2]+' (ejemplo)',amount:x[3],cat:x[4],by:'',receipt:'',example:true})});tsave();Store.set('eco:tes-seeded',true)}
-function tswitch(k){TK=k;TS=TSS[k];tfilt='all';tfilterBtns();$('tfrom').value='';$('tto').value='';tcat='';
+function tswitch(k){TK=k;TS=TSS[k];tfilt='all';tfilterBtns();$('tfrom').value='';$('tto').value='';
 $('th1').textContent=k==='r'?'Tesorería del retiro':'Tesorería de la hermandad';$('tsub').textContent=k==='r'?'Movimientos, saldo, recibos y presupuesto del retiro':'Ingresos y gastos generales de la hermandad';
 $('ttp').hidden=k!=='r';ttabs('m');tshow('main');tmsg('');renderT()}
 function tsync(){var h=(location.hash||'').replace('#','');if(h==='tesoreria'&&TK!=='r')tswitch('r');else if(h==='hermandad'&&TK!=='h')tswitch('h')}
@@ -911,7 +910,7 @@ function tinRange(m){var from=$('tfrom').value,to=$('tto').value;return(!from||m
 function tmsg(x){$('tst').textContent=x||''}
 function validUrl(u){return /^https:\/\/[^\s]+$/.test(u)}
 function folderId(u){var m=/\/folders\/([\w-]+)/.exec(u||'')||/[?&]id=([\w-]+)/.exec(u||'');return m?m[1]:''}
-var tcat='';function upRoleOk(){return isAdmin()||(TK==='r'&&ROLE==='tesorero_retiro')||(TK==='h'&&ROLE==='tesorero_hermandad')}
+function upRoleOk(){return isAdmin()||(TK==='r'&&ROLE==='tesorero_retiro')||(TK==='h'&&ROLE==='tesorero_hermandad')}
 function upReady(){return CLOUD&&!!FB&&!!ME&&upRoleOk()}
 function loadStorage(cb,er){if(FB.storage)return cb();var s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js';s.onload=cb;s.onerror=function(){er(new Error('No se pudo cargar el servicio de archivos. Revisa tu conexión.'))};document.head.appendChild(s)}
 function upCompress(f){return new Promise(function(ok,no){
@@ -937,34 +936,28 @@ function renderFolder(){renderUp()}
 function tper(){var f=$('tfrom').value,t=$('tto').value;$('tpersum').textContent=(f||t)?'Filtrando: '+(f?fd(pd(f)):'inicio')+' a '+(t?fd(pd(t)):'hoy'):'Filtrar por fechas'}
 function renderTStats(){tper();var c=tcalc(),box=$('tstats');box.textContent='';
 [['Saldo inicial del periodo',c.ini],['Ingresos',c.inc],['Gastos',c.exp],['Saldo final',c.fin]].forEach(function(x){box.appendChild(el('div',{cls:'kp'+(x[0]==='Saldo final'?' fin'+(x[1]<0?' neg':''):''),title:x[0]==='Saldo final'?'Dinero que queda':''},[el('b',{text:money(x[1])}),el('span',{text:x[0]==='Saldo final'?'Saldo final · dinero que queda':x[0]})]))})}
-function renderTAct(){var b=$('tactb');b.textContent='';var a={};TS.moves.filter(tinRange).forEach(function(m){var k=m.cat||'Sin actividad';a[k]=a[k]||{i:0,e:0,n:0};a[k].n++;if(m.type==='in')a[k].i+=m.amount;else a[k].e+=m.amount});var ks=Object.keys(a).sort();$('tact').hidden=!ks.length;
-$('tactsum').textContent='Movimientos por actividad'+(tcat?' · filtrando: '+tcat:'');
-if(tcat&&!a[tcat])tcat='';
-ks.forEach(function(k){var x=a[k],on=tcat===k,r=el('button',{type:'button',cls:'sm',style:'display:block;width:100%;text-align:left;margin:0 0 8px;min-height:48px;'+(on?'border-color:var(--b);background:var(--okbg)':''),'aria-pressed':on?'true':'false'},[el('b',{text:k}),el('span',{cls:'ms',text:x.n+(x.n===1?' movimiento':' movimientos')+' · Ingresos '+money(x.i)+' · Gastos '+money(x.e),style:'display:block;margin:2px 0 0'})]);
-r.addEventListener('click',function(){tcat=on?'':k;renderTAct();renderTList()});b.appendChild(r)});
-if(ks.length)b.appendChild(el('div',{cls:'ms',text:tcat?'Toca la actividad otra vez para ver todos los movimientos.':'Toca una actividad para ver solo sus movimientos.'}))}
 function renderTList(){var box=$('tlist');box.textContent='';
-var l=TS.moves.filter(function(m){return tinRange(m)&&(tfilt==='all'||m.type===tfilt)&&(!tcat||(m.cat||'Sin actividad')===tcat)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
-if(!TS.moves.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay movimientos. Toca "Agregar movimiento".'}));return}
+var l=TS.moves.filter(function(m){return tinRange(m)&&(tfilt==='all'||m.type===tfilt)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+if(!TS.moves.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay registros. Toca "Registrar ingreso o gasto".'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay movimientos con ese filtro.'}));return}
 l.forEach(function(m){var row=el('div',{cls:'mrow'}),nm=el('b',{text:m.concept});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
 row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+(m.type==='in'?'p-ok':'p-off'),text:(m.type==='in'?'+':'−')+money(m.amount)})]));
 row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')+(m.by?' · Aprobó: '+m.by:'')}));
 if(m.receipt&&validUrl(m.receipt))row.appendChild(el('div',{cls:'ms'},[el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]));
 var ed=el('button',{type:'button',cls:'sm',text:'Editar'});ed.setAttribute('aria-label','Editar '+m.concept);ed.addEventListener('click',function(){openMove(m.id)});row.appendChild(ed);box.appendChild(row)})}
-function renderT(){renderFolder();renderTStats();renderTAct();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
+function renderT(){renderFolder();renderTStats();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
 function tfilterBtns(){[['tfa','all'],['tfi','in'],['tfe','out']].forEach(function(x){$(x[0]).setAttribute('aria-pressed',tfilt===x[1]?'true':'false')})}
 $('tfa').addEventListener('click',function(){tfilt='all';tfilterBtns();renderTList()});
 $('tfi').addEventListener('click',function(){tfilt='in';tfilterBtns();renderTList()});
 $('tfe').addEventListener('click',function(){tfilt='out';tfilterBtns();renderTList()});
-$('tfrom').addEventListener('change',function(){renderTStats();renderTAct();renderTList()});$('tto').addEventListener('change',function(){renderTStats();renderTAct();renderTList()});
-$('tclr').addEventListener('click',function(){$('tfrom').value='';$('tto').value='';renderTStats();renderTAct();renderTList()});
+$('tfrom').addEventListener('change',function(){renderTStats();renderTList()});$('tto').addEventListener('change',function(){renderTStats();renderTList()});
+$('tclr').addEventListener('click',function(){$('tfrom').value='';$('tto').value='';renderTStats();renderTList()});
 $('tf-opensave').addEventListener('click',function(){TS.opening=num($('tf-open').value);tsave();renderT();tmsg('Saldo inicial guardado.')});
 $('texdel').addEventListener('click',function(){var b=this;if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='¿Seguro? Toca otra vez';return}
 TS.moves=TS.moves.filter(function(m){return !m.example});tsave();b.removeAttribute('data-armed');b.textContent='Borrar ejemplos';renderT();tmsg('Ejemplos borrados.')});
 function tshow(mode){$('tmain').hidden=mode!=='main';$('tform').hidden=mode!=='form';window.scrollTo(0,0)}
 function openMove(id){var m=id?TS.moves.filter(function(x){return x.id===id})[0]:{type:'out',date:iso(today()),concept:'',amount:'',cat:(TK==='r'?'Otros':''),by:'',receipt:''};if(!m)return;
-var box=$('tform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar movimiento':'Agregar movimiento',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
+var box=$('tform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar registro':'Registrar ingreso o gasto',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'});
 var ty=el('select',{id:'tm-t'},[el('option',{value:'in',text:'Ingreso'}),el('option',{value:'out',text:'Gasto'})]);ty.value=m.type;
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-t',text:'Tipo'}),ty]));
@@ -984,12 +977,12 @@ card.appendChild(el('div',{cls:'fld'},[el('label',{text:'Recibo (opcional)'}),rs
 card.appendChild(el('div',{id:'tm-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:4px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
 if(id){var dd=el('button',{type:'button',cls:'sm dng',text:'Eliminar'});dd.addEventListener('click',function(){if(dd.getAttribute('data-armed')!=='1'){dd.setAttribute('data-armed','1');dd.textContent='¿Seguro? Toca otra vez';return}
-TS.moves=TS.moves.filter(function(x){return x.id!==id});tsave();tclose('Movimiento eliminado.')});card.appendChild(dd)}
+TS.moves=TS.moves.filter(function(x){return x.id!==id});tsave();tclose('Registro eliminado.')});card.appendChild(dd)}
 box.appendChild(card);tshow('form');$('tm-c').focus();
 sv.addEventListener('click',function(){var c=$('tm-c').value.trim(),a=num($('tm-a').value),d=$('tm-d').value,r=$('tm-r').value.trim();
 if(!d){$('tm-e').textContent='Elige la fecha.';return}if(TK==='h'&&!$('tm-k').value.trim()){$('tm-e').textContent='Escribe el tipo de gasto o ingreso.';$('tm-k').focus();return}if(!c){$('tm-e').textContent='Escribe el concepto.';$('tm-c').focus();return}if(!(a>0)){$('tm-e').textContent='Escribe un monto mayor que cero.';$('tm-a').focus();return}
 if(r&&!validUrl(r)){$('tm-e').textContent='El enlace debe empezar con https://';return}
-var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('tm-t').value;o.date=d;o.concept=c;o.amount=Math.round(a*100)/100;o.cat=$('tm-k').value.trim();o.by=$('tm-b').value.trim();o.receipt=r;if(!id)TS.moves.push(o);tsave();tclose(id?'Cambios guardados.':'Movimiento agregado.')});
+var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('tm-t').value;o.date=d;o.concept=c;o.amount=Math.round(a*100)/100;o.cat=$('tm-k').value.trim();o.by=$('tm-b').value.trim();o.receipt=r;if(!id)TS.moves.push(o);tsave();tclose(id?'Cambios guardados.':'Registro guardado.')});
 cn.addEventListener('click',function(){tclose('')})}
 function tclose(msg){tshow('main');renderT();tmsg(msg||'')}
 $('tadd').addEventListener('click',function(){openMove(null)});
