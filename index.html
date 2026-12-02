@@ -414,9 +414,7 @@ body{padding-bottom:64px}
 <p class="sub">Sacerdotes, diáconos, charlistas, casas de retiro y más</p>
 <div id="cmain">
 <div class="mact"><button type="button" class="act" id="cadd">Agregar contacto</button></div>
-<div class="card" id="cphone"><h2 class="ch">O traer un contacto de mi teléfono</h2>
-<ol style="margin:0 0 10px;padding-left:22px;font:1rem/1.6 system-ui,sans-serif"><li>Abre la app <b>Contactos</b> de tu teléfono y toca el contacto.</li><li>Toca <b>Compartir</b> y elige <b>vCard (VCF)</b>.</li><li>Toca <b>ECO</b>. Aquí aparece el contacto: elige la categoría y toca <b>Agregar</b>.</li></ol>
-<div class="ms" style="margin:0 0 10px">Al tocar ECO, la app se abre sola en esta pantalla.</div>
+<div class="card" id="cphone"><details><summary style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Ver instrucciones: traer un contacto de mi teléfono</summary><div class="ms" style="margin-top:10px;line-height:1.5">1. Abre la app <b>Contactos</b> de tu teléfono y toca el contacto.<br>2. Toca <b>Compartir</b> y elige <b>vCard (VCF)</b>.<br>3. Toca <b>ECO</b>. Aquí aparece el contacto: elige la categoría y toca <b>Agregar</b>.<br>La app se abre sola en esta pantalla.</div></details>
 <div hidden><div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div><input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none"></div></div>
 <div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
 <div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
@@ -949,7 +947,7 @@ if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay registros con es
 l.forEach(function(m){var row=el('div',{cls:'mrow'}),nm=el('b',{text:m.concept});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
 row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+(m.type==='in'?'p-ok':'p-off'),text:(m.type==='in'?'+':'−')+money(m.amount)})]));
 row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')+(m.by?' · Aprobó: '+m.by:'')}));
-if(m.receipt&&validUrl(m.receipt))row.appendChild(el('div',{cls:'ms'},[el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]));
+if(m.receipt&&validUrl(m.receipt))row.appendChild(el('div',{cls:'ms'},[el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]));else if(noRec(m))row.appendChild(el('div',{cls:'ms',text:'⚠ Sin recibo',style:'color:var(--ot);font-weight:700'}));
 var ed=el('button',{type:'button',cls:'sm',text:'Editar'});ed.setAttribute('aria-label','Editar '+m.concept);ed.addEventListener('click',function(){openMove(m.id)});row.appendChild(ed);box.appendChild(row)})}
 function renderT(){renderFolder();renderTStats();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
 function tfilterBtns(){[['tfa','all'],['tfi','in'],['tfe','out']].forEach(function(x){$(x[0]).setAttribute('aria-pressed',tfilt===x[1]?'true':'false')})}
@@ -992,16 +990,17 @@ var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('
 cn.addEventListener('click',function(){tclose('')})}
 function tclose(msg){tshow('main');renderT();tmsg(msg||'')}
 $('tadd').addEventListener('click',function(){openMove(null)});
+function noRec(m){return m.type==='out'&&!(m.receipt&&validUrl(m.receipt))}
 function tdoc(){var c=tcalc(),R=window.ECO_PDF,from=$('tfrom').value,to=$('tto').value,nm=TK==='r'?'del retiro':'de la hermandad';
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),cat={};
 l.forEach(function(m){var k=m.cat||'Sin actividad';cat[k]=cat[k]||{i:0,e:0};if(m.type==='in')cat[k].i+=m.amount;else cat[k].e+=m.amount});
 var cr=Object.keys(cat).sort().map(function(k){return[k,cat[k].i?money(cat[k].i):'—',cat[k].e?money(cat[k].e):'—']});
 var colr=function(t){return t.charAt(0)==='+'?R.OK:t.charAt(0)==='\u2212'?R.NG:null};
-var mr=l.map(function(m){return[fd(pd(m.date)),m.concept,m.cat||'',m.by||'',(m.type==='in'?'+':'\u2212')+money(m.amount)]});
-var ok=c.fin>=0,bl=[{h:'Resumen del periodo'},{kv:[['Saldo inicial',money(c.ini)],['Ingresos',money(c.inc),R.OK],['Gastos',money(c.exp),R.NG]]},{box:['Saldo final · dinero que queda',money(c.fin),ok?'ok':'bad']}];
+var mr=l.map(function(m){return[fd(pd(m.date)),m.concept,m.cat||'',m.by||'',(m.type==='in'?'+':'\u2212')+money(m.amount),m.type==='in'?'\u2014':(noRec(m)?'SIN RECIBO':'Con recibo')]}),nsr=l.filter(noRec).length;
+var ok=c.fin>=0,bl=[{h:'Resumen del periodo'},{kv:[['Saldo inicial',money(c.ini)],['Ingresos',money(c.inc),R.OK],['Gastos',money(c.exp),R.NG]].concat(nsr?[['Gastos sin recibo',nsr+(nsr===1?' gasto':' gastos'),R.NG]]:[])},{box:['Saldo final · dinero que queda',money(c.fin),ok?'ok':'bad']}];
 if(cr.length)bl.push({h:'Resumen por actividad'},{table:{cols:[{h:'Actividad',w:3},{h:'Ingresos',w:1.4,a:'r'},{h:'Gastos',w:1.4,a:'r'}],rows:cr}});
 bl.push({h:'Movimientos'});
-if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.9},{h:'Concepto',w:3.4},{h:'Actividad',w:1.7},{h:'Aprobó',w:1.6},{h:'Monto',w:1.4,a:'r',b:true,color:colr}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
+if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.7},{h:'Concepto',w:3.1},{h:'Actividad',w:1.6},{h:'Aprobó',w:1.5},{h:'Monto',w:1.4,a:'r',b:true,color:colr},{h:'Recibo',w:1.6,a:'c',b:true,color:function(t){return t==='SIN RECIBO'?R.NG:t==='Con recibo'?R.OK:null}}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
 var doc={title:'Informe de tesorería '+nm,subtitle:'Periodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy'),blocks:bl};
 return{doc:doc,file:'informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf'}}
 $('tpdf').addEventListener('click',function(){var d=tdoc();window.ECO_PDF.make(d.file,d.doc,tmsg)});
@@ -1032,7 +1031,7 @@ zipSave(nm,zipMake(files)).then(function(r){b.disabled=false;if(r==='cancelado')
 $('tcopy').addEventListener('click',function(){var c=tcalc(),from=$('tfrom').value,to=$('tto').value;
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 var t='Informe de tesorería '+(TK==='r'?'del retiro':'de la hermandad')+'\nPeriodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy')+'\nSaldo inicial: '+money(c.ini)+'\nIngresos: '+money(c.inc)+'\nGastos: '+money(c.exp)+'\nSaldo final: '+money(c.fin);
-if(l.length)t+='\n\nMovimientos:\n'+l.map(function(m){return fd(pd(m.date))+' · '+m.concept+' · '+(m.type==='in'?'+':'−')+money(m.amount)+(m.by?' (aprobó: '+m.by+')':'')}).join('\n');
+if(l.length)t+='\n\nMovimientos:\n'+l.map(function(m){return fd(pd(m.date))+' · '+m.concept+' · '+(m.type==='in'?'+':'−')+money(m.amount)+(m.by?' (aprobó: '+m.by+')':'')+(noRec(m)?' [SIN RECIBO]':'')}).join('\n');
 var a=$('ttx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();tmsg('Selecciona el texto y cópialo.')}
 try{navigator.clipboard.writeText(t).then(function(){tmsg('Informe copiado.');a.style.display='none'},fb)}catch(e){fb()}});
 
