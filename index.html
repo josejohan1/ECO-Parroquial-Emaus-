@@ -257,6 +257,13 @@ main>.view{max-width:1120px}
 body{padding-bottom:64px}
 @media (min-width:1000px){.tabs{display:none}body{padding-bottom:0}.qgrid{grid-template-columns:repeat(4,1fr)}.tlist{display:grid;grid-template-columns:repeat(3,1fr)}.hero2{display:flex;align-items:center;gap:24px;padding:22px 26px}.hero2 .logo-h{margin:0;flex:none}.hero2 .logo-h img{max-width:280px}}
 </style>
+<script src="firebase-config.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6feb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ECO">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <section id="login" hidden><div class="card lgc"><div class="lgh"><b>ECO</b><span>Equipo de Coordinación Parroquial<br>Hermandad de Emaús · Parroquia San Miguel Arcángel</span></div>
@@ -1436,5 +1443,6 @@ tinit();ginit();cinit();if(CLOUD)cloudBoot();
 if(!Store.persistent){mst('Este navegador no permite guardar de forma permanente. Los datos se perderán al cerrar la página.')}
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
