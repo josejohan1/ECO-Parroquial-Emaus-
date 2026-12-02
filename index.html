@@ -414,14 +414,10 @@ body{padding-bottom:64px}
 <p class="sub">Sacerdotes, diáconos, charlistas, casas de retiro y más</p>
 <div id="cmain">
 <div class="mact"><button type="button" class="act" id="cadd">Agregar contacto</button></div>
-<div class="card" id="cphone"><h2 class="ch">Traer un contacto de mi teléfono</h2>
+<div class="card" id="cphone"><h2 class="ch">O traer un contacto de mi teléfono</h2>
 <ol style="margin:0 0 10px;padding-left:22px;font:1rem/1.6 system-ui,sans-serif"><li>Abre la app <b>Contactos</b> de tu teléfono y toca el contacto.</li><li>Toca <b>Compartir</b> y elige <b>vCard (VCF)</b>.</li><li>Toca <b>ECO</b>. Aquí aparece el contacto: elige la categoría y toca <b>Agregar</b>.</li></ol>
-<div class="ms" style="margin:0 0 10px">Si la pantalla se queda quieta, espera unos segundos o regresa y vuelve a entrar.</div>
-<details style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">Otras formas (si la anterior no funciona)</summary><div style="margin-top:10px">
-<div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div>
-<input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none">
-<details style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">¿Cómo lo hago en mi teléfono?</summary>
-<div class="ms" style="margin-top:8px"><b>Android, la forma más segura:</b> abre la app Contactos de tu teléfono → toca el contacto → Compartir → elige ECO (con el ícono de la app instalada). Aquí se abrirá la pantalla para escoger la categoría.<br><b>Android (otra forma):</b> toca "Elegir de mis contactos" y toca un contacto de la lista; se agrega de uno en uno.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div></details></div>
+<div class="ms" style="margin:0 0 10px">Al tocar ECO, la app se abre sola en esta pantalla.</div>
+<div hidden><div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div><input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none"></div></div>
 <div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
 <div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
 <div class="card"><div id="clist"></div></div>
@@ -1396,13 +1392,13 @@ fs.forEach(function(f){var r=new FileReader();r.onload=function(){var t=String(r
 if(navigator.contacts&&navigator.contacts.select&&window.ContactsManager){$('cpick').hidden=false;$('cfile').className='act alt';$('cpick').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}
 navigator.contacts.select(['name','tel','email'],{multiple:false}).then(function(r){if(!r||!r.length){cmsg('No elegiste ningún contacto. Toca el contacto para marcarlo (debe verse una palomita) y luego toca “Listo”.');return}cpreview(r.map(function(x){return{name:(x.name||[])[0]||(x.tel||[])[0]||'',phone:(x.tel||[])[0]||'',email:(x.email||[])[0]||''}}))},function(e){cmsg((e&&e.name==='SecurityError')?'Abre la app directamente (no dentro de otra app) para permitir el acceso a tus contactos.':'No se pudo abrir tus contactos. Prueba con "Subir contactos (archivo)".')})})}else{$('cpnote').hidden=false}
 var SHP=/[?&]share=1/.test(location.search);
-function shareIn(){if(!SHP)return;if(!isAdmin()){if(ROLE!=='none'){SHP=false;location.hash='#contactos';setTimeout(function(){cmsg('Solo el administrador o el coordinador pueden agregar contactos.')},250)}return}SHP=false;try{history.replaceState(null,'',location.pathname+'#contactos')}catch(e){}
-function fail(m){location.hash='#contactos';setTimeout(function(){cmsg(m)},300)}
+function shareIn(){if(!SHP)return;if(!isAdmin()){if(ROLE!=='none'){SHP=false;goC();setTimeout(function(){cmsg('Solo el administrador o el coordinador pueden agregar contactos.')},250)}return}SHP=false;function goC(){try{history.replaceState(null,'',location.pathname)}catch(e){}location.hash='#contactos';window.dispatchEvent(new Event('hashchange'))}
+function fail(m){goC();setTimeout(function(){cmsg(m)},300)}
 if(!window.caches){fail('Este navegador no pudo recibir el contacto. Usa "Subir contactos (archivo)".');return}
 caches.open('eco-share').then(function(c){return c.match('shared-contacts').then(function(r){if(!r){fail('ECO se abrió desde Compartir, pero no recibió el archivo del contacto. Usa "Subir contactos (archivo)".');return}
 return r.json().then(function(arr){c.delete('shared-contacts');var all=[];arr.forEach(function(t){try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}});
 if(!arr.length){fail('ECO recibió el aviso de compartir, pero el archivo llegó vacío. Usa "Subir contactos (archivo)".');return}
-location.hash='#contactos';setTimeout(function(){cpreview(all)},300)})})}).catch(function(){fail('No se pudo leer el contacto compartido. Usa "Subir contactos (archivo)".')})}
+goC();setTimeout(function(){cpreview(all)},300)})})}).catch(function(){fail('No se pudo leer el contacto compartido. Usa "Subir contactos (archivo)".')})}
 function cseed(){}
 function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();renderCats();renderContacts()}
 
