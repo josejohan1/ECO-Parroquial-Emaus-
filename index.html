@@ -1364,7 +1364,8 @@ var ph=f[2]||'',em=f[3]||'';if(CT.some(function(c){return cnorm(c.name)===cnorm(
 CT.push({id:uid(),name:f[1],cat:cat,phone:ph,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)?em:'',notes:''});add++});
 if(add)csave();$('cimp').value='';renderCats();renderContacts();cmsg('Importados: '+add+(dup?'. Repetidos omitidos: '+dup:'')+(bad?'. Líneas sin nombre: '+bad:'')+'.')});
 /* Traer contactos del teléfono */
-function vcfParse(t){var out=[];t=t.replace(/\r?\n[ \t]/g,'');t.split(/BEGIN:VCARD/i).slice(1).forEach(function(b){var nm='',ph='',em='';b.split(/\r?\n/).forEach(function(l){var i=l.indexOf(':');if(i<0)return;var k=l.slice(0,i).split(';')[0].toUpperCase().replace(/^ITEM\d+\./,''),v=l.slice(i+1).trim();
+function qpd(v){try{return decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1'))}catch(e){return v}}
+function vcfParse(t){var out=[];t=t.replace(/=\r?\n/g,'').replace(/\r?\n[ \t]/g,'');t.split(/BEGIN:VCARD/i).slice(1).forEach(function(b){var nm='',ph='',em='';b.split(/\r?\n/).forEach(function(l){var i=l.indexOf(':');if(i<0)return;var k=l.slice(0,i).split(';')[0].toUpperCase().replace(/^ITEM\d+\./,''),v=l.slice(i+1).trim();if(/QUOTED-PRINTABLE/i.test(l.slice(0,i)))v=qpd(v);
 if(k==='FN'&&!nm)nm=v;else if(k==='N'&&!nm){var q=v.split(';');nm=((q[3]||'')+' '+(q[1]||'')+' '+(q[2]||'')+' '+(q[0]||'')).replace(/\s+/g,' ').trim()}else if(k==='TEL'&&!ph)ph=v;else if(k==='EMAIL'&&!em)em=v});
 if(nm||ph)out.push({name:nm||ph,phone:ph,email:em})});return out}
 function csvRows(t){var rows=[],r=[],f='',q=false,i,c;t=t.replace(/^﻿/,'');for(i=0;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','||c===';'){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}
@@ -1392,8 +1393,13 @@ fs.forEach(function(f){var r=new FileReader();r.onload=function(){var t=String(r
 if(navigator.contacts&&navigator.contacts.select&&window.ContactsManager){$('cpick').hidden=false;$('cfile').className='act alt';$('cpick').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}
 navigator.contacts.select(['name','tel','email'],{multiple:false}).then(function(r){if(!r||!r.length){cmsg('No elegiste ningún contacto. Toca el contacto para marcarlo (debe verse una palomita) y luego toca “Listo”.');return}cpreview(r.map(function(x){return{name:(x.name||[])[0]||(x.tel||[])[0]||'',phone:(x.tel||[])[0]||'',email:(x.email||[])[0]||''}}))},function(e){cmsg((e&&e.name==='SecurityError')?'Abre la app directamente (no dentro de otra app) para permitir el acceso a tus contactos.':'No se pudo abrir tus contactos. Prueba con "Subir contactos (archivo)".')})})}else{$('cpnote').hidden=false}
 var SHP=/[?&]share=1/.test(location.search);
-function shareIn(){if(!SHP||!isAdmin())return;SHP=false;try{history.replaceState(null,'',location.pathname+'#contactos')}catch(e){}
-if(!window.caches)return;caches.open('eco-share').then(function(c){return c.match('shared-contacts').then(function(r){if(!r)return;return r.json().then(function(arr){c.delete('shared-contacts');var all=[];arr.forEach(function(t){try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}});location.hash='#contactos';setTimeout(function(){cpreview(all)},250)})})}).catch(function(){})}
+function shareIn(){if(!SHP)return;if(!isAdmin()){if(ROLE!=='none'){SHP=false;location.hash='#contactos';setTimeout(function(){cmsg('Solo el administrador o el coordinador pueden agregar contactos.')},250)}return}SHP=false;try{history.replaceState(null,'',location.pathname+'#contactos')}catch(e){}
+function fail(m){location.hash='#contactos';setTimeout(function(){cmsg(m)},300)}
+if(!window.caches){fail('Este navegador no pudo recibir el contacto. Usa "Subir contactos (archivo)".');return}
+caches.open('eco-share').then(function(c){return c.match('shared-contacts').then(function(r){if(!r){fail('ECO se abrió desde Compartir, pero no recibió el archivo del contacto. Usa "Subir contactos (archivo)".');return}
+return r.json().then(function(arr){c.delete('shared-contacts');var all=[];arr.forEach(function(t){try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}});
+if(!arr.length){fail('ECO recibió el aviso de compartir, pero el archivo llegó vacío. Usa "Subir contactos (archivo)".');return}
+location.hash='#contactos';setTimeout(function(){cpreview(all)},300)})})}).catch(function(){fail('No se pudo leer el contacto compartido. Usa "Subir contactos (archivo)".')})}
 function cseed(){}
 function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();renderCats();renderContacts()}
 
