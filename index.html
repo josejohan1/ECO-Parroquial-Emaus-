@@ -382,8 +382,7 @@ body{padding-bottom:64px}
 <div id="tmain">
 <div id="tmov">
 <div class="card" id="tex" hidden><div class="days">Hay movimientos de ejemplo. Bórralos cuando registres los reales.</div><div style="margin-top:8px"><button type="button" class="sm dng" id="texdel">Borrar ejemplos</button></div></div>
-<div class="card"><h2 class="ch">Recibos</h2><div class="ms" style="margin:0 0 8px">Sube una foto o PDF del recibo y queda guardado en la app.</div><div id="tupbox" style="margin-top:10px"></div>
-</div>
+<div class="card"><h2 class="ch">Recibos</h2><div id="trbox"></div><div class="mact" style="margin:10px 0 0"><button type="button" class="act alt" id="tzip">Descargar informe con recibos (ZIP)</button></div><div class="ms" style="margin-top:8px">Para agregar un recibo, toca "Registrar ingreso o gasto" y usa "Tomar foto" o "Elegir archivo". Aquí aparecen todos los recibos guardados del periodo.</div></div>
 <details class="card" id="tper"><summary id="tpersum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Filtrar por fechas</summary><div class="g2" style="margin-top:10px"><div class="fld" style="margin:0"><label for="tfrom">Desde</label><input type="date" id="tfrom"></div><div class="fld" style="margin:0"><label for="tto">Hasta</label><input type="date" id="tto"></div></div><div class="ms" style="margin-top:6px">Déjalo vacío para ver todo el historial.</div><button type="button" class="sm" id="tclr" style="margin-top:8px">Quitar filtro</button></details>
 <div class="stats4" id="tstats"></div>
 <div class="mact"><button type="button" class="act" id="tadd">Registrar ingreso o gasto</button><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tpdf">Descargar PDF</button></div>
@@ -925,14 +924,16 @@ loadStorage(function(){try{var bin=atob(o.data),u=new Uint8Array(bin.length),i;f
 var ref=FB.storage().ref('recibos/'+TK+'/'+nm),t=setTimeout(function(){no(Object.assign(new Error('t'),{name:'AbortError'}))},90000);
 ref.put(new Blob([u],{type:o.mime}),{contentType:o.mime}).then(function(){return ref.getDownloadURL()}).then(function(url){clearTimeout(t);ok(url)},function(e){clearTimeout(t);no(new Error((e&&e.code==='storage/unauthorized')?'No tienes permiso para subir archivos. Revisa las reglas de Storage.':(e&&e.code==='storage/unknown'||e&&e.code==='storage/bucket-not-found')?'Firebase Storage aún no está activado.':'No se pudo subir el archivo.'))})}catch(e){no(new Error('No se pudo procesar el archivo.'))}},no)})})}
 /* Botón "Subir recibo": cb(url) al terminar. */
-function upCtl(cb,hintFn){var wrap=el('div'),inp=el('input',{type:'file',accept:'image/*,application/pdf',style:'display:none'}),b=el('button',{type:'button',cls:'act alt',text:'Subir recibo (foto o PDF)',style:'margin:0'}),st=el('div',{cls:'ms',role:'status',style:'margin-top:6px;min-height:1.2em'});
-b.addEventListener('click',function(){if(!upReady()){st.textContent='Solo el tesorero y los administradores pueden subir recibos, con la sesión iniciada.';return}inp.value='';inp.click()});
-inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;b.disabled=true;st.style.color='';st.textContent='Subiendo… no cierres la app.';
-upSend(f,hintFn?hintFn():'').then(function(u){st.textContent='Recibo subido.';cb(u)},function(e){st.style.color='var(--ot)';st.textContent=(e&&e.name==='AbortError')?'Tardó demasiado. Revisa la conexión e inténtalo otra vez.':((e&&e.message)||'No se pudo subir.')}).then(function(){b.disabled=false})});
-wrap.appendChild(b);wrap.appendChild(inp);wrap.appendChild(st);return wrap}
-function renderUp(){var box=$('tupbox');box.textContent='';if(!upRoleOk())return;
-var last=el('div',{cls:'ms',style:'margin-top:6px'});box.appendChild(upCtl(function(u){last.textContent='';last.appendChild(el('a',{cls:'rlink',href:u,target:'_blank',rel:'noopener noreferrer',text:'Ver el recibo subido'}));last.appendChild(document.createTextNode(' · Para ligarlo a un movimiento, usa Subir recibo dentro del movimiento.'))}));box.appendChild(last)}
-function renderFolder(){renderUp()}
+function upCtl(cb,hintFn){var wrap=el('div'),cam=el('input',{type:'file',accept:'image/*',capture:'environment',style:'display:none'}),fil=el('input',{type:'file',accept:'image/*,application/pdf',style:'display:none'}),row=el('div',{cls:'mact',style:'margin:0'}),b1=el('button',{type:'button',cls:'act alt',text:'Tomar foto',style:'margin:0'}),b2=el('button',{type:'button',cls:'act alt',text:'Elegir archivo o PDF',style:'margin:0'}),st=el('div',{cls:'ms',role:'status',style:'margin-top:6px;min-height:1.2em'});
+function go(inp){if(!upReady()){st.textContent='Solo el tesorero y los administradores pueden subir recibos, con la sesión iniciada.';return}inp.value='';inp.click()}
+function run(inp){var f=inp.files&&inp.files[0];if(!f)return;b1.disabled=b2.disabled=true;st.style.color='';st.textContent='Subiendo… no cierres la app.';
+upSend(f,hintFn?hintFn():'').then(function(u){st.textContent='Recibo subido.';cb(u)},function(e){st.style.color='var(--ot)';st.textContent=(e&&e.name==='AbortError')?'Tardó demasiado. Revisa la conexión e inténtalo otra vez.':((e&&e.message)||'No se pudo subir.')}).then(function(){b1.disabled=b2.disabled=false})}
+b1.addEventListener('click',function(){go(cam)});b2.addEventListener('click',function(){go(fil)});cam.addEventListener('change',function(){run(cam)});fil.addEventListener('change',function(){run(fil)});
+row.appendChild(b1);row.appendChild(b2);wrap.appendChild(row);wrap.appendChild(cam);wrap.appendChild(fil);wrap.appendChild(st);return wrap}
+function recMoves(){return TS.moves.filter(function(m){return m.receipt&&validUrl(m.receipt)&&tinRange(m)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function renderFolder(){var b=$('trbox');b.textContent='';var l=recMoves();$('tzip').hidden=!l.length&&!TS.moves.length;
+b.appendChild(el('div',{cls:'ms',text:l.length?l.length+(l.length===1?' recibo guardado':' recibos guardados'):'Aún no hay recibos guardados en este periodo.',style:'margin:0 0 6px;font-weight:700'}));
+l.forEach(function(m){b.appendChild(el('div',{cls:'rr'},[el('span',{},[el('b',{text:m.concept}),el('span',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'+':'−')+money(m.amount),style:'display:block;margin:0'})]),el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]))})}
 function tper(){var f=$('tfrom').value,t=$('tto').value;$('tpersum').textContent=(f||t)?'Filtrando: '+(f?fd(pd(f)):'inicio')+' a '+(t?fd(pd(t)):'hoy'):'Filtrar por fechas'}
 function renderTStats(){tper();var c=tcalc(),box=$('tstats');box.textContent='';
 [['Saldo inicial del periodo',c.ini],['Ingresos',c.inc],['Gastos',c.exp],['Saldo final',c.fin]].forEach(function(x){box.appendChild(el('div',{cls:'kp'+(x[0]==='Saldo final'?' fin'+(x[1]<0?' neg':''):''),title:x[0]==='Saldo final'?'Dinero que queda':''},[el('b',{text:money(x[1])}),el('span',{text:x[0]==='Saldo final'?'Saldo final · dinero que queda':x[0]})]))})}
@@ -986,7 +987,7 @@ var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('
 cn.addEventListener('click',function(){tclose('')})}
 function tclose(msg){tshow('main');renderT();tmsg(msg||'')}
 $('tadd').addEventListener('click',function(){openMove(null)});
-$('tpdf').addEventListener('click',function(){var c=tcalc(),R=window.ECO_PDF,from=$('tfrom').value,to=$('tto').value,nm=TK==='r'?'del retiro':'de la hermandad';
+function tdoc(){var c=tcalc(),R=window.ECO_PDF,from=$('tfrom').value,to=$('tto').value,nm=TK==='r'?'del retiro':'de la hermandad';
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),cat={};
 l.forEach(function(m){var k=m.cat||'Sin actividad';cat[k]=cat[k]||{i:0,e:0};if(m.type==='in')cat[k].i+=m.amount;else cat[k].e+=m.amount});
 var cr=Object.keys(cat).sort().map(function(k){return[k,cat[k].i?money(cat[k].i):'—',cat[k].e?money(cat[k].e):'—']});
@@ -997,7 +998,32 @@ if(cr.length)bl.push({h:'Resumen por actividad'},{table:{cols:[{h:'Actividad',w:
 bl.push({h:'Movimientos'});
 if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.9},{h:'Concepto',w:3.4},{h:'Actividad',w:1.7},{h:'Aprobó',w:1.6},{h:'Monto',w:1.4,a:'r',b:true,color:colr}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
 var doc={title:'Informe de tesorería '+nm,subtitle:'Periodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy'),blocks:bl};
-R.make('informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf',doc,tmsg)});
+return{doc:doc,file:'informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf'}}
+$('tpdf').addEventListener('click',function(){var d=tdoc();window.ECO_PDF.make(d.file,d.doc,tmsg)});
+
+/* Informe + recibos en un ZIP */
+var CRCT=null;function crc32(u){if(!CRCT){CRCT=[];for(var n=0,c,k;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRCT[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipMake(files){var enc=new TextEncoder(),parts=[],cd=[],off=0,d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+files.forEach(function(f){var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+parts.push(new Uint8Array(h.buffer),nm,f.data);
+var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+sz});
+var cs=0;cd.forEach(function(x){cs+=x.length});var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
+function zipSave(name,blob){var mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),file=null;try{file=new File([blob],name,{type:'application/zip'})}catch(e){}
+function dl(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},8000);return 'ok'}
+try{if(mob&&file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){return navigator.share({files:[file],title:name}).then(function(){return 'ok'},function(e){if(e&&e.name==='AbortError')return 'cancelado';return dl()})}}catch(e){}
+return Promise.resolve(dl())}
+function recExt(t,u){t=(t||'').toLowerCase();if(t.indexOf('pdf')>=0)return'pdf';if(t.indexOf('png')>=0)return'png';if(t.indexOf('webp')>=0)return'webp';if(t.indexOf('jpeg')>=0||t.indexOf('jpg')>=0)return'jpg';return/\.pdf/i.test(u)?'pdf':'jpg'}
+$('tzip').addEventListener('click',function(){var b=this,l=recMoves(),d=tdoc(),R=window.ECO_PDF,files,fail=[],ok=0,i=0,used={};if(b.disabled)return;
+try{files=[{name:'informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf',data:R.build(d.doc)}]}catch(e){tmsg('No se pudo crear el informe.');return}
+b.disabled=true;
+(function next(){if(i>=l.length)return fin();var m=l[i++],n=i;tmsg('Descargando recibos… '+n+' de '+l.length);
+fetch(m.receipt).then(function(r){if(!r.ok)throw new Error('http');return r.blob().then(function(bl){return bl.arrayBuffer().then(function(ab){return{ab:ab,t:bl.type||r.headers.get('content-type')}})})}).then(function(x){var base=m.date+'-'+R.slug(m.concept||'recibo').slice(0,40)+(used[m.date]?'-'+(used[m.date]+1):''),k=base,c=1;while(used[k]){k=base+'-'+(++c)}used[k]=1;used[m.date]=(used[m.date]||0)+1;files.push({name:'recibos/'+k+'.'+recExt(x.t,m.receipt),data:new Uint8Array(x.ab)});ok++},function(){fail.push(m)}).then(next)})();
+function fin(){if(fail.length){var t='No se pudieron descargar estos recibos. Ábrelos con su enlace:\n\n'+fail.map(function(m){return m.date+' · '+m.concept+'\n'+m.receipt}).join('\n\n');files.push({name:'recibos-no-descargados.txt',data:new TextEncoder().encode(t)})}
+var nm='informe-con-recibos-'+(TK==='r'?'retiro':'hermandad')+'-'+iso(today())+'.zip';
+zipSave(nm,zipMake(files)).then(function(r){b.disabled=false;if(r==='cancelado'){tmsg('');return}tmsg('ZIP listo: informe + '+ok+(ok===1?' recibo':' recibos')+(fail.length?'. '+fail.length+' no se pudieron descargar (ver el archivo de texto dentro del ZIP).':'.'))})}});
 $('tcopy').addEventListener('click',function(){var c=tcalc(),from=$('tfrom').value,to=$('tto').value;
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 var t='Informe de tesorería '+(TK==='r'?'del retiro':'de la hermandad')+'\nPeriodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy')+'\nSaldo inicial: '+money(c.ini)+'\nIngresos: '+money(c.inc)+'\nGastos: '+money(c.exp)+'\nSaldo final: '+money(c.fin);
