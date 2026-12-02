@@ -256,6 +256,7 @@ main>.view{max-width:1120px}
 .tabs a[aria-current=page]{color:var(--a)}
 body{padding-bottom:64px}
 @media (min-width:1000px){.tabs{display:none}body{padding-bottom:0}.qgrid{grid-template-columns:repeat(4,1fr)}.tlist{display:grid;grid-template-columns:repeat(3,1fr)}.hero2{display:flex;align-items:center;gap:24px;padding:22px 26px}.hero2 .logo-h{margin:0;flex:none}.hero2 .logo-h img{max-width:280px}}
+.recd{border:1px solid var(--line,#2a3a5c);border-radius:12px;padding:0 12px}.recd summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:24px}.recl{max-height:280px;overflow-y:auto;padding-bottom:8px}
 </style>
 <script src="firebase-config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -377,11 +378,11 @@ body{padding-bottom:64px}
 <p class="foot">Los datos se guardan solo en este dispositivo hasta que conectemos el inicio de sesión. Mientras tanto, usa nombres de prueba.</p>
 </section>
 <section class="view" id="v-tesoreria"><h1 tabindex="-1" id="th1">Tesorería del retiro</h1>
-<p class="sub" id="tsub">Movimientos, saldo, recibos y presupuesto del retiro</p>
-<div class="seg" role="group" aria-label="Ver"><button type="button" id="ttm" aria-pressed="true">Movimientos</button><button type="button" id="ttp" aria-pressed="false">Presupuesto del retiro</button></div>
+<p class="sub" id="tsub">Actividad, saldo, recibos y presupuesto del retiro</p>
+<div class="seg" role="group" aria-label="Ver"><button type="button" id="ttm" aria-pressed="true">Actividad</button><button type="button" id="ttp" aria-pressed="false">Presupuesto del retiro</button></div>
 <div id="tmain">
 <div id="tmov">
-<div class="card" id="tex" hidden><div class="days">Hay movimientos de ejemplo. Bórralos cuando registres los reales.</div><div style="margin-top:8px"><button type="button" class="sm dng" id="texdel">Borrar ejemplos</button></div></div>
+<div class="card" id="tex" hidden><div class="days">Hay registros de ejemplo. Bórralos cuando registres los reales.</div><div style="margin-top:8px"><button type="button" class="sm dng" id="texdel">Borrar ejemplos</button></div></div>
 <div class="card"><h2 class="ch">Recibos</h2><div id="trbox"></div><div class="mact" style="margin:10px 0 0"><button type="button" class="act alt" id="tzip">Descargar informe con recibos (ZIP)</button></div><div class="ms" style="margin-top:8px">Para agregar un recibo, toca "Registrar ingreso o gasto" y usa "Tomar foto" o "Elegir archivo". Aquí aparecen todos los recibos guardados del periodo.</div></div>
 <details class="card" id="tper"><summary id="tpersum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Filtrar por fechas</summary><div class="g2" style="margin-top:10px"><div class="fld" style="margin:0"><label for="tfrom">Desde</label><input type="date" id="tfrom"></div><div class="fld" style="margin:0"><label for="tto">Hasta</label><input type="date" id="tto"></div></div><div class="ms" style="margin-top:6px">Déjalo vacío para ver todo el historial.</div><button type="button" class="sm" id="tclr" style="margin-top:8px">Quitar filtro</button></details>
 <div class="stats4" id="tstats"></div>
@@ -417,7 +418,7 @@ body{padding-bottom:64px}
 <div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div>
 <input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none">
 <details style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">¿Cómo lo hago en mi teléfono?</summary>
-<div class="ms" style="margin-top:8px"><b>Android (Chrome):</b> toca "Elegir de mis contactos", da permiso cuando te lo pida y marca los que quieras.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div>
+<div class="ms" style="margin-top:8px"><b>Android, la forma más segura:</b> abre la app Contactos de tu teléfono → toca el contacto → Compartir → elige ECO (con el ícono de la app instalada). Aquí se abrirá la pantalla para escoger la categoría.<br><b>Android (otra forma):</b> toca "Elegir de mis contactos" y toca un contacto de la lista; se agrega de uno en uno.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div>
 <div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
 <div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
 <div class="card"><div id="clist"></div></div>
@@ -899,7 +900,7 @@ function tseed(){if(CLOUD||Store.get('eco:tes-seeded',false))return;var t=today(
 [['in',-24,'Donación de la parroquia',300,'Donaciones'],['in',-17,'Ofrenda de la reunión',120,'Reuniones'],['out',-10,'Impresión de materiales',35,'Materiales'],['out',-3,'Refrigerio de la reunión de formación',80,'Reuniones']].forEach(function(x,i){
 TS.moves.push({id:'ext'+i,type:x[0],date:iso(addD(t,x[1])),concept:x[2]+' (ejemplo)',amount:x[3],cat:x[4],by:'',receipt:'',example:true})});tsave();Store.set('eco:tes-seeded',true)}
 function tswitch(k){TK=k;TS=TSS[k];tfilt='all';tfilterBtns();$('tfrom').value='';$('tto').value='';
-$('th1').textContent=k==='r'?'Tesorería del retiro':'Tesorería de la hermandad';$('tsub').textContent=k==='r'?'Movimientos, saldo, recibos y presupuesto del retiro':'Ingresos y gastos generales de la hermandad';
+$('th1').textContent=k==='r'?'Tesorería del retiro':'Tesorería de la hermandad';$('tsub').textContent=k==='r'?'Actividad, saldo, recibos y presupuesto del retiro':'Ingresos y gastos generales de la hermandad';
 $('ttp').hidden=k!=='r';ttabs('m');tshow('main');tmsg('');renderT()}
 function tsync(){var h=(location.hash||'').replace('#','');if(h==='tesoreria'&&TK!=='r')tswitch('r');else if(h==='hermandad'&&TK!=='h')tswitch('h')}
 function tcalc(){var from=$('tfrom').value,to=$('tto').value,ini=TS.opening,inc=0,exp=0;
@@ -931,16 +932,21 @@ upSend(f,hintFn?hintFn():'').then(function(u){st.textContent='Recibo subido.';cb
 b1.addEventListener('click',function(){go(cam)});b2.addEventListener('click',function(){go(fil)});cam.addEventListener('change',function(){run(cam)});fil.addEventListener('change',function(){run(fil)});
 row.appendChild(b1);row.appendChild(b2);wrap.appendChild(row);wrap.appendChild(cam);wrap.appendChild(fil);wrap.appendChild(st);return wrap}
 function recMoves(){return TS.moves.filter(function(m){return m.receipt&&validUrl(m.receipt)&&tinRange(m)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+var recOpen=false;
 function renderFolder(){var b=$('trbox');b.textContent='';var l=recMoves();$('tzip').hidden=!l.length&&!TS.moves.length;
-b.appendChild(el('div',{cls:'ms',text:l.length?l.length+(l.length===1?' recibo guardado':' recibos guardados'):'Aún no hay recibos guardados en este periodo.',style:'margin:0 0 6px;font-weight:700'}));
-l.forEach(function(m){b.appendChild(el('div',{cls:'rr'},[el('span',{},[el('b',{text:m.concept}),el('span',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'+':'−')+money(m.amount),style:'display:block;margin:0'})]),el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]))})}
+if(!l.length){b.appendChild(el('div',{cls:'ms',text:'Aún no hay recibos guardados en este periodo.',style:'margin:0'}));return}
+var d=el('details',{cls:'recd'}),sm=el('summary',{text:'Ver recibos ('+l.length+')'});d.appendChild(sm);d.open=recOpen;
+d.addEventListener('toggle',function(){recOpen=d.open});
+var w=el('div',{cls:'recl'});
+l.forEach(function(m){w.appendChild(el('div',{cls:'rr'},[el('span',{},[el('b',{text:m.concept}),el('span',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'+':'−')+money(m.amount),style:'display:block;margin:0'})]),el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]))});
+d.appendChild(w);b.appendChild(d)}
 function tper(){var f=$('tfrom').value,t=$('tto').value;$('tpersum').textContent=(f||t)?'Filtrando: '+(f?fd(pd(f)):'inicio')+' a '+(t?fd(pd(t)):'hoy'):'Filtrar por fechas'}
 function renderTStats(){tper();var c=tcalc(),box=$('tstats');box.textContent='';
 [['Saldo inicial del periodo',c.ini],['Ingresos',c.inc],['Gastos',c.exp],['Saldo final',c.fin]].forEach(function(x){box.appendChild(el('div',{cls:'kp'+(x[0]==='Saldo final'?' fin'+(x[1]<0?' neg':''):''),title:x[0]==='Saldo final'?'Dinero que queda':''},[el('b',{text:money(x[1])}),el('span',{text:x[0]==='Saldo final'?'Saldo final · dinero que queda':x[0]})]))})}
 function renderTList(){var box=$('tlist');box.textContent='';
 var l=TS.moves.filter(function(m){return tinRange(m)&&(tfilt==='all'||m.type===tfilt)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
 if(!TS.moves.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay registros. Toca "Registrar ingreso o gasto".'}));return}
-if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay movimientos con ese filtro.'}));return}
+if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay registros con ese filtro.'}));return}
 l.forEach(function(m){var row=el('div',{cls:'mrow'}),nm=el('b',{text:m.concept});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
 row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+(m.type==='in'?'p-ok':'p-off'),text:(m.type==='in'?'+':'−')+money(m.amount)})]));
 row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')+(m.by?' · Aprobó: '+m.by:'')}));
@@ -1047,8 +1053,6 @@ box.appendChild(g('Ingresos'));box.appendChild(r('Contribuciones',money(c.con)))
 box.appendChild(g('Gastos'));box.appendChild(r('Total de gastos',money(c.exp),'font-size:1.05rem'));
 var ok=c.res>=0,fin=el('div',{cls:'tbox'+(ok?'':' neg'),style:'margin:14px 0 0'},[el('div',{cls:'ms',text:ok?'Superávit (lo que sobra)':'Déficit (lo que falta)',style:'margin:0'}),el('div',{cls:'big',text:money(Math.abs(c.res))})]);
 box.appendChild(fin);
-box.appendChild(r('Costo por persona',money(c.pp),'margin-top:8px'));
-box.appendChild(r('Contribución mínima por caminante para cubrir los gastos',c.be===null?'Sin caminantes':money(c.be)));
 var nt=$('pb-note');nt.textContent=PB.example?'Valores de ejemplo. Cámbialos por los reales; se guardan solos.':'';nt.parentNode.hidden=!PB.example}
 function pbRows(){var box=$('pb-rows');box.textContent='';
 PB.rows.forEach(function(r,i){var row=el('div',{cls:'pr'});
@@ -1091,10 +1095,10 @@ var doc={title:'Presupuesto del retiro',subtitle:'Retiro de Hombres de Emaús ·
 {h:'Ingresos'},{table:{cols:[{h:'Concepto',w:3.2},{h:'Cantidad',w:1,a:'r'},{h:'Monto c/u',w:1.3,a:'r'},{h:'Total',w:1.4,a:'r'}],rows:ir}},
 {h:'Gastos'},{table:{cols:[{h:'Concepto',w:3.2},{h:'Cómo se cobra',w:1.9},{h:'Monto',w:1.2,a:'r'},{h:'Total',w:1.4,a:'r'}],rows:gr}},
 {h:'Resultado'},{box:[ok?'Superávit (lo que sobra)':'Déficit (lo que falta)',money(Math.abs(c.res)),ok?'ok':'bad']},
-{kv:[['Total de ingresos',money(c.inc)],['Total de gastos',money(c.exp)],['Costo por persona',money(c.pp)],['Contribución mínima por caminante para cubrir los gastos',c.be===null?'Sin caminantes':money(c.be)]]}]};
+{kv:[['Total de ingresos',money(c.inc)],['Total de gastos',money(c.exp)]]}]};
 R.make('presupuesto-del-retiro.pdf',doc,function(m){$('pb-st').textContent=m})});
 $('pb-copy').addEventListener('click',function(){var c=pbCalc();
-var t='Presupuesto del retiro\nCaminantes: '+PB.cam+' · Servidores: '+PB.ser+' \nContribución: caminante '+money(PB.cc)+' · servidor '+money(PB.cs)+'\n\nGastos:\n'+PB.rows.map(function(r){return r.name+': '+money(r.amt)+(r.mode==='pp'?' por persona = '+money(r.amt*c.ppl):'')}).join('\n')+'\n\nIngresos:\nContribuciones: '+money(c.con)+PB.inc.map(function(q){return '\n'+q.cat+': '+money(q.amt)}).join('')+'\nTotal de ingresos: '+money(c.inc)+'\nGastos totales: '+money(c.exp)+'\n'+(c.res>=0?'Superávit: ':'Déficit: ')+money(Math.abs(c.res))+'\nCosto por persona: '+money(c.pp)+'\nContribución mínima por caminante: '+(c.be===null?'sin caminantes':money(c.be));
+var t='Presupuesto del retiro\nCaminantes: '+PB.cam+' · Servidores: '+PB.ser+' \nContribución: caminante '+money(PB.cc)+' · servidor '+money(PB.cs)+'\n\nGastos:\n'+PB.rows.map(function(r){return r.name+': '+money(r.amt)+(r.mode==='pp'?' por persona = '+money(r.amt*c.ppl):'')}).join('\n')+'\n\nIngresos:\nContribuciones: '+money(c.con)+PB.inc.map(function(q){return '\n'+q.cat+': '+money(q.amt)}).join('')+'\nTotal de ingresos: '+money(c.inc)+'\nGastos totales: '+money(c.exp)+'\n'+(c.res>=0?'Superávit: ':'Déficit: ')+money(Math.abs(c.res));
 var a=$('pb-tx'),st=$('pb-st');function fb(){a.style.display='block';a.value=t;a.focus();a.select();st.textContent='Selecciona el texto y cópialo.'}
 try{navigator.clipboard.writeText(t).then(function(){st.textContent='Presupuesto copiado.';a.style.display='none'},fb)}catch(e){fb()}});
 function ttabs(t){ttab=t;$('tmov').hidden=t!=='m';$('tpre').hidden=t!=='p';$('ttm').setAttribute('aria-pressed',t==='m'?'true':'false');$('ttp').setAttribute('aria-pressed',t==='p'?'true':'false')}
@@ -1373,19 +1377,23 @@ function cpreview(list){var seen={};list=list.filter(function(c){c.name=String(c
 if(!list.length){cmsg('No se encontraron contactos en ese archivo.');return}
 var box=$('cform');box.textContent='';box.appendChild(el('h2',{text:'Revisa los contactos',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'}),cs=el('select',{id:'cp-c'});CCATS.forEach(function(c){cs.appendChild(el('option',{value:c,text:c}))});cs.value=cfilt&&CCATS.indexOf(cfilt)>=0?cfilt:'Sacerdote';
-card.appendChild(el('div',{cls:'fld'},[el('label',{for:'cp-c',text:'Categoría para todos los contactos que agregues'}),cs]));
-var boxes=[];list.forEach(function(c,i){var dp=cdup(c),cb=el('input',{type:'checkbox',id:'cp'+i,style:'width:22px;height:22px;margin:0 10px 0 0;flex:none'});cb.checked=!dp;cb.disabled=dp;boxes.push(cb);
-card.appendChild(el('label',{for:'cp'+i,style:'display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:44px'},[cb,el('span',{},[el('b',{text:c.name}),el('span',{cls:'ms',text:(c.phone?' · '+c.phone:'')+(dp?' · ya existe':''),style:'display:block;margin:0'})])]))});
+card.appendChild(el('div',{cls:'fld'},[el('label',{for:'cp-c',text:'Categoría (para todos; abajo puedes cambiarla por contacto)'}),cs]));
+var boxes=[],rs=[];cs.addEventListener('change',function(){rs.forEach(function(x){x.value=cs.value})});list.forEach(function(c,i){var dp=cdup(c),cb=el('input',{type:'checkbox',id:'cp'+i,style:'width:22px;height:22px;margin:0 10px 0 0;flex:none'});cb.checked=!dp;cb.disabled=dp;boxes.push(cb);
+var rsel=el('select',{'aria-label':'Categoría de '+c.name,style:'margin:0 0 0 auto;max-width:42%;flex:none'});CCATS.forEach(function(k){rsel.appendChild(el('option',{value:k,text:k}))});rsel.value=cs.value;rs.push(rsel);
+card.appendChild(el('div',{style:'display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);min-height:44px'},[cb,el('label',{for:'cp'+i,style:'flex:1;min-width:0'},[el('b',{text:c.name}),el('span',{cls:'ms',text:(c.phone?c.phone:'')+(c.email?' · '+c.email:'')+(dp?' · ya existe':''),style:'display:block;margin:0;overflow-wrap:anywhere'})]),rsel]))});
 var ct=el('div',{cls:'ms',role:'status',style:'margin-top:8px'});function upd(){var n=boxes.filter(function(b){return b.checked}).length;ct.textContent=n+' seleccionados';sv.textContent='Agregar '+n}
 var sv=el('button',{type:'button',cls:'act',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});
 boxes.forEach(function(b){b.addEventListener('change',upd)});upd();card.appendChild(ct);card.appendChild(sv);card.appendChild(cn);box.appendChild(card);cshow('form');
-sv.addEventListener('click',function(){var n=0;list.forEach(function(c,i){if(boxes[i].checked&&!cdup(c)){CT.push({id:uid(),name:c.name,cat:cs.value,phone:c.phone,email:c.email,notes:''});n++}});if(n)csave();cclose(n?'Contactos agregados: '+n+'.':'No se agregó ninguno.')});
+sv.addEventListener('click',function(){var n=0;list.forEach(function(c,i){if(boxes[i].checked&&!cdup(c)){CT.push({id:uid(),name:c.name,cat:rs[i].value,phone:c.phone,email:c.email,notes:''});n++}});if(n)csave();cclose(n?'Contactos agregados: '+n+'.':'No se agregó ninguno.')});
 cn.addEventListener('click',function(){cclose('')})}
 $('cfile').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}$('cfin').value='';$('cfin').click()});
 $('cfin').addEventListener('change',function(){var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;var all=[],left=fs.length;
 fs.forEach(function(f){var r=new FileReader();r.onload=function(){var t=String(r.result||'');try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}if(--left===0)cpreview(all)};r.onerror=function(){if(--left===0)cpreview(all)};r.readAsText(f)})});
 if(navigator.contacts&&navigator.contacts.select&&window.ContactsManager){$('cpick').hidden=false;$('cfile').className='act alt';$('cpick').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}
-navigator.contacts.select(['name','tel','email'],{multiple:true}).then(function(r){if(!r||!r.length)return;cpreview(r.map(function(x){return{name:(x.name||[])[0]||(x.tel||[])[0]||'',phone:(x.tel||[])[0]||'',email:(x.email||[])[0]||''}}))},function(e){cmsg((e&&e.name==='SecurityError')?'Abre la app directamente (no dentro de otra app) para permitir el acceso a tus contactos.':'No se pudo abrir tus contactos. Prueba con "Subir contactos (archivo)".')})})}else{$('cpnote').hidden=false}
+navigator.contacts.select(['name','tel','email'],{multiple:false}).then(function(r){if(!r||!r.length){cmsg('No elegiste ningún contacto. Toca el contacto para marcarlo (debe verse una palomita) y luego toca “Listo”.');return}cpreview(r.map(function(x){return{name:(x.name||[])[0]||(x.tel||[])[0]||'',phone:(x.tel||[])[0]||'',email:(x.email||[])[0]||''}}))},function(e){cmsg((e&&e.name==='SecurityError')?'Abre la app directamente (no dentro de otra app) para permitir el acceso a tus contactos.':'No se pudo abrir tus contactos. Prueba con "Subir contactos (archivo)".')})})}else{$('cpnote').hidden=false}
+var SHP=/[?&]share=1/.test(location.search);
+function shareIn(){if(!SHP||!isAdmin())return;SHP=false;try{history.replaceState(null,'',location.pathname+'#contactos')}catch(e){}
+if(!window.caches)return;caches.open('eco-share').then(function(c){return c.match('shared-contacts').then(function(r){if(!r)return;return r.json().then(function(arr){c.delete('shared-contacts');var all=[];arr.forEach(function(t){try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}});location.hash='#contactos';setTimeout(function(){cpreview(all)},250)})})}).catch(function(){})}
 function cseed(){}
 function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();renderCats();renderContacts()}
 
@@ -1429,7 +1437,7 @@ if(!u){ME=null;ROLE='none';setRoleUI();showLogin('');return}
 DB.collection('usuarios').doc(u.uid).get().then(function(d){
 var data=d.exists?(d.data()||{}):null;if(!data||!ROLES[data.rol]){ME=u;ROLE='none';setRoleUI();showLogin('Tu cuenta ('+u.email+') todavía no tiene permiso. Pídele al administrador que te dé acceso.',true);return}
 var last=localStorage.getItem('eco:uid');localStorage.setItem('eco:uid',u.uid);if(last&&last!==u.uid){wipeLocal();location.reload();return}
-ME=u;ME.nombre=data.nombre||u.email;ROLE=data.rol;hideLogin();setRoleUI();subscribe();rerenderAll();window.dispatchEvent(new Event('hashchange'));if(ROLE==='admin')usersSub()
+ME=u;ME.nombre=data.nombre||u.email;ROLE=data.rol;hideLogin();setRoleUI();subscribe();rerenderAll();window.dispatchEvent(new Event('hashchange'));shareIn();if(ROLE==='admin')usersSub()
 }).catch(function(e){showLogin('No se pudo verificar tu cuenta ('+((e&&e.code)||'error')+'). Revisa tu conexión.',true)})}
 function cloudBoot(){showLogin('Cargando...');loadSDK(function(){try{FB=window.firebase;FB.initializeApp(window.ECO_FIREBASE);AUTH=FB.auth();DB=FB.firestore();
 var go=function(){try{DB.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}AUTH.onAuthStateChanged(onAuth)};
@@ -1460,7 +1468,7 @@ $('uup').addEventListener('click',function(){var b=this;if(b.getAttribute('data-
 var n=0,jobs=[];SYNCK.forEach(function(k){if(!canWriteKey(k))return;var v;if(k==='emaus:retiros'){try{v=JSON.parse(localStorage.getItem(k)||'null')}catch(e){v=null}}else v=Store.get(k,null);if(v===null||v===undefined)return;n++;jobs.push(DB.collection('datos').doc(docId(k)).set({v:JSON.stringify(v),by:ME.uid,t:FB.firestore.FieldValue.serverTimestamp()}))});
 Promise.all(jobs).then(function(){$('uupm').textContent='Se subieron '+n+' secciones.'}).catch(function(x){$('uupm').textContent=authErr(x)})});
 
-tinit();ginit();cinit();if(CLOUD)cloudBoot();
+tinit();ginit();cinit();if(CLOUD)cloudBoot();else shareIn();
 if(!Store.persistent){mst('Este navegador no permite guardar de forma permanente. Los datos se perderán al cerrar la página.')}
 })();
 </script>

@@ -1,6 +1,8 @@
-var C='emaus-v63',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+var C='emaus-v69',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
-self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.origin!==location.origin)return;
+self.addEventListener('fetch',function(e){var r=e.request,u=new URL(r.url);
+if(r.method==='POST'&&u.origin===location.origin&&u.pathname.slice(-12)==='share-target'){e.respondWith((async function(){try{var fd=await r.formData(),fs=fd.getAll('contacts'),t=[];for(var i=0;i<fs.length;i++){if(fs[i]&&fs[i].text)t.push(await fs[i].text())}var c=await caches.open('eco-share');await c.put('shared-contacts',new Response(JSON.stringify(t)))}catch(x){}return Response.redirect(new URL('index.html?share=1',self.registration.scope).href,303)})());return}
+if(r.method!=='GET')return;if(u.origin!==location.origin)return;
 if(u.pathname.slice(-18)==='firebase-config.js'){e.respondWith(fetch(r).catch(function(){return caches.match(r)}));return}
-e.respondWith(caches.match(r).then(function(x){return x||fetch(r)}))});
+e.respondWith(caches.match(r,{ignoreSearch:u.search==='?share=1'}).then(function(x){return x||fetch(r)}))});
