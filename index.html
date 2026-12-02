@@ -393,7 +393,7 @@ body{padding-bottom:64px}
 <details class="card" style="margin-top:0"><summary style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Saldo inicial</summary>
 <div class="fld" style="margin-top:10px"><label for="tf-open">Saldo con el que empieza el registro</label><input type="number" id="tf-open" inputmode="decimal" step="0.01" placeholder="0.00"></div>
 <button type="button" class="sm" id="tf-opensave">Guardar saldo inicial</button></details>
-<p class="foot">Anota solo montos y conceptos. No escribas números de cuenta ni de tarjeta. Cada gasto lleva el nombre de quien lo aprobó como segundo firmante.</p>
+<p class="foot">Anota solo montos y conceptos. No escribas números de cuenta ni de tarjeta.</p>
 </div>
 <div id="tpre" hidden>
 <div class="card"><div class="days" id="pb-note"></div></div>
@@ -416,13 +416,14 @@ body{padding-bottom:64px}
 <div class="mact"><button type="button" class="act" id="cadd">Agregar contacto</button></div>
 <div class="card" id="cphone"><details><summary style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Ver instrucciones: traer un contacto de mi teléfono</summary><div class="ms" style="margin-top:10px;line-height:1.5">1. Abre la app <b>Contactos</b> de tu teléfono y toca el contacto.<br>2. Toca <b>Compartir</b> y elige <b>vCard (VCF)</b>.<br>3. Toca <b>ECO</b>. Aquí aparece el contacto: elige la categoría y toca <b>Agregar</b>.<br>La app se abre sola en esta pantalla.</div></details>
 <div hidden><div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div><input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none"></div></div>
-<div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
-<div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
-<div class="card"><div id="clist"></div></div>
 <details class="card" id="cimpd"><summary class="gsum">Importar varios contactos (pegar texto)</summary>
 <p class="ms" style="margin:8px 0">Una línea por contacto, con columnas separadas por " | " o por tabulador: Categoría | Nombre | Teléfono | Correo. Puedes copiar las filas de tu hoja de cálculo y pegarlas aquí. La primera línea puede ser el encabezado.</p>
 <textarea id="cimp" rows="6" placeholder="Sacerdote | P. Juan Pérez | (973) 555-0101 | " style="width:100%;font:.85rem system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
 <button type="button" class="sm" id="cimpb" style="margin-left:0">Importar</button></details>
+<div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
+<div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
+<div class="card"><div id="clist"></div></div>
+
 <div id="cst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em"></div>
 <p class="foot">Estos contactos se guardan solo en este dispositivo. No escribas números de cuenta ni de tarjeta.</p>
 </div>
@@ -946,7 +947,7 @@ if(!TS.moves.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay regi
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay registros con ese filtro.'}));return}
 l.forEach(function(m){var row=el('div',{cls:'mrow'}),nm=el('b',{text:m.concept});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
 row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+(m.type==='in'?'p-ok':'p-off'),text:(m.type==='in'?'+':'−')+money(m.amount)})]));
-row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')+(m.by?' · Aprobó: '+m.by:'')}));
+row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')}));
 if(m.receipt&&validUrl(m.receipt))row.appendChild(el('div',{cls:'ms'},[el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]));else if(noRec(m))row.appendChild(el('div',{cls:'ms',text:'⚠ Sin recibo',style:'color:var(--ot);font-weight:700'}));
 var ed=el('button',{type:'button',cls:'sm',text:'Editar'});ed.setAttribute('aria-label','Editar '+m.concept);ed.addEventListener('click',function(){openMove(m.id)});row.appendChild(ed);box.appendChild(row)})}
 function renderT(){renderFolder();renderTStats();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
@@ -971,13 +972,10 @@ card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-a',text:'Monto (USD)'
 var ct,kl='Actividad';if(TK==='r'){ct=el('select',{id:'tm-k'});CATS.forEach(function(c){ct.appendChild(el('option',{value:c,text:c}))});ct.value=m.cat||'Otros'}
 else{kl='Actividad (escribe cuál)';ct=el('input',{type:'text',id:'tm-k',value:m.cat||'',maxlength:'60',list:'tm-kl',placeholder:'Ej.: Alquiler del salón, Ofrenda, Materiales',autocomplete:'off'});var kd=el('datalist',{id:'tm-kl'}),seen={};TS.moves.forEach(function(x){if(x.cat&&!seen[x.cat]){seen[x.cat]=1;kd.appendChild(el('option',{value:x.cat}))}});card.appendChild(kd)}
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-k',text:kl}),ct]));
-var dl=el('datalist',{id:'tm-dl'});var D=dirGet();CARGOS.forEach(function(c){var p=D.p[c.id];if(p&&p.name)dl.appendChild(el('option',{value:p.name}))});
-card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-b',text:'Aprobó (segundo firmante)'}),el('input',{type:'text',id:'tm-b',value:m.by||'',list:'tm-dl',maxlength:'80',autocomplete:'off'}),dl]));
-var rin=el('input',{type:'url',id:'tm-r',value:m.receipt||'',placeholder:'https://drive.google.com/...',autocomplete:'off'}),rs=el('div',{cls:'ms',role:'status',style:'margin:0 0 6px'});
+var rin=el('input',{type:'hidden',id:'tm-r',value:m.receipt||''}),rs=el('div',{cls:'ms',role:'status',style:'margin:0 0 6px'});
 function rshow(){var v=rin.value.trim();rs.textContent=v?'✓ Recibo adjunto.':'Sin recibo adjunto.'}rshow();rin.addEventListener('input',rshow);
 var rup=upCtl(function(u){rin.value=u;rshow()},function(){return $('tm-c').value.trim()});
-var rdet=el('details',{style:'margin-top:8px'},[el('summary',{text:'Ya tengo el enlace de Drive (pegarlo)',style:'font:600 .85rem system-ui,sans-serif;cursor:pointer'}),el('div',{cls:'fld',style:'margin-top:8px'},[el('label',{for:'tm-r',text:'Enlace del recibo'}),rin])]);
-card.appendChild(el('div',{cls:'fld'},[el('label',{text:'Recibo (opcional)'}),rs,rup,rdet]));
+card.appendChild(el('div',{cls:'fld'},[el('label',{text:'Recibo'}),rin,rs,rup]));
 card.appendChild(el('div',{id:'tm-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:4px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
 if(id){var dd=el('button',{type:'button',cls:'sm dng',text:'Eliminar'});dd.addEventListener('click',function(){if(dd.getAttribute('data-armed')!=='1'){dd.setAttribute('data-armed','1');dd.textContent='¿Seguro? Toca otra vez';return}
@@ -986,7 +984,7 @@ box.appendChild(card);tshow('form');$('tm-c').focus();
 sv.addEventListener('click',function(){var c=$('tm-c').value.trim(),a=num($('tm-a').value),d=$('tm-d').value,r=$('tm-r').value.trim();
 if(!d){$('tm-e').textContent='Elige la fecha.';return}if(TK==='h'&&!$('tm-k').value.trim()){$('tm-e').textContent='Escribe el tipo de gasto o ingreso.';$('tm-k').focus();return}if(!c){$('tm-e').textContent='Escribe el concepto.';$('tm-c').focus();return}if(!(a>0)){$('tm-e').textContent='Escribe un monto mayor que cero.';$('tm-a').focus();return}
 if(r&&!validUrl(r)){$('tm-e').textContent='El enlace debe empezar con https://';return}
-var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('tm-t').value;o.date=d;o.concept=c;o.amount=Math.round(a*100)/100;o.cat=$('tm-k').value.trim();o.by=$('tm-b').value.trim();o.receipt=r;if(!id)TS.moves.push(o);tsave();tclose(id?'Cambios guardados.':'Registro guardado.')});
+var o=id?TS.moves.filter(function(x){return x.id===id})[0]:{id:uid()};o.type=$('tm-t').value;o.date=d;o.concept=c;o.amount=Math.round(a*100)/100;o.cat=$('tm-k').value.trim();o.receipt=r;if(!id)TS.moves.push(o);tsave();tclose(id?'Cambios guardados.':'Registro guardado.')});
 cn.addEventListener('click',function(){tclose('')})}
 function tclose(msg){tshow('main');renderT();tmsg(msg||'')}
 $('tadd').addEventListener('click',function(){openMove(null)});
@@ -996,11 +994,11 @@ var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.dat
 l.forEach(function(m){var k=m.cat||'Sin actividad';cat[k]=cat[k]||{i:0,e:0};if(m.type==='in')cat[k].i+=m.amount;else cat[k].e+=m.amount});
 var cr=Object.keys(cat).sort().map(function(k){return[k,cat[k].i?money(cat[k].i):'—',cat[k].e?money(cat[k].e):'—']});
 var colr=function(t){return t.charAt(0)==='+'?R.OK:t.charAt(0)==='\u2212'?R.NG:null};
-var mr=l.map(function(m){return[fd(pd(m.date)),m.concept,m.cat||'',m.by||'',(m.type==='in'?'+':'\u2212')+money(m.amount),m.type==='in'?'\u2014':(noRec(m)?'SIN RECIBO':'Con recibo')]}),nsr=l.filter(noRec).length;
+var mr=l.map(function(m){return[fd(pd(m.date)),m.concept,m.cat||'',(m.type==='in'?'+':'\u2212')+money(m.amount),m.type==='in'?'\u2014':(noRec(m)?'SIN RECIBO':'Con recibo')]}),nsr=l.filter(noRec).length;
 var ok=c.fin>=0,bl=[{h:'Resumen del periodo'},{kv:[['Saldo inicial',money(c.ini)],['Ingresos',money(c.inc),R.OK],['Gastos',money(c.exp),R.NG]].concat(nsr?[['Gastos sin recibo',nsr+(nsr===1?' gasto':' gastos'),R.NG]]:[])},{box:['Saldo final · dinero que queda',money(c.fin),ok?'ok':'bad']}];
 if(cr.length)bl.push({h:'Resumen por actividad'},{table:{cols:[{h:'Actividad',w:3},{h:'Ingresos',w:1.4,a:'r'},{h:'Gastos',w:1.4,a:'r'}],rows:cr}});
 bl.push({h:'Movimientos'});
-if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.7},{h:'Concepto',w:3.1},{h:'Actividad',w:1.6},{h:'Aprobó',w:1.5},{h:'Monto',w:1.4,a:'r',b:true,color:colr},{h:'Recibo',w:1.6,a:'c',b:true,color:function(t){return t==='SIN RECIBO'?R.NG:t==='Con recibo'?R.OK:null}}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
+if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.8},{h:'Concepto',w:3.6},{h:'Actividad',w:2},{h:'Monto',w:1.4,a:'r',b:true,color:colr},{h:'Recibo',w:1.6,a:'c',b:true,color:function(t){return t==='SIN RECIBO'?R.NG:t==='Con recibo'?R.OK:null}}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
 var doc={title:'Informe de tesorería '+nm,subtitle:'Periodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy'),blocks:bl};
 return{doc:doc,file:'informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf'}}
 $('tpdf').addEventListener('click',function(){var d=tdoc();window.ECO_PDF.make(d.file,d.doc,tmsg)});
@@ -1031,7 +1029,7 @@ zipSave(nm,zipMake(files)).then(function(r){b.disabled=false;if(r==='cancelado')
 $('tcopy').addEventListener('click',function(){var c=tcalc(),from=$('tfrom').value,to=$('tto').value;
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 var t='Informe de tesorería '+(TK==='r'?'del retiro':'de la hermandad')+'\nPeriodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy')+'\nSaldo inicial: '+money(c.ini)+'\nIngresos: '+money(c.inc)+'\nGastos: '+money(c.exp)+'\nSaldo final: '+money(c.fin);
-if(l.length)t+='\n\nMovimientos:\n'+l.map(function(m){return fd(pd(m.date))+' · '+m.concept+' · '+(m.type==='in'?'+':'−')+money(m.amount)+(m.by?' (aprobó: '+m.by+')':'')+(noRec(m)?' [SIN RECIBO]':'')}).join('\n');
+if(l.length)t+='\n\nMovimientos:\n'+l.map(function(m){return fd(pd(m.date))+' · '+m.concept+' · '+(m.type==='in'?'+':'−')+money(m.amount)+(noRec(m)?' [SIN RECIBO]':'')}).join('\n');
 var a=$('ttx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();tmsg('Selecciona el texto y cópialo.')}
 try{navigator.clipboard.writeText(t).then(function(){tmsg('Informe copiado.');a.style.display='none'},fb)}catch(e){fb()}});
 
