@@ -257,13 +257,6 @@ main>.view{max-width:1120px}
 body{padding-bottom:64px}
 @media (min-width:1000px){.tabs{display:none}body{padding-bottom:0}.qgrid{grid-template-columns:repeat(4,1fr)}.tlist{display:grid;grid-template-columns:repeat(3,1fr)}.hero2{display:flex;align-items:center;gap:24px;padding:22px 26px}.hero2 .logo-h{margin:0;flex:none}.hero2 .logo-h img{max-width:280px}}
 </style>
-<script src="firebase-config.js"></script>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f6feb">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ECO">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <section id="login" hidden><div class="card lgc"><div class="lgh"><b>ECO</b><span>Equipo de Coordinación Parroquial<br>Hermandad de Emaús · Parroquia San Miguel Arcángel</span></div>
@@ -382,13 +375,11 @@ body{padding-bottom:64px}
 <div id="tmain">
 <div id="tmov">
 <div class="card" id="tex" hidden><div class="days">Hay movimientos de ejemplo. Bórralos cuando registres los reales.</div><div style="margin-top:8px"><button type="button" class="sm dng" id="texdel">Borrar ejemplos</button></div></div>
-<div class="card"><h2 class="ch">Recibos</h2><div id="tfolder"></div>
-<details id="tfdet" style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">Cambiar enlace de la carpeta</summary>
-<div class="fld" style="margin-top:10px"><label for="tf-in">Enlace de la carpeta</label><input type="url" id="tf-in" placeholder="https://drive.google.com/..." autocomplete="off"></div>
-<button type="button" class="sm" id="tf-save">Guardar enlace</button>
-<div class="ms" style="margin-top:8px">Comparte la carpeta en Drive solo con el tesorero y los administradores. No la abras a "cualquiera con el enlace".</div></details></div>
+<div class="card"><h2 class="ch">Recibos</h2><div class="ms" style="margin:0 0 8px">Sube una foto o PDF del recibo y queda guardado en la app.</div><div id="tupbox" style="margin-top:10px"></div>
+</div>
 <details class="card" id="tper"><summary id="tpersum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Filtrar por fechas</summary><div class="g2" style="margin-top:10px"><div class="fld" style="margin:0"><label for="tfrom">Desde</label><input type="date" id="tfrom"></div><div class="fld" style="margin:0"><label for="tto">Hasta</label><input type="date" id="tto"></div></div><div class="ms" style="margin-top:6px">Déjalo vacío para ver todo el historial.</div><button type="button" class="sm" id="tclr" style="margin-top:8px">Quitar filtro</button></details>
 <div class="stats4" id="tstats"></div>
+<details class="card" id="tact" open><summary id="tactsum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Movimientos por actividad</summary><div id="tactb" style="margin-top:8px"></div></details>
 <div class="mact"><button type="button" class="act" id="tadd">Agregar movimiento</button><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tpdf">Descargar PDF</button></div>
 <div class="seg" role="group" aria-label="Filtrar"><button type="button" id="tfa" aria-pressed="true">Todos</button><button type="button" id="tfi" aria-pressed="false">Ingresos</button><button type="button" id="tfe" aria-pressed="false">Gastos</button></div>
 <div class="card"><div id="tlist"></div><div id="tst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
@@ -417,6 +408,11 @@ body{padding-bottom:64px}
 <p class="sub">Sacerdotes, diáconos, charlistas, casas de retiro y más</p>
 <div id="cmain">
 <div class="mact"><button type="button" class="act" id="cadd">Agregar contacto</button></div>
+<div class="card" id="cphone"><h2 class="ch">Traer contactos de mi teléfono</h2>
+<div class="mact" style="margin:0"><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div>
+<input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none">
+<details style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">¿Cómo lo hago en mi teléfono?</summary>
+<div class="ms" style="margin-top:8px"><b>Android:</b> en la app Contactos selecciona los que quieras → Compartir → Guardar en Archivos (o Descargas) como .vcf. Luego aquí toca "Subir contactos (archivo)" y elígelo.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div>
 <div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
 <div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
 <div class="card"><div id="clist"></div></div>
@@ -889,15 +885,15 @@ var CATS=['Retiro','Reuniones','Formación','Donaciones','Materiales','Otros'];
 /* Rol del usuario. Sin login todos son administrador; con Firebase aquí se leerá el rol real. */
 var CLOUD=!!(window.ECO_FIREBASE&&window.ECO_FIREBASE.apiKey&&window.ECO_FIREBASE.projectId);
 var ROLE=CLOUD?'none':'admin';function isAdmin(){return ROLE==='admin'||ROLE==='coordinador'}
-var TSS={r:{opening:0,folder:'',moves:[]},h:{opening:0,folder:'',moves:[]}},TK='r',TS=TSS.r,tfilt='all',ttab='m',TKEY={r:'eco:tes',h:'eco:tes-h'};
+var TSS={r:{opening:0,moves:[]},h:{opening:0,moves:[]}},TK='r',TS=TSS.r,tfilt='all',ttab='m',TKEY={r:'eco:tes',h:'eco:tes-h'};
 function money(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD'})}
 function num(v){var x=parseFloat(v);return isFinite(x)?x:0}
-function tload(){['r','h'].forEach(function(k){var d=Store.get(TKEY[k],null),o={opening:0,folder:'',moves:[]};if(d&&typeof d==='object'){o=d;if(!Array.isArray(o.moves))o.moves=[];o.opening=num(o.opening);o.folder=o.folder||''}TSS[k]=o});TS=TSS[TK]}
+function tload(){['r','h'].forEach(function(k){var d=Store.get(TKEY[k],null),o={opening:0,moves:[]};if(d&&typeof d==='object'){o=d;if(!Array.isArray(o.moves))o.moves=[];o.opening=num(o.opening)}TSS[k]=o});TS=TSS[TK]}
 function tsave(){Store.set(TKEY[TK],TS)}
 function tseed(){if(CLOUD||Store.get('eco:tes-seeded',false))return;var t=today();TS=TSS.r;TK='r';
 [['in',-24,'Donación de la parroquia',300,'Donaciones'],['in',-17,'Ofrenda de la reunión',120,'Reuniones'],['out',-10,'Impresión de materiales',35,'Materiales'],['out',-3,'Refrigerio de la reunión de formación',80,'Reuniones']].forEach(function(x,i){
 TS.moves.push({id:'ext'+i,type:x[0],date:iso(addD(t,x[1])),concept:x[2]+' (ejemplo)',amount:x[3],cat:x[4],by:'',receipt:'',example:true})});tsave();Store.set('eco:tes-seeded',true)}
-function tswitch(k){TK=k;TS=TSS[k];tfilt='all';tfilterBtns();$('tfrom').value='';$('tto').value='';$('tf-in').value='';
+function tswitch(k){TK=k;TS=TSS[k];tfilt='all';tfilterBtns();$('tfrom').value='';$('tto').value='';tcat='';
 $('th1').textContent=k==='r'?'Tesorería del retiro':'Tesorería de la hermandad';$('tsub').textContent=k==='r'?'Movimientos, saldo, recibos y presupuesto del retiro':'Ingresos y gastos generales de la hermandad';
 $('ttp').hidden=k!=='r';ttabs('m');tshow('main');tmsg('');renderT()}
 function tsync(){var h=(location.hash||'').replace('#','');if(h==='tesoreria'&&TK!=='r')tswitch('r');else if(h==='hermandad'&&TK!=='h')tswitch('h')}
@@ -907,15 +903,41 @@ return{ini:ini,inc:inc,exp:exp,fin:ini+inc-exp}}
 function tinRange(m){var from=$('tfrom').value,to=$('tto').value;return(!from||m.date>=from)&&(!to||m.date<=to)}
 function tmsg(x){$('tst').textContent=x||''}
 function validUrl(u){return /^https:\/\/[^\s]+$/.test(u)}
-function renderFolder(){var box=$('tfolder');box.textContent='';$('tfdet').hidden=!isAdmin();
-if(TS.folder){box.appendChild(el('a',{cls:'act',href:TS.folder,target:'_blank',rel:'noopener noreferrer',text:'Abrir carpeta de recibos',style:'margin:0'}));box.appendChild(el('div',{cls:'ms',text:'El tesorero sube las fotos y PDF desde la app de Google Drive.',style:'margin-top:6px'}))}
-else{box.appendChild(el('div',{cls:'days',text:isAdmin()?'Aún no has guardado el enlace de la carpeta de recibos.':'Aún no hay carpeta de recibos.'}));if(isAdmin())$('tfdet').open=true}
-$('tf-in').value=TS.folder||''}
+function folderId(u){var m=/\/folders\/([\w-]+)/.exec(u||'')||/[?&]id=([\w-]+)/.exec(u||'');return m?m[1]:''}
+var tcat='';function upRoleOk(){return isAdmin()||(TK==='r'&&ROLE==='tesorero_retiro')||(TK==='h'&&ROLE==='tesorero_hermandad')}
+function upReady(){return CLOUD&&!!FB&&!!ME&&upRoleOk()}
+function loadStorage(cb,er){if(FB.storage)return cb();var s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js';s.onload=cb;s.onerror=function(){er(new Error('No se pudo cargar el servicio de archivos. Revisa tu conexión.'))};document.head.appendChild(s)}
+function upCompress(f){return new Promise(function(ok,no){
+if(f.type==='application/pdf'){if(f.size>8*1048576){no(new Error('El PDF pesa más de 8 MB.'));return}var r=new FileReader();r.onload=function(){ok({mime:f.type,data:String(r.result).split(',')[1],ext:'pdf'})};r.onerror=function(){no(new Error('No se pudo leer el archivo.'))};r.readAsDataURL(f);return}
+if(!/^image\//.test(f.type)){no(new Error('Elige una foto o un PDF.'));return}
+var url=URL.createObjectURL(f),im=new Image();im.onload=function(){var M=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+var d=c.toDataURL('image/jpeg',0.8);ok({mime:'image/jpeg',data:d.split(',')[1],ext:'jpg'})};
+im.onerror=function(){URL.revokeObjectURL(url);no(new Error('No se pudo abrir la foto.'))};im.src=url})}
+function upSend(f,hint){return upCompress(f).then(function(o){return new Promise(function(ok,no){var nm='recibo-'+iso(today())+(hint?'-'+hint.replace(/[^\w\u00C0-\u017F]+/g,'-').slice(0,40):'')+'-'+Date.now().toString(36).slice(-4)+'.'+o.ext;
+loadStorage(function(){try{var bin=atob(o.data),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+var ref=FB.storage().ref('recibos/'+TK+'/'+nm),t=setTimeout(function(){no(Object.assign(new Error('t'),{name:'AbortError'}))},90000);
+ref.put(new Blob([u],{type:o.mime}),{contentType:o.mime}).then(function(){return ref.getDownloadURL()}).then(function(url){clearTimeout(t);ok(url)},function(e){clearTimeout(t);no(new Error((e&&e.code==='storage/unauthorized')?'No tienes permiso para subir archivos. Revisa las reglas de Storage.':(e&&e.code==='storage/unknown'||e&&e.code==='storage/bucket-not-found')?'Firebase Storage aún no está activado.':'No se pudo subir el archivo.'))})}catch(e){no(new Error('No se pudo procesar el archivo.'))}},no)})})}
+/* Botón "Subir recibo": cb(url) al terminar. */
+function upCtl(cb,hintFn){var wrap=el('div'),inp=el('input',{type:'file',accept:'image/*,application/pdf',style:'display:none'}),b=el('button',{type:'button',cls:'act alt',text:'Subir recibo (foto o PDF)',style:'margin:0'}),st=el('div',{cls:'ms',role:'status',style:'margin-top:6px;min-height:1.2em'});
+b.addEventListener('click',function(){if(!upReady()){st.textContent='Solo el tesorero y los administradores pueden subir recibos, con la sesión iniciada.';return}inp.value='';inp.click()});
+inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;b.disabled=true;st.style.color='';st.textContent='Subiendo… no cierres la app.';
+upSend(f,hintFn?hintFn():'').then(function(u){st.textContent='Recibo subido.';cb(u)},function(e){st.style.color='var(--ot)';st.textContent=(e&&e.name==='AbortError')?'Tardó demasiado. Revisa la conexión e inténtalo otra vez.':((e&&e.message)||'No se pudo subir.')}).then(function(){b.disabled=false})});
+wrap.appendChild(b);wrap.appendChild(inp);wrap.appendChild(st);return wrap}
+function renderUp(){var box=$('tupbox');box.textContent='';if(!upRoleOk())return;
+var last=el('div',{cls:'ms',style:'margin-top:6px'});box.appendChild(upCtl(function(u){last.textContent='';last.appendChild(el('a',{cls:'rlink',href:u,target:'_blank',rel:'noopener noreferrer',text:'Ver el recibo subido'}));last.appendChild(document.createTextNode(' · Para ligarlo a un movimiento, usa Subir recibo dentro del movimiento.'))}));box.appendChild(last)}
+function renderFolder(){renderUp()}
 function tper(){var f=$('tfrom').value,t=$('tto').value;$('tpersum').textContent=(f||t)?'Filtrando: '+(f?fd(pd(f)):'inicio')+' a '+(t?fd(pd(t)):'hoy'):'Filtrar por fechas'}
 function renderTStats(){tper();var c=tcalc(),box=$('tstats');box.textContent='';
 [['Saldo inicial del periodo',c.ini],['Ingresos',c.inc],['Gastos',c.exp],['Saldo final',c.fin]].forEach(function(x){box.appendChild(el('div',{cls:'kp'+(x[0]==='Saldo final'?' fin'+(x[1]<0?' neg':''):''),title:x[0]==='Saldo final'?'Dinero que queda':''},[el('b',{text:money(x[1])}),el('span',{text:x[0]==='Saldo final'?'Saldo final · dinero que queda':x[0]})]))})}
+function renderTAct(){var b=$('tactb');b.textContent='';var a={};TS.moves.filter(tinRange).forEach(function(m){var k=m.cat||'Sin actividad';a[k]=a[k]||{i:0,e:0,n:0};a[k].n++;if(m.type==='in')a[k].i+=m.amount;else a[k].e+=m.amount});var ks=Object.keys(a).sort();$('tact').hidden=!ks.length;
+$('tactsum').textContent='Movimientos por actividad'+(tcat?' · filtrando: '+tcat:'');
+if(tcat&&!a[tcat])tcat='';
+ks.forEach(function(k){var x=a[k],on=tcat===k,r=el('button',{type:'button',cls:'sm',style:'display:block;width:100%;text-align:left;margin:0 0 8px;min-height:48px;'+(on?'border-color:var(--b);background:var(--okbg)':''),'aria-pressed':on?'true':'false'},[el('b',{text:k}),el('span',{cls:'ms',text:x.n+(x.n===1?' movimiento':' movimientos')+' · Ingresos '+money(x.i)+' · Gastos '+money(x.e),style:'display:block;margin:2px 0 0'})]);
+r.addEventListener('click',function(){tcat=on?'':k;renderTAct();renderTList()});b.appendChild(r)});
+if(ks.length)b.appendChild(el('div',{cls:'ms',text:tcat?'Toca la actividad otra vez para ver todos los movimientos.':'Toca una actividad para ver solo sus movimientos.'}))}
 function renderTList(){var box=$('tlist');box.textContent='';
-var l=TS.moves.filter(function(m){return tinRange(m)&&(tfilt==='all'||m.type===tfilt)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+var l=TS.moves.filter(function(m){return tinRange(m)&&(tfilt==='all'||m.type===tfilt)&&(!tcat||(m.cat||'Sin actividad')===tcat)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
 if(!TS.moves.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay movimientos. Toca "Agregar movimiento".'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay movimientos con ese filtro.'}));return}
 l.forEach(function(m){var row=el('div',{cls:'mrow'}),nm=el('b',{text:m.concept});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
@@ -923,14 +945,13 @@ row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+(m.type==='in'?'p
 row.appendChild(el('div',{cls:'ms',text:fd(pd(m.date))+' · '+(m.type==='in'?'Ingreso':'Gasto')+(m.cat?' · '+m.cat:'')+(m.by?' · Aprobó: '+m.by:'')}));
 if(m.receipt&&validUrl(m.receipt))row.appendChild(el('div',{cls:'ms'},[el('a',{cls:'rlink',href:m.receipt,target:'_blank',rel:'noopener noreferrer',text:'Ver recibo'})]));
 var ed=el('button',{type:'button',cls:'sm',text:'Editar'});ed.setAttribute('aria-label','Editar '+m.concept);ed.addEventListener('click',function(){openMove(m.id)});row.appendChild(ed);box.appendChild(row)})}
-function renderT(){renderFolder();renderTStats();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
+function renderT(){renderFolder();renderTStats();renderTAct();renderTList();$('tex').hidden=!TS.moves.some(function(m){return m.example});$('tf-open').value=TS.opening?String(TS.opening):''}
 function tfilterBtns(){[['tfa','all'],['tfi','in'],['tfe','out']].forEach(function(x){$(x[0]).setAttribute('aria-pressed',tfilt===x[1]?'true':'false')})}
 $('tfa').addEventListener('click',function(){tfilt='all';tfilterBtns();renderTList()});
 $('tfi').addEventListener('click',function(){tfilt='in';tfilterBtns();renderTList()});
 $('tfe').addEventListener('click',function(){tfilt='out';tfilterBtns();renderTList()});
-$('tfrom').addEventListener('change',function(){renderTStats();renderTList()});$('tto').addEventListener('change',function(){renderTStats();renderTList()});
-$('tclr').addEventListener('click',function(){$('tfrom').value='';$('tto').value='';renderTStats();renderTList()});
-$('tf-save').addEventListener('click',function(){if(!isAdmin()){tmsg('No se puede cambiar el enlace.');return}var v=$('tf-in').value.trim();if(v&&!validUrl(v)){tmsg('El enlace debe empezar con https://');return}TS.folder=v;tsave();renderFolder();tmsg(v?'Enlace guardado.':'Enlace borrado.')});
+$('tfrom').addEventListener('change',function(){renderTStats();renderTAct();renderTList()});$('tto').addEventListener('change',function(){renderTStats();renderTAct();renderTList()});
+$('tclr').addEventListener('click',function(){$('tfrom').value='';$('tto').value='';renderTStats();renderTAct();renderTList()});
 $('tf-opensave').addEventListener('click',function(){TS.opening=num($('tf-open').value);tsave();renderT();tmsg('Saldo inicial guardado.')});
 $('texdel').addEventListener('click',function(){var b=this;if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='¿Seguro? Toca otra vez';return}
 TS.moves=TS.moves.filter(function(m){return !m.example});tsave();b.removeAttribute('data-armed');b.textContent='Borrar ejemplos';renderT();tmsg('Ejemplos borrados.')});
@@ -943,12 +964,16 @@ card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-t',text:'Tipo'}),ty])
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-d',text:'Fecha'}),el('input',{type:'date',id:'tm-d',value:m.date})]));
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-c',text:'Concepto'}),el('input',{type:'text',id:'tm-c',value:m.concept,maxlength:'120',placeholder:'Ej.: Ofrenda de la reunión',autocomplete:'off'})]));
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-a',text:'Monto (USD)'}),el('input',{type:'number',id:'tm-a',value:m.amount===''?'':String(m.amount),inputmode:'decimal',min:'0',step:'0.01'})]));
-var ct,kl='Categoría';if(TK==='r'){ct=el('select',{id:'tm-k'});CATS.forEach(function(c){ct.appendChild(el('option',{value:c,text:c}))});ct.value=m.cat||'Otros'}
-else{kl='Tipo (escribe cuál)';ct=el('input',{type:'text',id:'tm-k',value:m.cat||'',maxlength:'60',list:'tm-kl',placeholder:'Ej.: Alquiler del salón, Ofrenda, Materiales',autocomplete:'off'});var kd=el('datalist',{id:'tm-kl'}),seen={};TS.moves.forEach(function(x){if(x.cat&&!seen[x.cat]){seen[x.cat]=1;kd.appendChild(el('option',{value:x.cat}))}});card.appendChild(kd)}
+var ct,kl='Actividad';if(TK==='r'){ct=el('select',{id:'tm-k'});CATS.forEach(function(c){ct.appendChild(el('option',{value:c,text:c}))});ct.value=m.cat||'Otros'}
+else{kl='Actividad (escribe cuál)';ct=el('input',{type:'text',id:'tm-k',value:m.cat||'',maxlength:'60',list:'tm-kl',placeholder:'Ej.: Alquiler del salón, Ofrenda, Materiales',autocomplete:'off'});var kd=el('datalist',{id:'tm-kl'}),seen={};TS.moves.forEach(function(x){if(x.cat&&!seen[x.cat]){seen[x.cat]=1;kd.appendChild(el('option',{value:x.cat}))}});card.appendChild(kd)}
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-k',text:kl}),ct]));
 var dl=el('datalist',{id:'tm-dl'});var D=dirGet();CARGOS.forEach(function(c){var p=D.p[c.id];if(p&&p.name)dl.appendChild(el('option',{value:p.name}))});
 card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-b',text:'Aprobó (segundo firmante)'}),el('input',{type:'text',id:'tm-b',value:m.by||'',list:'tm-dl',maxlength:'80',autocomplete:'off'}),dl]));
-card.appendChild(el('div',{cls:'fld'},[el('label',{for:'tm-r',text:'Enlace del recibo en Drive (opcional)'}),el('input',{type:'url',id:'tm-r',value:m.receipt||'',placeholder:'https://drive.google.com/...',autocomplete:'off'})]));
+var rin=el('input',{type:'url',id:'tm-r',value:m.receipt||'',placeholder:'https://drive.google.com/...',autocomplete:'off'}),rs=el('div',{cls:'ms',role:'status',style:'margin:0 0 6px'});
+function rshow(){var v=rin.value.trim();rs.textContent=v?'✓ Recibo adjunto.':'Sin recibo adjunto.'}rshow();rin.addEventListener('input',rshow);
+var rup=upCtl(function(u){rin.value=u;rshow()},function(){return $('tm-c').value.trim()});
+var rdet=el('details',{style:'margin-top:8px'},[el('summary',{text:'Ya tengo el enlace de Drive (pegarlo)',style:'font:600 .85rem system-ui,sans-serif;cursor:pointer'}),el('div',{cls:'fld',style:'margin-top:8px'},[el('label',{for:'tm-r',text:'Enlace del recibo'}),rin])]);
+card.appendChild(el('div',{cls:'fld'},[el('label',{text:'Recibo (opcional)'}),rs,rup,rdet]));
 card.appendChild(el('div',{id:'tm-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:4px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
 if(id){var dd=el('button',{type:'button',cls:'sm dng',text:'Eliminar'});dd.addEventListener('click',function(){if(dd.getAttribute('data-armed')!=='1'){dd.setAttribute('data-armed','1');dd.textContent='¿Seguro? Toca otra vez';return}
@@ -963,14 +988,14 @@ function tclose(msg){tshow('main');renderT();tmsg(msg||'')}
 $('tadd').addEventListener('click',function(){openMove(null)});
 $('tpdf').addEventListener('click',function(){var c=tcalc(),R=window.ECO_PDF,from=$('tfrom').value,to=$('tto').value,nm=TK==='r'?'del retiro':'de la hermandad';
 var l=TS.moves.filter(tinRange).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),cat={};
-l.forEach(function(m){var k=m.cat||'Sin categoría';cat[k]=cat[k]||{i:0,e:0};if(m.type==='in')cat[k].i+=m.amount;else cat[k].e+=m.amount});
+l.forEach(function(m){var k=m.cat||'Sin actividad';cat[k]=cat[k]||{i:0,e:0};if(m.type==='in')cat[k].i+=m.amount;else cat[k].e+=m.amount});
 var cr=Object.keys(cat).sort().map(function(k){return[k,cat[k].i?money(cat[k].i):'—',cat[k].e?money(cat[k].e):'—']});
 var colr=function(t){return t.charAt(0)==='+'?R.OK:t.charAt(0)==='\u2212'?R.NG:null};
 var mr=l.map(function(m){return[fd(pd(m.date)),m.concept,m.cat||'',m.by||'',(m.type==='in'?'+':'\u2212')+money(m.amount)]});
 var ok=c.fin>=0,bl=[{h:'Resumen del periodo'},{kv:[['Saldo inicial',money(c.ini)],['Ingresos',money(c.inc),R.OK],['Gastos',money(c.exp),R.NG]]},{box:['Saldo final · dinero que queda',money(c.fin),ok?'ok':'bad']}];
-if(cr.length)bl.push({h:TK==='r'?'Resumen por categoría':'Resumen por tipo'},{table:{cols:[{h:'Categoría',w:3},{h:'Ingresos',w:1.4,a:'r'},{h:'Gastos',w:1.4,a:'r'}],rows:cr}});
+if(cr.length)bl.push({h:'Resumen por actividad'},{table:{cols:[{h:'Actividad',w:3},{h:'Ingresos',w:1.4,a:'r'},{h:'Gastos',w:1.4,a:'r'}],rows:cr}});
 bl.push({h:'Movimientos'});
-if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.9},{h:'Concepto',w:3.4},{h:TK==='r'?'Categoría':'Tipo',w:1.7},{h:'Aprobó',w:1.6},{h:'Monto',w:1.4,a:'r',b:true,color:colr}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
+if(mr.length)bl.push({table:{cols:[{h:'Fecha',w:1.9},{h:'Concepto',w:3.4},{h:'Actividad',w:1.7},{h:'Aprobó',w:1.6},{h:'Monto',w:1.4,a:'r',b:true,color:colr}],rows:mr,size:8.5}});else bl.push({p:'No hay movimientos en este periodo.'});
 var doc={title:'Informe de tesorería '+nm,subtitle:'Periodo: '+(from?fd(pd(from)):'desde el inicio')+' a '+(to?fd(pd(to)):'hoy'),blocks:bl};
 R.make('informe-tesoreria-'+(TK==='r'?'retiro':'hermandad')+'.pdf',doc,tmsg)});
 $('tcopy').addEventListener('click',function(){var c=tcalc(),from=$('tfrom').value,to=$('tto').value;
@@ -1308,8 +1333,33 @@ var cat=f[0]||'Otro',k=CCATS.filter(function(c){return cnorm(c)===cnorm(cat)})[0
 var ph=f[2]||'',em=f[3]||'';if(CT.some(function(c){return cnorm(c.name)===cnorm(f[1])&&String(c.phone).replace(/\D/g,'')===ph.replace(/\D/g,'')})){dup++;return}
 CT.push({id:uid(),name:f[1],cat:cat,phone:ph,email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)?em:'',notes:''});add++});
 if(add)csave();$('cimp').value='';renderCats();renderContacts();cmsg('Importados: '+add+(dup?'. Repetidos omitidos: '+dup:'')+(bad?'. Líneas sin nombre: '+bad:'')+'.')});
+/* Traer contactos del teléfono */
+function vcfParse(t){var out=[];t=t.replace(/\r?\n[ \t]/g,'');t.split(/BEGIN:VCARD/i).slice(1).forEach(function(b){var nm='',ph='',em='';b.split(/\r?\n/).forEach(function(l){var i=l.indexOf(':');if(i<0)return;var k=l.slice(0,i).split(';')[0].toUpperCase().replace(/^ITEM\d+\./,''),v=l.slice(i+1).trim();
+if(k==='FN'&&!nm)nm=v;else if(k==='N'&&!nm){var q=v.split(';');nm=((q[3]||'')+' '+(q[1]||'')+' '+(q[2]||'')+' '+(q[0]||'')).replace(/\s+/g,' ').trim()}else if(k==='TEL'&&!ph)ph=v;else if(k==='EMAIL'&&!em)em=v});
+if(nm||ph)out.push({name:nm||ph,phone:ph,email:em})});return out}
+function csvRows(t){var rows=[],r=[],f='',q=false,i,c;t=t.replace(/^﻿/,'');for(i=0;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','||c===';'){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}
+if(f||r.length){r.push(f);rows.push(r)}return rows}
+function csvParse(t){var R=csvRows(t);if(R.length<2)return[];var H=R[0].map(cnorm);function ix(re){for(var i=0;i<H.length;i++)if(re.test(H[i]))return i;return-1}
+var n=ix(/^(name|nombre|full name|display name)$/),g=ix(/^(first name|given name|nombre de pila)$/),fm=ix(/^(last name|family name|apellido)$/),p=ix(/phone.*value|^(phone|telefono|tel|mobile|movil|celular)/),e=ix(/e-?mail.*value|^(e-?mail|correo)/);var out=[];
+R.slice(1).forEach(function(r){var nm=n>=0?r[n]:((g>=0?r[g]:'')+' '+(fm>=0?r[fm]:'')).trim(),ph=p>=0?(r[p]||''):'',em=e>=0?(r[e]||''):'';nm=(nm||'').trim();ph=(ph||'').split(':::')[0].trim();if(nm||ph)out.push({name:nm||ph,phone:ph,email:(em||'').split(':::')[0].trim()})});return out}
+function cdup(c){var d=String(c.phone).replace(/\D/g,'');return CT.some(function(x){return cnorm(x.name)===cnorm(c.name)&&String(x.phone).replace(/\D/g,'')===d})}
+function cpreview(list){var seen={};list=list.filter(function(c){c.name=String(c.name||'').trim().slice(0,80);c.phone=String(c.phone||'').trim().slice(0,30);c.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';if(!c.name)return false;var k=cnorm(c.name)+'|'+c.phone.replace(/\D/g,'');if(seen[k])return false;seen[k]=1;return true});
+if(!list.length){cmsg('No se encontraron contactos en ese archivo.');return}
+var box=$('cform');box.textContent='';box.appendChild(el('h2',{text:'Revisa los contactos',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
+var card=el('div',{cls:'card'}),cs=el('select',{id:'cp-c'});CCATS.forEach(function(c){cs.appendChild(el('option',{value:c,text:c}))});cs.value=cfilt&&CCATS.indexOf(cfilt)>=0?cfilt:'Sacerdote';
+card.appendChild(el('div',{cls:'fld'},[el('label',{for:'cp-c',text:'Categoría para todos los contactos que agregues'}),cs]));
+var boxes=[];list.forEach(function(c,i){var dp=cdup(c),cb=el('input',{type:'checkbox',id:'cp'+i,style:'width:22px;height:22px;margin:0 10px 0 0;flex:none'});cb.checked=!dp;cb.disabled=dp;boxes.push(cb);
+card.appendChild(el('label',{for:'cp'+i,style:'display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:44px'},[cb,el('span',{},[el('b',{text:c.name}),el('span',{cls:'ms',text:(c.phone?' · '+c.phone:'')+(dp?' · ya existe':''),style:'display:block;margin:0'})])]))});
+var ct=el('div',{cls:'ms',role:'status',style:'margin-top:8px'});function upd(){var n=boxes.filter(function(b){return b.checked}).length;ct.textContent=n+' seleccionados';sv.textContent='Agregar '+n}
+var sv=el('button',{type:'button',cls:'act',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});
+boxes.forEach(function(b){b.addEventListener('change',upd)});upd();card.appendChild(ct);card.appendChild(sv);card.appendChild(cn);box.appendChild(card);cshow('form');
+sv.addEventListener('click',function(){var n=0;list.forEach(function(c,i){if(boxes[i].checked&&!cdup(c)){CT.push({id:uid(),name:c.name,cat:cs.value,phone:c.phone,email:c.email,notes:''});n++}});if(n)csave();cclose(n?'Contactos agregados: '+n+'.':'No se agregó ninguno.')});
+cn.addEventListener('click',function(){cclose('')})}
+$('cfile').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}$('cfin').value='';$('cfin').click()});
+$('cfin').addEventListener('change',function(){var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;var all=[],left=fs.length;
+fs.forEach(function(f){var r=new FileReader();r.onload=function(){var t=String(r.result||'');try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}if(--left===0)cpreview(all)};r.onerror=function(){if(--left===0)cpreview(all)};r.readAsText(f)})});
 function cseed(){}
-function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();renderCats();renderContacts()}
+function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();renderCats();renderContacts()}
 
 /* ---------- Nube (Firebase): inicio de sesión, roles y datos compartidos ---------- */
 var FB=null,AUTH=null,DB=null,ME=null,UNSUB=[];
@@ -1340,7 +1390,7 @@ function setRoleUI(){document.body.setAttribute('data-role',ROLE);if(isAdmin())d
 document.querySelectorAll('#drawer a[data-v],#tabs a[data-v]').forEach(function(a){a.hidden=!canSee(a.getAttribute('data-v'))});
 document.querySelectorAll('.tile').forEach(function(a){var v=(a.getAttribute('href')||'').replace('#','');a.hidden=!canSee(v)});
 var ac=$('acct');ac.hidden=!CLOUD||!ME;if(ME){$('acctn').textContent=ME.nombre||ME.email;$('acctr').textContent=ROLES[ROLE]||''}}
-function rerenderAll(){try{$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('gadd').hidden=!isAdmin();renderContacts();gRender();renderT();renderDir();renderM()}catch(e){}}
+function rerenderAll(){try{$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();$('gadd').hidden=!isAdmin();renderContacts();gRender();renderT();renderDir();renderM()}catch(e){}}
 function showLogin(msg,out){document.body.classList.add('locked');$('login').hidden=false;$('lgmsg').textContent=msg||'';$('lgout').hidden=!out;$('lgform').hidden=!!out}
 function hideLogin(){document.body.classList.remove('locked');$('login').hidden=true}
 function loadSDK(cb){if(window.firebase&&window.firebase.firestore)return cb();var base='https://www.gstatic.com/firebasejs/10.14.1/',files=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'],i=0;
@@ -1386,6 +1436,5 @@ tinit();ginit();cinit();if(CLOUD)cloudBoot();
 if(!Store.persistent){mst('Este navegador no permite guardar de forma permanente. Los datos se perderán al cerrar la página.')}
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
