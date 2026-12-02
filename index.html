@@ -386,8 +386,9 @@ body{padding-bottom:64px}
 <div class="card"><h2 class="ch">Recibos</h2><div id="trbox"></div><div class="mact" style="margin:10px 0 0" hidden><button type="button" class="act alt" id="tzip">Descargar informe con recibos (ZIP)</button></div><div class="ms" style="margin-top:8px">Para agregar un recibo, toca "Registrar ingreso o gasto" y usa "Tomar foto" o "Elegir archivo". Aquí aparecen todos los recibos guardados del periodo.</div></div>
 <details class="card" id="tper"><summary id="tpersum" style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Filtrar por fechas</summary><div class="g2" style="margin-top:10px"><div class="fld" style="margin:0"><label for="tfrom">Desde</label><input type="date" id="tfrom"></div><div class="fld" style="margin:0"><label for="tto">Hasta</label><input type="date" id="tto"></div></div><div class="ms" style="margin-top:6px">Déjalo vacío para ver todo el historial.</div><button type="button" class="sm" id="tclr" style="margin-top:8px">Quitar filtro</button></details>
 <div class="stats4" id="tstats"></div>
-<div class="mact"><button type="button" class="act" id="tadd">Registrar ingreso o gasto</button><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tdlb" aria-expanded="false">Descargar</button></div>
+<div class="mact"><button type="button" class="act alt" id="tcopy">Copiar informe</button><button type="button" class="act alt" id="tdlb" aria-expanded="false">Descargar</button></div>
 <div class="card" id="tdl" hidden><div class="ms" style="margin:0 0 8px">¿Qué quieres descargar?</div><div class="mact" style="margin:0"><button type="button" class="act alt" id="tpdf">Solo el informe (PDF)</button><button type="button" class="act alt" id="tdz">Informe con recibos (ZIP)</button></div></div>
+<div class="mact"><button type="button" class="act" id="tadd">Registrar ingreso o gasto</button></div>
 <div class="seg" role="group" aria-label="Filtrar"><button type="button" id="tfa" aria-pressed="true">Todos</button><button type="button" id="tfi" aria-pressed="false">Ingresos</button><button type="button" id="tfe" aria-pressed="false">Gastos</button></div>
 <div class="card"><div id="tlist"></div><div id="tst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
 <textarea id="ttx" readonly style="display:none;width:100%;height:160px;margin-top:8px;font:.8rem system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea></div>
@@ -434,12 +435,12 @@ body{padding-bottom:64px}
 <div class="card"><h2 class="ch">Agregar persona</h2>
 <div class="fld"><label for="un">Nombre</label><input type="text" id="un" autocomplete="off"></div>
 <div class="fld"><label for="ue">Correo electrónico</label><input type="email" id="ue" autocomplete="off"></div>
-<div class="fld"><label for="ur">Rol</label><select id="ur"><option value="miembro">Miembro</option><option value="secretario">Secretario</option><option value="tesorero_retiro">Tesorero del retiro</option><option value="tesorero_hermandad">Tesorero de la hermandad</option><option value="coordinador">Coordinador</option><option value="admin">Administrador</option></select></div>
+<div class="fld"><label for="ur">Rol</label><select id="ur"><option value="miembro">Miembro</option><option value="secretario">Secretario</option><option value="tesorero_retiro">Tesorero del retiro</option><option value="tesorero_hermandad">Tesorero de la hermandad</option><option value="tesorero_ambos">Tesorero del retiro y de la hermandad</option><option value="coordinador">Coordinador</option><option value="admin">Administrador</option></select></div>
 <div class="fld"><label for="up">Contraseña temporal</label><input type="text" id="up" autocomplete="off" placeholder="Mínimo 6 caracteres"></div>
 <button type="button" class="act" id="uadd" style="margin:0">Crear acceso</button><div id="umsg" role="status" style="font:.85rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:8px"></div></div>
 <div class="card"><h2 class="ch">Personas con acceso</h2><div id="ulist"></div></div>
 <div class="card"><h2 class="ch">Datos de este dispositivo</h2><p class="ms" style="margin:0 0 8px">Si ya tenías contactos, retiros o movimientos guardados en este teléfono, puedes subirlos una vez a la nube. Borra antes los ejemplos.</p><button type="button" class="sm" id="uup" style="margin:0">Subir los datos de este dispositivo a la nube</button><div id="uupm" role="status" style="font:.85rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:8px"></div></div>
-<p class="foot">Administrador: todo. Coordinador y Tesorero del retiro: Tesorería del retiro y su presupuesto, con los mismos permisos. Secretario: miembros y asistencia. Tesorero del retiro: Tesorería del retiro y su presupuesto. Tesorero de la hermandad: Tesorería de la hermandad. Miembro: Inicio, calendarios y directorio. Los contactos de apoyo los ven todos menos el miembro. Cada persona ve solo lo que le toca.</p></section>
+<p class="foot">Administrador: todo. Coordinador y Tesorero del retiro: Tesorería del retiro y su presupuesto, con los mismos permisos. Secretario: miembros y asistencia. Tesorero del retiro: Tesorería del retiro y su presupuesto. Tesorero de la hermandad: Tesorería de la hermandad. Tesorero del retiro y de la hermandad: las dos tesorerías. Miembro: Inicio, calendarios y directorio. Los contactos de apoyo los ven todos menos el miembro. Cada persona ve solo lo que le toca.</p></section>
 </main>
 <nav class="tabs" id="tabs" aria-label="Navegación rápida"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10z"/></svg>Inicio</a><a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Calendario</a><a href="#directorio" data-v="directorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.8.8 3 2.6 3 5.7"/></svg>Equipo</a><button type="button" id="tabmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menú</button></nav>
 <div id="ctoast" role="status" aria-live="polite" hidden></div>
@@ -684,11 +685,11 @@ document.getElementById('sec').textContent=NAMES[h];
 setNav(false);window.scrollTo(0,0);
 if(first!==true){var hd=document.querySelector('#v-'+vid+' h1');if(hd){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:true})}}}
 window.addEventListener('hashchange',route);
-(function(){var R=document.documentElement,B=document.getElementById('thm'),M=['auto','light','dark'],L={auto:'Automático',light:'Claro',dark:'Oscuro'};
+(function(){var R=document.documentElement,B=document.getElementById('thm'),M=['light','dark'],L={auto:'Automático',light:'Claro',dark:'Oscuro'};
 var I={auto:B.innerHTML,light:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'};
-var cur='auto';try{var t=localStorage.getItem('eco:theme');if(t==='light'||t==='dark')cur=t}catch(e){}
-function ap(){if(cur==='auto')R.removeAttribute('data-theme');else R.setAttribute('data-theme',cur);B.innerHTML=I[cur];B.title='Tema: '+L[cur];B.setAttribute('aria-label','Tema de pantalla: '+L[cur]+'. Toca para cambiar')}
-B.addEventListener('click',function(){cur=M[(M.indexOf(cur)+1)%3];try{if(cur==='auto')localStorage.removeItem('eco:theme');else localStorage.setItem('eco:theme',cur)}catch(e){}ap()});ap();
+var cur=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';try{var t=localStorage.getItem('eco:theme');if(t==='light'||t==='dark')cur=t}catch(e){}
+function ap(){R.setAttribute('data-theme',cur);B.innerHTML=I[cur];B.title='Tema: '+L[cur];B.setAttribute('aria-label','Tema de pantalla: '+L[cur]+'. Toca para cambiar')}
+B.addEventListener('click',function(){cur=M[(M.indexOf(cur)+1)%2];try{localStorage.setItem('eco:theme',cur)}catch(e){}ap()});ap();
 var tm=document.getElementById('tabmenu');if(tm)tm.addEventListener('click',function(){document.getElementById('menu').click()})})();
 route(true);
 
@@ -909,7 +910,7 @@ function tinRange(m){var from=$('tfrom').value,to=$('tto').value;return(!from||m
 function tmsg(x){$('tst').textContent=x||''}
 function validUrl(u){return /^https:\/\/[^\s]+$/.test(u)}
 function folderId(u){var m=/\/folders\/([\w-]+)/.exec(u||'')||/[?&]id=([\w-]+)/.exec(u||'');return m?m[1]:''}
-function upRoleOk(){return isAdmin()||(TK==='r'&&ROLE==='tesorero_retiro')||(TK==='h'&&ROLE==='tesorero_hermandad')}
+function upRoleOk(){return isAdmin()||ROLE==='tesorero_ambos'||(TK==='r'&&ROLE==='tesorero_retiro')||(TK==='h'&&ROLE==='tesorero_hermandad')}
 function upReady(){return CLOUD&&!!FB&&!!ME&&upRoleOk()}
 function loadStorage(cb,er){if(FB.storage)return cb();var s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js';s.onload=cb;s.onerror=function(){er(new Error('No se pudo cargar el servicio de archivos. Revisa tu conexión.'))};document.head.appendChild(s)}
 function upCompress(f){return new Promise(function(ok,no){
@@ -1405,15 +1406,15 @@ function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!
 /* ---------- Nube (Firebase): inicio de sesión, roles y datos compartidos ---------- */
 var FB=null,AUTH=null,DB=null,ME=null,UNSUB=[];
 var SYNCK=['eco:dir','eco:miembros','eco:reuniones','eco:tes','eco:tes-h','eco:presu','eco:acts','eco:contactos','eco:cal-url','emaus:retiros'];
-var ROLES={admin:'Administrador',coordinador:'Coordinador',secretario:'Secretario',tesorero_retiro:'Tesorero del retiro',tesorero_hermandad:'Tesorero de la hermandad',miembro:'Miembro'};
+var ROLES={admin:'Administrador',coordinador:'Coordinador',secretario:'Secretario',tesorero_retiro:'Tesorero del retiro',tesorero_hermandad:'Tesorero de la hermandad',tesorero_ambos:'Tesorero del retiro y de la hermandad',miembro:'Miembro'};
 var ALLREAD=['eco:dir','eco:acts','emaus:retiros','eco:cal-url'];
-function writable(r,k){if(r==='admin'||r==='coordinador')return true;var W={secretario:['eco:miembros','eco:reuniones'],tesorero_retiro:['eco:tes','eco:presu'],tesorero_hermandad:['eco:tes-h']}[r];return !!W&&W.indexOf(k)>=0}
+function writable(r,k){if(r==='admin'||r==='coordinador')return true;var W={secretario:['eco:miembros','eco:reuniones'],tesorero_retiro:['eco:tes','eco:presu'],tesorero_hermandad:['eco:tes-h'],tesorero_ambos:['eco:tes','eco:presu','eco:tes-h']}[r];return !!W&&W.indexOf(k)>=0}
 function readable(r,k){if(r==='admin'||r==='coordinador'||ALLREAD.indexOf(k)>=0)return true;if(k==='eco:contactos')return r!=='miembro'&&r!=='none';return writable(r,k)}
 function canWriteKey(k){return writable(ROLE,k)}
 function canSee(v){if(v==='usuarios')return CLOUD&&ROLE==='admin';if(!CLOUD)return true;var r=ROLE;if(r==='none')return v==='inicio';
 if(v==='inicio'||v==='calendario'||v==='general'||v==='directorio')return true;
 if(v==='miembros')return r==='admin'||r==='coordinador'||r==='secretario';
-if(v==='tesoreria')return r==='admin'||r==='tesorero_retiro'||r==='coordinador';if(v==='hermandad')return r==='admin'||r==='tesorero_hermandad'||r==='coordinador';
+if(v==='tesoreria')return r==='admin'||r==='tesorero_retiro'||r==='tesorero_ambos'||r==='coordinador';if(v==='hermandad')return r==='admin'||r==='tesorero_hermandad'||r==='tesorero_ambos'||r==='coordinador';
 if(v==='contactos')return r!=='miembro';return false}
 window.ECO_CAN=canSee;
 function toast(x){var t=$('ctoast');t.textContent=x;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},6000)}
