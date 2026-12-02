@@ -415,10 +415,10 @@ body{padding-bottom:64px}
 <div id="cmain">
 <div class="mact"><button type="button" class="act" id="cadd">Agregar contacto</button></div>
 <div class="card" id="cphone"><h2 class="ch">Traer contactos de mi teléfono</h2>
-<div class="mact" style="margin:0"><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div>
+<div class="mact" style="margin:0"><button type="button" class="act" id="cpick" hidden>Elegir de mis contactos</button><button type="button" class="act alt" id="cfile">Subir contactos (archivo)</button></div><div class="ms" id="cpnote" style="margin-top:6px" hidden>Este teléfono o navegador no permite abrir tus contactos directamente. Usa la opción del archivo.</div>
 <input type="file" id="cfin" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" multiple style="display:none">
 <details style="margin-top:8px"><summary style="font:600 .85rem system-ui,sans-serif;cursor:pointer">¿Cómo lo hago en mi teléfono?</summary>
-<div class="ms" style="margin-top:8px"><b>Android:</b> en la app Contactos selecciona los que quieras → Compartir → Guardar en Archivos (o Descargas) como .vcf. Luego aquí toca "Subir contactos (archivo)" y elígelo.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div>
+<div class="ms" style="margin-top:8px"><b>Android (Chrome):</b> toca "Elegir de mis contactos", da permiso cuando te lo pida y marca los que quieras.<br><b>iPhone:</b> en la app Contactos abre un contacto → Compartir contacto → Guardar en Archivos. Luego aquí toca "Subir contactos (archivo)" y elígelo. Puedes elegir varios archivos a la vez.<br><b>Desde Google Contactos o Excel:</b> exporta como vCard (.vcf) o CSV y súbelo aquí.<br>Antes de guardar verás la lista para quitar los que no quieras y escoger la categoría.</div></details></div>
 <div class="fld"><label for="cq">Buscar</label><input type="search" id="cq" placeholder="Nombre, teléfono, correo o nota" autocomplete="off"></div>
 <div class="gfil" id="ccats" role="group" aria-label="Filtrar por categoría"></div>
 <div class="card"><div id="clist"></div></div>
@@ -1358,6 +1358,8 @@ cn.addEventListener('click',function(){cclose('')})}
 $('cfile').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}$('cfin').value='';$('cfin').click()});
 $('cfin').addEventListener('change',function(){var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;var all=[],left=fs.length;
 fs.forEach(function(f){var r=new FileReader();r.onload=function(){var t=String(r.result||'');try{all=all.concat(/BEGIN:VCARD/i.test(t)?vcfParse(t):csvParse(t))}catch(e){}if(--left===0)cpreview(all)};r.onerror=function(){if(--left===0)cpreview(all)};r.readAsText(f)})});
+if(navigator.contacts&&navigator.contacts.select&&window.ContactsManager){$('cpick').hidden=false;$('cfile').className='act alt';$('cpick').addEventListener('click',function(){if(!isAdmin()){cmsg('No se puede importar.');return}
+navigator.contacts.select(['name','tel','email'],{multiple:true}).then(function(r){if(!r||!r.length)return;cpreview(r.map(function(x){return{name:(x.name||[])[0]||(x.tel||[])[0]||'',phone:(x.tel||[])[0]||'',email:(x.email||[])[0]||''}}))},function(e){cmsg((e&&e.name==='SecurityError')?'Abre la app directamente (no dentro de otra app) para permitir el acceso a tus contactos.':'No se pudo abrir tus contactos. Prueba con "Subir contactos (archivo)".')})})}else{$('cpnote').hidden=false}
 function cseed(){}
 function cinit(){cload();cseed();$('cadd').hidden=!isAdmin();$('cimpd').hidden=!isAdmin();$('cphone').hidden=!isAdmin();renderCats();renderContacts()}
 
