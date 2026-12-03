@@ -323,7 +323,23 @@ body[data-role]:not([data-role="admin"]):not([data-role="coordinador"]) #bsave,b
 .sg3{grid-template-columns:repeat(3,1fr)}
 .si{text-align:center;padding:6px 2px;min-width:0}.si b{display:block;font-size:1.6rem;line-height:1.15;color:var(--a)}.si span{display:block;font:.74rem/1.25 system-ui,sans-serif;color:var(--muted);margin-top:2px}
 .pbar{height:6px;border-radius:999px;background:var(--nbg);overflow:hidden;margin:8px 4px 0}.pbar i{display:block;height:100%;width:0;background:var(--a);border-radius:999px}
-#sret{width:100%}
+.rpk-w{margin-bottom:12px}.rpk-l{font:700 .78rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 6px}
+.rpk{display:flex;flex-direction:column;gap:8px}
+.rpk button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;cursor:pointer;font:inherit}
+.rpk button[aria-checked=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a) inset;background:var(--card)}
+.qrb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:60px;padding:10px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;cursor:pointer;font:inherit}
+.qrb svg{flex:none;color:var(--a)}.qrb div{flex:1;min-width:0}.qrb b{display:block;font:700 .98rem/1.25 system-ui,sans-serif}.qrb i{display:block;font:normal .83rem/1.35 system-ui,sans-serif;color:var(--muted);margin-top:2px}.qrb:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.qrt{font:700 1.1rem/1.3 system-ui,sans-serif;margin-bottom:4px}.qrw{display:flex;justify-content:center;margin:14px 0}.qrcv{width:min(100%,280px);height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#fff}
+.qrst{font:600 .9rem system-ui,sans-serif;margin:4px 0 8px}.qrst.on{color:var(--b)}.qrst.off{color:var(--ot)}
+.arg .ck,.arg .ck *{text-transform:none!important;letter-spacing:0!important;color:var(--text)!important;font-weight:400}.arg{margin:4px 0 10px}.arg .ck:first-child{border-top:1px solid var(--line)}
+body.pub>*:not(#pubf):not(script):not(style){display:none!important}
+#pubf{max-width:520px;margin:0 auto;padding:16px 16px 40px}#pubf .lgh{margin-bottom:12px}
+.sback{border:0;background:transparent;color:var(--a);font:600 .95rem system-ui,sans-serif;padding:0 0 8px;min-height:36px;cursor:pointer}.rpk .rch{flex:none;font:normal 1.8rem/1 system-ui,sans-serif;color:var(--muted)}
+.rpk .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;display:block}
+.rpk button[aria-checked=true] .rd{border:6px solid var(--a)}
+.rpk .rt{flex:1;min-width:0;display:block}.rpk .rt b{display:block;font:700 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+.rpk .rt i{display:block;font:normal .85rem/1.35 system-ui,sans-serif;color:var(--muted);margin-top:2px}
+.rpk button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #sempty a{color:var(--a);font-weight:600}
 body[data-rod] #v-directorio button,body[data-rod] #v-directorio input{display:none!important}
 /* ===== Escritorio: menú lateral fijo y contenido más ancho (≥1000px) ===== */
@@ -389,6 +405,18 @@ body{padding-bottom:64px}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<section id="pubf" hidden><div class="card lgc"><div class="lgh"><b>ECO</b><span>Hermandad de Emaús · Parroquia San Miguel Arcángel</span></div>
+<div id="pub-load" role="status" style="font:.95rem system-ui,sans-serif">Cargando...</div>
+<div id="pub-msg" hidden style="font:1rem/1.5 system-ui,sans-serif"></div>
+<form id="pub-form" novalidate hidden><div class="qrt" id="pub-t"></div><div class="ms" id="pub-d" style="margin-bottom:12px"></div>
+<div class="ms" style="margin-bottom:10px">Inscripción de servidores. Llena tus datos; el equipo de coordinación los verá en la lista de servidores.</div>
+<div class="fld"><label for="pub-n">Nombre y apellido</label><input type="text" id="pub-n" maxlength="100" autocomplete="name"></div>
+<div class="fld"><label for="pub-p">Teléfono</label><input type="tel" id="pub-p" maxlength="30" autocomplete="tel" inputmode="tel"></div>
+<div class="fld"><label for="pub-m">Correo (opcional)</label><input type="email" id="pub-m" maxlength="120" autocomplete="email" inputmode="email"></div>
+<div class="fld"><label for="pub-q">Parroquia o hermandad de qué parroquia</label><input type="text" id="pub-q" maxlength="120" placeholder="Ej.: San José, Dover" autocomplete="off"></div>
+<div class="fld"><label>Áreas en las que has servido antes</label><div id="pub-a"></div></div>
+<div id="pub-e" role="alert" style="font:.9rem system-ui,sans-serif;color:var(--ot);min-height:1.3em;margin:6px 0"></div>
+<button type="submit" class="act" id="pub-s" style="width:100%;margin:0">Enviar mis datos</button></form></div></section>
 <section id="login" hidden><div class="card lgc"><div class="lgh"><b>ECO</b><span>Equipo de Coordinación Parroquial<br>Hermandad de Emaús · Parroquia San Miguel Arcángel</span></div>
 <form id="lgform" novalidate><div class="fld"><label for="lgem">Correo electrónico</label><input type="email" id="lgem" autocomplete="username" inputmode="email"></div>
 <div class="fld"><label for="lgpw">Contraseña</label><input type="password" id="lgpw" autocomplete="current-password"></div>
@@ -478,11 +506,12 @@ body{padding-bottom:64px}
 <section class="view" id="v-servidores"><h1 tabindex="-1">Servidores del retiro</h1>
 <p class="sub">Lista y asistencia de los servidores, por retiro</p>
 <div id="smain">
-<div id="shead" class="rhd" hidden><div class="tag">Retiro</div><h2 id="shn"></h2><div class="lm" id="shl"></div><div class="dt" id="shd"></div></div>
-<div class="fld" id="sretw"><label for="sret">Cambiar de retiro</label><select id="sret"></select></div>
+<div id="sretw" class="rpk-w"><div class="rpk-l" id="sretl">Toca un retiro para entrar</div><div id="sret" class="rpk"></div></div>
+<div id="shead" class="rhd" hidden><button type="button" class="sback" id="sback">‹ Todos los retiros</button><div class="tag">Retiro</div><h2 id="shn"></h2><div class="lm" id="shl"></div><div class="dt" id="shd"></div></div>
 <div id="sempty" class="rempty" hidden>Aún no hay retiros registrados.<br>Primero registra uno en <a href="#calendario">Calendario del retiro</a>.</div>
 <div id="sbody">
 <div class="sumc"><div class="sumt" id="sdate"></div><div class="sumg sg3"><div class="si"><b id="sn1">0</b><span>Servidores</span></div><div class="si"><b id="sn2">0/9</b><span>Preparación</span></div><div class="si"><b id="sn3">0/1</b><span>Retiro de servidores</span></div></div><div class="pbar" aria-hidden="true"><i id="spb"></i></div><div class="sumt" id="spt" style="padding:6px 4px 0"></div></div>
+<button type="button" class="qrb" id="sqr"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg><div><b>Inscripción por código QR</b><i>Cada servidor llena sus datos desde su celular</i></div><i class="rch" aria-hidden="true" style="flex:none;font:normal 1.8rem/1 system-ui,sans-serif">›</i></button>
 <div class="utabs" role="group" aria-label="Ver"><button type="button" id="stabs" aria-pressed="true">Servidores</button><button type="button" id="stabr" aria-pressed="false">Reuniones</button></div>
 <button type="button" class="pbtn" id="sreg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M9 15l2 2 4-4"/></svg>Registrar reunión</button>
 <div id="ssearchw" class="srow"><div class="sinp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="ssearch" placeholder="Buscar servidor..." aria-label="Buscar servidor por nombre o teléfono" autocomplete="off"></div><button type="button" class="ibtn" id="sadd" aria-label="Agregar servidor" title="Agregar servidor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3-6 7-6M18 8v6M15 11h6"/></svg></button></div>
@@ -1174,9 +1203,60 @@ var pr=[],ex=[];list.querySelectorAll('input[data-id]:checked').forEach(function
 var o=id?MT.filter(function(x){return x.id===id})[0]:{id:uid()};o.date=d;o.type=$('mf-t').value;o.tema=$('mf-s').value.trim();var pv=$('mf-vn').value.trim();if(pv&&!vis.some(function(x){return x.toLowerCase()===pv.toLowerCase()}))vis.push(pv);o.present=pr;o.exc=ex;o.vis=vis.slice();if(!id)MT.push(o);save();tab='r';closeForm('Asistencia guardada: '+pr.length+(pr.length===1?' presente.':' presentes.'))});
 cn.addEventListener('click',function(){closeForm('')})}
 $('mreg').addEventListener('click',function(){openMeeting(null)});
+/* QR (modo bytes, corrección M, versiones 1-10) */
+function ecoQR(text){
+var bytes=[];var u=unescape(encodeURIComponent(text));for(var i=0;i<u.length;i++)bytes.push(u.charCodeAt(i));
+var EC=[0,10,16,26,18,24,16,18,22,22,26],NB=[0,1,1,1,2,2,4,4,4,5,5];
+function raw(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+var ver=0,cap=0;for(var v=1;v<=10;v++){var dc=Math.floor(raw(v)/8)-EC[v]*NB[v],cb=v<10?8:16;if(bytes.length*8+4+cb<=dc*8){ver=v;cap=dc;break}}
+if(!ver)return null;
+var bits=[];function put(val,n){for(var i=n-1;i>=0;i--)bits.push((val>>>i)&1)}
+put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(function(b){put(b,8)});
+for(var t=0;t<4&&bits.length<cap*8;t++)bits.push(0);while(bits.length%8)bits.push(0);
+var data=[];for(var i=0;i<bits.length;i+=8){var x=0;for(var j=0;j<8;j++)x=x*2+bits[i+j];data.push(x)}
+for(var p=0xEC;data.length<cap;p^=0xEC^0x11)data.push(p);
+/* Reed-Solomon */
+var EXP=[],LOG=[];(function(){var x=1;for(var i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D}for(i=255;i<512;i++)EXP[i]=EXP[i-255]})();
+function mul(a,b){return a&&b?EXP[LOG[a]+LOG[b]]:0}
+function gen(n){var g=[1];for(var i=0;i<n;i++){var ng=new Array(g.length+1).fill(0);for(var j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],EXP[i])}g=ng}return g}
+function rs(d,n){var g=gen(n),r=new Array(n).fill(0);d.forEach(function(b){var f=b^r[0];r.shift();r.push(0);for(var i=0;i<n;i++)r[i]^=mul(g[i+1],f)});return r}
+var nb=NB[ver],el=EC[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),blocks=[],k=0;
+for(var i=0;i<nb;i++){var dl=sl-el+(i<ns?0:1),d=data.slice(k,k+dl);k+=dl;blocks.push({d:d,e:rs(d,el)})}
+var out=[];for(var i=0;i<sl-el+1;i++)blocks.forEach(function(b,j){if(i<b.d.length)out.push(b.d[i])});
+for(var i=0;i<el;i++)blocks.forEach(function(b){out.push(b.e[i])});
+/* matriz */
+var N=ver*4+17,M=[],F=[];for(var y=0;y<N;y++){M.push(new Array(N).fill(false));F.push(new Array(N).fill(false))}
+function fn(x,y,v){M[y][x]=!!v;F[y][x]=true}
+for(var i=0;i<N;i++){fn(6,i,i%2===0);fn(i,6,i%2===0)}
+function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<N&&y>=0&&y<N)fn(x,y,d!==2&&d!==4)}}
+finder(3,3);finder(N-4,3);finder(3,N-4);
+var al=[];if(ver>1){var na=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(na*2-2))*2;al=[6];for(var p=N-7;al.length<na;p-=step)al.splice(1,0,p)}
+al.forEach(function(a,i){al.forEach(function(b,j){if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))return;for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)fn(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)})});
+function fmt(mask){var d=mask,r=d;for(var i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);var b=((d<<10)|r)^0x5412;function g(i){return((b>>>i)&1)===1}
+for(var i=0;i<=5;i++)fn(8,i,g(i));fn(8,7,g(6));fn(8,8,g(7));fn(7,8,g(8));for(var i=9;i<15;i++)fn(14-i,8,g(i));
+for(var i=0;i<8;i++)fn(N-1-i,8,g(i));for(var i=8;i<15;i++)fn(8,N-15+i,g(i));fn(8,N-8,true)}
+fmt(0);
+if(ver>=7){var r=ver;for(var i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);var vb=(ver<<12)|r;for(var i=0;i<18;i++){var c=((vb>>>i)&1)===1,a=N-11+i%3,b=Math.floor(i/3);fn(a,b,c);fn(b,a,c)}}
+var bi=0;for(var right=N-1;right>=1;right-=2){if(right===6)right=5;for(var vert=0;vert<N;vert++)for(var j=0;j<2;j++){var x=right-j,up=((right+1)&2)===0,y=up?N-1-vert:vert;if(!F[y][x]&&bi<out.length*8){M[y][x]=((out[bi>>>3]>>>(7-(bi&7)))&1)===1;bi++}}}
+function mk(m,x,y){switch(m){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0}}
+function apply(m){for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(!F[y][x]&&mk(m,x,y))M[y][x]=!M[y][x]}
+function pen(){var s=0,i,j;function line(a){var n=0,run=1;for(i=1;i<=a.length;i++){if(i<a.length&&a[i]===a[i-1])run++;else{if(run>=5)s+=run-2;run=1}}var str=a.map(function(c){return c?'1':'0'}).join('');var m=str.match(/(?=(00001011101|10111010000))/g);if(m)s+=40*m.length}
+for(i=0;i<N;i++){line(M[i]);line(M.map(function(r){return r[i]}))}
+for(i=0;i<N-1;i++)for(j=0;j<N-1;j++){var c=M[i][j];if(c===M[i][j+1]&&c===M[i+1][j]&&c===M[i+1][j+1])s+=3}
+var dk=0;M.forEach(function(r){r.forEach(function(c){if(c)dk++})});s+=Math.floor(Math.abs(dk*20-N*N*10)/(N*N))*10;return s}
+var best=0,bp=1e9;for(var m=0;m<8;m++){apply(m);fmt(m);var p=pen();if(p<bp){bp=p;best=m}apply(m)}
+apply(best);fmt(best);return{size:N,mods:M,ver:ver}}
+
+var ECO_AREAS=['Departamento de palanca','Líder de mesa','Limpieza','Comedor de caminantes','Comedor de servidores','Cocina','Salón de charla','Suministro','Charlista','Música','Intercesión / Santísimo','Moderador','Otros'];window.ECO_AREAS=ECO_AREAS;
+function areaPick(host,sel,other){host.textContent='';host.className='arg';var oi=null;
+ECO_AREAS.forEach(function(a){var c=el('input',{type:'checkbox','data-a':a});if((sel||[]).indexOf(a)>=0)c.checked=true;var l=el('label',{cls:'ck'},[c,el('span',{text:a})]);host.appendChild(l);
+if(a==='Otros'){oi=el('input',{type:'text',placeholder:'¿Cuál otra área?',maxlength:'100',value:other||'','aria-label':'Otra área',style:'margin:4px 0 6px;width:100%;box-sizing:border-box'});oi.hidden=!c.checked;host.appendChild(oi);c.addEventListener('change',function(){oi.hidden=!c.checked;if(c.checked)oi.focus()})}});
+return function(){var a=[];host.querySelectorAll('input[data-a]').forEach(function(c){if(c.checked)a.push(c.getAttribute('data-a'))});return{areas:a,other:a.indexOf('Otros')>=0&&oi?oi.value.trim():''}}}
+window.ecoAreaPick=areaPick;
+function areasText(m){var a=(m.areas||[]).map(function(x){return x==='Otros'&&m.areaOther?'Otros: '+m.areaOther:x});return a.join(', ')}
 /* ---------- Servidores del retiro ---------- */
 var SKINDS={prep:'Preparación de retiro',srv:'Retiro de servidores',otra:'Otra reunión'};
-var sSel=null,sTab='s';
+var sSel=null,sTab='s',sWid=null,sUn=null;
 function SV(){var d=Store.get('eco:servidores',null);if(!d||typeof d!=='object'||Array.isArray(d))d={};return d}
 function svSaveAll(d){Store.set('eco:servidores',d)}
 function sRets(){var l=Store.get('emaus:retiros',[]);if(!Array.isArray(l))l=[];var t=today();
@@ -1201,22 +1281,26 @@ return items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
 function sAtt(R,sv){var n=0,e=0;R.meetings.forEach(function(r){if(r.present.indexOf(sv.id)>=0)n++;else if((r.exc||[]).indexOf(sv.id)>=0)e++});return{n:n,N:R.meetings.length,e:e,f:R.meetings.length-n-e}}
 function renderS(){var rs=sRets(),sel=$('sret');sel.textContent='';
 if(!rs.length){$('sempty').hidden=false;$('sbody').hidden=true;$('sretw').hidden=true;$('shead').hidden=true;return}
-$('shead').hidden=false;$('sretw').hidden=rs.length<2;$('sempty').hidden=true;$('sbody').hidden=false;
-if(!sSel||!rs.some(function(r){return r.id===sSel}))sSel=rs[0].id;
-rs.forEach(function(r){var o=el('option',{value:r.id,text:r.t+' · '+fd(pd(r.d))});if(r.id===sSel)o.selected=true;sel.appendChild(o)});
+$('sempty').hidden=true;
+if(sSel&&!rs.some(function(r){return r.id===sSel}))sSel=null;
+$('sretw').hidden=!!sSel;$('shead').hidden=!sSel;$('sbody').hidden=!sSel;
+if(!sSel){rs.forEach(function(r){var done=addD(pd(r.d),2)<today(),n=Math.round((pd(r.d)-today())/DAY),b=el('button',{type:'button'});
+var t=el('div',{cls:'rt'});t.appendChild(el('b',{text:r.t}));t.appendChild(el('i',{text:'Viernes '+fd(pd(r.d))+' · '+(done?'ya se realizó':(n>0?'faltan '+n+' días':'esta semana'))}));b.appendChild(t);
+b.appendChild(el('i',{cls:'rch','aria-hidden':'true',text:'›'}));
+b.addEventListener('click',function(){sSel=r.id;sTab='s';sst('');renderS();window.scrollTo(0,0)});sel.appendChild(b)});return}
 var rt=rs.filter(function(r){return r.id===sSel})[0],R=sRT();
 $('shn').textContent=rt.t;$('shl').textContent=rt.lm?'«'+rt.lm+'»':'';$('shl').hidden=!rt.lm;$('shd').textContent='Viernes '+fd(pd(rt.d))+' – domingo '+fd(addD(pd(rt.d),2))+' · '+({true:'ya se realizó',false:(function(){var n=Math.round((pd(rt.d)-today())/DAY);return n>0?'faltan '+n+' días':'esta semana'})()})[String(addD(pd(rt.d),2)<today())];$('sdate').textContent='Resumen del retiro';
 var np=R.meetings.filter(function(r){return r.kind==='prep'&&(!r.slot||r.slot.charAt(0)==='p')}).length,ns=R.meetings.filter(function(r){return r.kind==='srv'}).length;
 $('sn1').textContent=String(R.servers.length);$('sn2').textContent=np+'/9';$('sn3').textContent=ns+'/1';
 var tot=Math.min(np,9)+Math.min(ns,1);$('spb').style.width=(tot*10)+'%';$('spt').textContent=tot+' de 10 reuniones con asistencia tomada (9 de preparación + retiro de servidores)';
 $('stabs').setAttribute('aria-pressed',sTab==='s'?'true':'false');$('stabr').setAttribute('aria-pressed',sTab==='r'?'true':'false');
-$('sreg').hidden=sTab!=='r';$('ssearchw').hidden=sTab!=='s';$('scopy').hidden=sTab!=='s';$('spdf').hidden=false;
+$('sreg').hidden=sTab!=='r';$('sqr').hidden=sTab!=='s';if(sWid!==sSel){sWid=sSel;sInsWatch()}$('ssearchw').hidden=sTab!=='s';$('scopy').hidden=sTab!=='s';$('spdf').hidden=false;
 var box=$('slist');box.textContent='';
-if(sTab==='s'){var q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0});
+if(sTab==='s'){var q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0||(m.parish||'').toLowerCase().indexOf(q)>=0});
 if(!R.servers.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay servidores en este retiro. Toca el botón de persona con + para agregarlos.'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay servidores con esa búsqueda.'}));return}
 l.forEach(function(m){var a=sAtt(R,m),row=el('div',{cls:'mrow2'});row.appendChild(el('div',{cls:'mav','aria-hidden':'true',text:initials(m.name)}));
-row.appendChild(el('div',{cls:'mi'},[el('b',{text:m.name}),el('div',{cls:'ms',text:a.N?('Asistencia: '+a.n+'/'+a.N+(a.f?' · '+a.f+' sin aviso':'')):'Aún sin reuniones'})]));
+row.appendChild(el('div',{cls:'mi'},[el('b',{text:m.name}),(m.parish||(m.areas&&m.areas.length))?el('div',{cls:'ms',text:[m.parish,areasText(m)].filter(Boolean).join(' · ')}):el('i',{style:'display:none'}),el('div',{cls:'ms',text:a.N?('Asistencia: '+a.n+'/'+a.N+(a.f?' · '+a.f+' sin aviso':'')):'Aún sin reuniones'})]));
 var dt=el('button',{type:'button',cls:'mdots'});dt.innerHTML=svg('dots',20);dt.setAttribute('aria-label','Acciones de '+m.name);row.appendChild(dt);
 row.addEventListener('click',function(){sOpenSheet(m)});box.appendChild(row)})}
 else{var ml=sAll(R),t0=iso(today()),nx=null;
@@ -1231,7 +1315,8 @@ mi.appendChild(el('div',{cls:'mst2 '+(taken?'ok':(it.date<t0?'risk':'inf')),},[e
 row.appendChild(mi);
 var ed=el('button',{type:'button',cls:taken?'sm':'sm',text:taken?'Ver y editar':'Registrar asistencia',style:'margin:0;flex:none'});ed.setAttribute('aria-label',(taken?'Editar':'Registrar')+' asistencia del '+fd(pd(it.date)));row.appendChild(ed);
 row.addEventListener('click',function(){sOpenMeeting(r?r.id:null,it.slot)});box.appendChild(row)})}}
-$('sret').addEventListener('change',function(){sSel=this.value;sst('');renderS()});
+$('sqr').addEventListener('click',sOpenQR);
+$('sback').addEventListener('click',function(){sSel=null;sWid=null;sInsWatch();sst('');renderS();window.scrollTo(0,0)});
 $('stabs').addEventListener('click',function(){sTab='s';sst('');renderS()});
 $('stabr').addEventListener('click',function(){sTab='r';sst('');renderS()});
 $('ssearch').addEventListener('input',function(){if(sTab==='s')renderS()});
@@ -1246,24 +1331,25 @@ b.appendChild(shItem('button','hist','Historial de asistencia',{type:'button'},f
 b.appendChild(shItem('button','phone','Contactar servidor',{type:'button'},function(){shContact(m)}))}
 function sProfile(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var R=sRT(),a=sAtt(R,m),last=null;R.meetings.forEach(function(r){if(r.present.indexOf(m.id)>=0){var d=sEff(R,r).date;if(!last||d>last)last=d}});
 var ph=el('div',{cls:'shk'},[el('span',{text:'Teléfono'})]);if(m.phone){ph.appendChild(el('a',{href:'tel:'+m.phone.replace(/[^\d+]/g,''),text:m.phone,style:'color:var(--a)'}))}else ph.appendChild(el('span',{text:'No registrado'}));b.appendChild(ph);
-b.appendChild(shRow('Correo',m.email||'No registrado'));b.appendChild(shRow('Última asistencia',last?fd(pd(last)):'Aún sin asistencias'));
+b.appendChild(shRow('Correo',m.email||'No registrado'));b.appendChild(shRow('Parroquia o hermandad',m.parish||'No registrada'));b.appendChild(shRow('Áreas donde ha servido',areasText(m)||'No registradas'));if(m.via==='qr')b.appendChild(shRow('Registro','Se inscribió con el código QR'));b.appendChild(shRow('Última asistencia',last?fd(pd(last)):'Aún sin asistencias'));
 b.appendChild(el('div',{cls:'shn',text:a.N?('Asistió a '+a.n+' de '+a.N+' reuniones de este retiro'+(a.e||a.f?' · '+a.e+' con aviso · '+a.f+' sin aviso':'')+'.'):'Aún no se ha tomado asistencia en este retiro.'}))}
 function sHist(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var R=sRT();
 var rs=R.meetings.slice().sort(function(a,c){var x=sEff(R,a).date,y=sEff(R,c).date;return x<y?1:-1});
 if(!rs.length){b.appendChild(el('div',{cls:'shn',text:'Aún no se ha tomado asistencia en este retiro.'}));return}
 rs.forEach(function(r){var st=r.present.indexOf(m.id)>=0?'Presente':((r.exc||[]).indexOf(m.id)>=0?'Avisó':'Faltó sin aviso');b.appendChild(shRow(fdl(pd(sEff(R,r).date))+' · '+sKindLabel(R,r),st))})}
 /* formulario de servidor */
-function sOpenServer(id){var R=sRT(),m=id?R.servers.filter(function(x){return x.id===id})[0]:{name:'',phone:'',email:''};if(!m)return;
+function sOpenServer(id){var R=sRT(),m=id?R.servers.filter(function(x){return x.id===id})[0]:{name:'',phone:'',email:'',parish:'',areas:[],areaOther:''};if(!m)return;
 var box=$('sform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar servidor':'Agregar servidor',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'});function f(i,lab,ty,v,ph){return el('div',{cls:'fld'},[el('label',{for:i,text:lab}),el('input',{type:ty,id:i,value:v||'',placeholder:ph||'',autocomplete:'off'})])}
-card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));
+card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));card.appendChild(f('sv-q','Parroquia o hermandad de qué parroquia','text',m.parish,'Ej.: San José, Dover'));
+var arl=el('div',{cls:'fld'},[el('label',{text:'Áreas en las que ha servido antes'})]),arh=el('div');arl.appendChild(arh);card.appendChild(arl);var arGet=areaPick(arh,m.areas,m.areaOther);
 card.appendChild(el('div',{id:'sv-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
 if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Quitar de este retiro'});dl.addEventListener('click',function(){if(dl.getAttribute('data-armed')!=='1'){dl.setAttribute('data-armed','1');dl.textContent='¿Seguro? Toca otra vez';return}
 var R2=sRT();R2.servers=R2.servers.filter(function(x){return x.id!==id});R2.meetings.forEach(function(r){r.present=r.present.filter(function(p){return p!==id});r.exc=(r.exc||[]).filter(function(p){return p!==id})});sWrite(R2);sClose('Servidor quitado.')});card.appendChild(dl)}
 box.appendChild(card);sShow('form');$('sv-n').focus();
 sv.addEventListener('click',function(){var n=$('sv-n').value.trim();if(!n){$('sv-e').textContent='Escribe el nombre.';$('sv-n').focus();return}
-var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=$('sv-p').value.trim();o.email=$('sv-m').value.trim();if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
+var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=$('sv-p').value.trim();o.email=$('sv-m').value.trim();o.parish=$('sv-q').value.trim();var ag=arGet();o.areas=ag.areas;o.areaOther=ag.other;if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
 cn.addEventListener('click',function(){sClose('')})}
 function sClose(msg){sShow('list');renderS();sst(msg||'')}
 /* formulario de reunión de servidores */
@@ -1310,21 +1396,170 @@ var R2=sRT(),o=id?R2.meetings.filter(function(x){return x.id===id})[0]:{id:uid()
 if(fixed){o.slot=slot;o.kind=sl.kind;o.other=''}else if(legacy){o.kind=rec.kind}else{o.kind='otra';o.other=ot}
 o.date=d;o.tema=$('sf-s').value.trim();o.present=pr;o.exc=ex;if(!id)R2.meetings.push(o);sWrite(R2);sTab='r';sClose('Asistencia guardada: '+pr.length+(pr.length===1?' presente.':' presentes.'))});
 cn.addEventListener('click',function(){sClose('')})}
+/* inscripción por QR */
+function sInsWatch(){if(sUn){try{sUn()}catch(e){}sUn=null}var db=window.ecoDB&&window.ecoDB();if(!db||!sSel)return;var id=sSel;
+try{sUn=db.collection('inscripciones').where('retiro','==',id).onSnapshot(function(q){if(sSel!==id||q.empty)return;var R=sRT(),dig=function(t){return String(t||'').replace(/\D/g,'')},n=0,docs=[];
+q.forEach(function(d){docs.push(d.id);var x=d.data()||{};if(R.servers.some(function(s){return s.id===d.id}))return;var nm=String(x.name||'').trim();if(!nm)return;
+var dup=R.servers.some(function(s){return s.name.trim().toLowerCase()===nm.toLowerCase()||(dig(x.phone).length>6&&dig(s.phone)===dig(x.phone))});if(dup)return;
+R.servers.push({id:d.id,name:nm,phone:String(x.phone||''),email:String(x.email||''),parish:String(x.parish||''),areas:Array.isArray(x.areas)?x.areas.map(String):[],areaOther:String(x.areaOther||''),via:'qr'});n++});
+if(n){sWrite(R);renderS();sst(n===1?'Se inscribió 1 servidor con el código QR.':'Se inscribieron '+n+' servidores con el código QR.')}
+docs.forEach(function(i){db.collection('inscripciones').doc(i).delete().catch(function(){})})},function(){})}catch(e){}}
+function qrDraw(cv,r,px){var q=4,n=r.size+q*2;cv.width=n*px;cv.height=n*px;var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#111';
+for(var y=0;y<r.size;y++)for(var x=0;x<r.size;x++)if(r.mods[y][x])c.fillRect((x+q)*px,(y+q)*px,px,px)}
+/* Invitación PDF del retiro (con QR) */
+var FW={R:{u:[722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611],l:[444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444],q:444},
+B:{u:[722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667],l:[500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444],q:500},
+I:{u:[611,611,667,722,611,611,722,722,333,444,667,556,833,667,722,611,722,611,500,556,722,611,833,611,556,556],l:[500,500,444,500,444,278,500,500,278,278,444,278,722,500,500,500,500,389,389,278,500,444,667,444,444,389],q:500},
+H:{u:[667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611],l:[556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500],q:556,d:556,s:278}};
+FW.HB=FW.H;
+function fwid(f,s,sz){var T=FW[f],w=0,k=f==='HB'?1.07:1;s=String(s);for(var i=0;i<s.length;i++){var ch=s.charAt(i),b=ch.normalize?ch.normalize('NFD').charAt(0):ch,c=b.charCodeAt(0),v;
+if(c>=65&&c<=90)v=T.u[c-65];else if(c>=97&&c<=122)v=T.l[c-97];else if(c>=48&&c<=57)v=500;else if(ch===' ')v=250;else if(/[.,·]/.test(ch))v=250;else if(/[:;!¡()\/]/.test(ch))v=(f==='H'||f==='HB')?278:(ch==='!'||ch==='¡'||ch==='('||ch===')'?333:278);else if(ch==='-')v=333;else if(ch==='–')v=500;else if(ch==='—')v=1000;else if(ch==='?')v=T.q;else if(/[“”«»]/.test(ch))v=(f==='B'?500:(f==='I'?556:444));else v=500;
+if(f==='H'||f==='HB'){if(c>=48&&c<=57)v=556;if(ch===' ')v=278;if(/[.,·]/.test(ch))v=278;if(ch==='-')v=333}w+=v*k}return w*sz/1000}
+function fwrap(s,f,sz,max){var ws=String(s).split(/\s+/),out=[],cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(fwid(f,t,sz)>max&&cur){out.push(cur);cur=w}else cur=t});if(cur)out.push(cur);return out}
+var FMOT=[['serv','El servicio (jarra y palangana)',/serv|lava|humild/],['resu','La resurrección (amanecer y tumba vacía)',/resucit|resurrec|pascua|vencio|victori|tumba|\bvive\b|\bvivo\b/],['camino','El camino (sendero al amanecer)',/camin|ven y ver|sigueme|segui|peregrin|jornada|\bruta\b/],['pan','La Eucaristía (pan y cáliz)',/\bpan\b|eucarist|\bcena\b|parti|\bmesa\b|aliment|comulg|cuerpo|sangre|\bcali/],['fuego','El Espíritu Santo (llama)',/espiritu|fuego|llama|pentecost|ardi|enviad|envia|soplo/],['luz','La luz (vela encendida)',/\bluz\b|lampar|brill|ilumin|candel|tiniebl|\bmundo\b/],['amor','El amor (corazón y cruz)',/\bamor|\bamar|\bama\b|\bames\b|amaos|\bamad|miseric|caridad|corazon|compasi/],['agua','El agua viva (gotas y olas)',/\bagua|\bsed\b|fuente|bautis|\brio\b|manantial|bebe/],['vid','La vid (racimo de uvas)',/\bvid\b|vina|viñ|sarmiento|fruto|permanec/],['cruz','La cruz (cruz y rayos)',/\bcruz|redenc|sufr|cargar|crucific|sacrific/]];
+var FPAL=[[[43,33,71],[92,54,62]],[[18,38,74],[58,84,120]],[[66,24,38],[130,66,60]],[[22,54,46],[70,110,86]],[[20,50,62],[64,112,122]],[[52,36,24],[120,84,52]]];
+function fhash(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function flyerStyle(rt){var lm=String(rt.lm||'').normalize?String(rt.lm||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase():String(rt.lm||'').toLowerCase(),m=null,why='según el lema';
+for(var i=0;i<FMOT.length;i++){if(lm&&FMOT[i][2].test(lm)){m=FMOT[i];break}}
+var h=fhash(rt.id||rt.t);if(!m){m=FMOT[h%FMOT.length];why='elegida para este retiro'}
+var mn=String(rt.t||'').match(/^(\d+)/),pi=mn?(+mn[1]-1)%FPAL.length:(h>>>3)%FPAL.length;return{key:m[0],name:m[1],why:why,pal:FPAL[pi]}}
+function ecoFlyer(rt,qr){
+var W=612,H=792,P=[],MES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+var FN={R:'F1',B:'F2',I:'F3',H:'F4',HB:'F5'};
+function Y(v){return(H-v).toFixed(2)}function C(c){return(c[0]/255).toFixed(3)+' '+(c[1]/255).toFixed(3)+' '+(c[2]/255).toFixed(3)}
+var ST0=flyerStyle(rt),PUR=ST0.pal[0],GOLD=[224,184,92],CRM=[247,244,238],RED=[155,45,45],INK=[38,32,50],BRN=[150,110,35],GRY=[98,98,110];
+var MAP={'“':0x93,'”':0x94,'‘':0x91,'’':0x92,'–':0x96,'—':0x97,'•':0x95,'«':0xAB,'»':0xBB};
+function enc(s){var o='';for(var i=0;i<s.length;i++){var ch=s.charAt(i),c=MAP[ch]||s.charCodeAt(i);if(c>255)c=63;ch=String.fromCharCode(c);if(ch==='('||ch===')'||ch==='\\')o+='\\';o+=ch}return o}
+function txt(s,x,y,f,sz,c,al,tr){s=String(s);tr=tr||0;var w=fwid(f,s,sz)+tr*(s.length-1);if(al==='c')x-=w/2;else if(al==='r')x-=w;
+P.push('BT '+C(c)+' rg /'+FN[f]+' '+sz+' Tf '+tr+' Tc '+x.toFixed(2)+' '+Y(y)+' Td ('+enc(s)+') Tj ET')}
+function rect(x,y,w,h,c){P.push(C(c)+' rg '+x.toFixed(2)+' '+Y(y+h)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f')}
+function rrect(x,y,w,h,r,fill,stroke,lw){var X=function(v){return v.toFixed(2)},k=.5523*r,t=y,b=y+h,l=x,rr=x+w;
+P.push((fill?C(fill)+' rg ':'')+(stroke?C(stroke)+' RG '+lw+' w ':'')+X(l+r)+' '+Y(t)+' m '+X(rr-r)+' '+Y(t)+' l '+X(rr-r+k)+' '+Y(t)+' '+X(rr)+' '+Y(t+r-k)+' '+X(rr)+' '+Y(t+r)+' c '+X(rr)+' '+Y(b-r)+' l '+X(rr)+' '+Y(b-r+k)+' '+X(rr-r+k)+' '+Y(b)+' '+X(rr-r)+' '+Y(b)+' c '+X(l+r)+' '+Y(b)+' l '+X(l+r-k)+' '+Y(b)+' '+X(l)+' '+Y(b-r+k)+' '+X(l)+' '+Y(b-r)+' c '+X(l)+' '+Y(t+r)+' l '+X(l)+' '+Y(t+r-k)+' '+X(l+r-k)+' '+Y(t)+' '+X(l+r)+' '+Y(t)+' c '+(fill&&stroke?'B':fill?'f':'S'))}
+function ell(cx,cy,rx,ry,fill,stroke,lw){var X=function(v){return v.toFixed(2)},kx=.5523*rx,ky=.5523*ry;
+P.push((fill?C(fill)+' rg ':'')+(stroke?C(stroke)+' RG '+lw+' w ':'')+X(cx+rx)+' '+Y(cy)+' m '+X(cx+rx)+' '+Y(cy-ky)+' '+X(cx+kx)+' '+Y(cy-ry)+' '+X(cx)+' '+Y(cy-ry)+' c '+X(cx-kx)+' '+Y(cy-ry)+' '+X(cx-rx)+' '+Y(cy-ky)+' '+X(cx-rx)+' '+Y(cy)+' c '+X(cx-rx)+' '+Y(cy+ky)+' '+X(cx-kx)+' '+Y(cy+ry)+' '+X(cx)+' '+Y(cy+ry)+' c '+X(cx+kx)+' '+Y(cy+ry)+' '+X(cx+rx)+' '+Y(cy+ky)+' '+X(cx+rx)+' '+Y(cy)+' c '+(fill&&stroke?'B':fill?'f':'S'))}
+function poly(pts,fill){var s=C(fill)+' rg ';pts.forEach(function(p,i){s+=p[0].toFixed(2)+' '+Y(p[1])+(i?' l ':' m ')});P.push(s+'f')}
+function line(x1,y1,x2,y2,c,w){P.push(C(c)+' RG '+w+' w 1 J '+x1.toFixed(2)+' '+Y(y1)+' m '+x2.toFixed(2)+' '+Y(y2)+' l S')}
+/* título */
+var t=String(rt.t||'Retiro').trim(),ORD=['','Primer','Segundo','Tercer','Cuarto','Quinto','Sexto','Séptimo','Octavo','Noveno','Décimo'],mn=t.match(/^(\d+)/),ord=mn&&ORD[+mn[1]]?ORD[+mn[1]]:'';
+var gen=/mujeres/i.test(t)?'MUJERES':(/hombres/i.test(t)?'HOMBRES':''),isE=/ema[uú]s|retiro/i.test(t),top,main;
+if(isE){top=(/retiro/i.test(t)?(ord?ord+' retiro de':'retiro de'):'').toUpperCase();main='EMAÚS'}else{top='';main=t.toUpperCase()}
+/* fondo */
+rect(0,0,W,410,PUR);rect(0,410,W,H-410,CRM);
+P.push('q 0 '+Y(410)+' '+W+' 410 re W n');for(var i=0;i<9;i++){var k=i/8,r=330-i*34,cc=[0,1,2].map(function(j){return Math.round(PUR[j]+(ST0.pal[1][j]-PUR[j])*k)});ell(306,350,r,r*.9,cc)}P.push('Q');
+/* texto superior */
+if(top)txt(top,W/2,86,'B',15,GOLD,'c',7);
+var msz=96;while(msz>40&&fwid('B',main,msz)>500)msz-=4;txt(main,W/2,main.length>8?170:178,'B',msz,CRM,'c',main.length>8?0:2);
+if(gen)txt(gen,W/2,232,'B',30,CRM,'c',16);
+var lm=String(rt.lm||'').replace(/^[«"“\s¡]+|[»"”\s]+$/g,'').trim();
+if(lm){var q=fwrap('“'+(rt.lm.charAt(0)==='¡'?'¡':'')+lm+'”','I',16,440).slice(0,2);q.forEach(function(l,i){txt(l,W/2,268+i*20,'I',16,CRM,'c')})}
+/* ilustración según el lema */
+function path(ops,fill,stroke,lw){var o=(fill?C(fill)+' rg ':'')+(stroke?C(stroke)+' RG '+lw+' w 1 J 1 j ':'');ops.forEach(function(q){var c=q[0],v=q.slice(1),t='';for(var i=0;i<v.length;i+=2)t+=v[i].toFixed(2)+' '+Y(v[i+1])+' ';o+=c==='Z'?'h ':t+c.toLowerCase()+' '});P.push(o+(fill&&stroke?'B':fill?'f':stroke?'S':'n'))}
+var DK=PUR.map(function(v){return Math.round(v*.55)}),LT=[232,196,110],G2=[214,172,84],CR2=[246,242,232],BL=[156,190,218];
+function rays(cx,cy,r0,r1,n,a0,a1,c,w){for(var i=0;i<n;i++){var a=a0+(a1-a0)*i/(n-1);line(cx+r0*Math.cos(a),cy+r0*Math.sin(a),cx+r1*Math.cos(a),cy+r1*Math.sin(a),c,w)}}
+function drop(cx,cy,s,c){path([['M',cx,cy-18*s],['C',cx+4*s,cy-8*s,cx+12*s,cy-2*s,cx+12*s,cy+6*s],['C',cx+12*s,cy+16*s,cx-12*s,cy+16*s,cx-12*s,cy+6*s],['C',cx-12*s,cy-2*s,cx-4*s,cy-8*s,cx,cy-18*s],['Z']],c)}
+var M={
+serv:function(){ell(258,324,25,22,G2);poly([[276,308],[304,318],[284,336]],G2);ell(258,322,18,15,[226,190,104]);ell(236,320,9,9,null,G2,4.5);
+P.push(C(BL)+' RG 3.2 w 1 J 1 j 302.00 '+Y(320)+' m 308.00 '+Y(340)+' 306.00 '+Y(352)+' 308.00 '+Y(366)+' c S');
+path([['M',226,368],['L',386,368],['C',386,394,348,404,306,404],['C',264,404,226,394,226,368],['Z']],G2);
+ell(306,368,80,12,LT);ell(306,368,68,7.5,[156,190,218]);rrect(382,352,20,46,3,CR2,null);line(386,368,398,368,[210,200,180],.8);line(386,376,398,376,[210,200,180],.8)},
+resu:function(){rays(306,372,34,92,13,-Math.PI*.96,-Math.PI*.04,[196,160,84],1.4);ell(306,372,28,28,LT);ell(306,372,20,20,[246,214,130]);
+ell(306,436,190,62,DK);rrect(284,364,44,50,18,[14,10,26],null);ell(360,388,19,19,[176,166,156]);ell(360,388,13,13,[196,186,176]);line(236,380,236,350,[214,172,84],3);line(226,360,246,360,[214,172,84],3)},
+camino:function(){rays(306,344,26,60,9,-Math.PI*.92,-Math.PI*.08,[196,160,84],1.2);ell(306,344,20,20,LT);
+path([['M',150,410],['L',150,372],['C',200,352,250,348,306,350],['C',362,348,412,352,462,372],['L',462,410],['Z']],DK);
+path([['M',250,410],['C',286,392,300,372,302,346],['L',310,346],['C',312,372,326,392,362,410],['Z']],[226,190,104]);
+for(var k=0;k<4;k++){var yy=404-k*14,ww=4.4-k*1;rect(306-ww/2,yy-7,ww,8,DK)}
+line(220,380,220,362,G2,2.6);line(213,368,227,368,G2,2.6)},
+pan:function(){rays(306,350,40,74,11,-Math.PI*.9,-Math.PI*.1,[196,160,84],1.2);path([['M',280,334],['L',332,334],['L',325,356],['C',322,366,314,370,306,370],['C',298,370,290,366,287,356],['Z']],G2);
+rect(302,370,8,16,G2);ell(306,390,22,6,G2);ell(306,316,17,17,CR2);line(306,304,306,328,G2,2.2);line(295,314,317,314,G2,2.2);
+ell(232,386,36,14,[200,150,70]);ell(232,382,34,12,[222,172,86]);line(214,376,222,388,[170,120,50],1.4);line(230,374,238,388,[170,120,50],1.4);line(246,376,254,388,[170,120,50],1.4)},
+fuego:function(){path([['M',306,292],['C',332,318,346,340,334,368],['C',326,392,286,392,278,368],['C',270,346,294,330,306,292],['Z']],[232,140,52]);
+path([['M',306,326],['C',322,344,328,358,320,374],['C',314,386,298,386,292,374],['C',286,358,298,344,306,326],['Z']],[250,208,108]);
+path([['M',248,336],['C',260,350,266,362,258,374],['C',252,382,240,380,238,372],['C',236,360,244,350,248,336],['Z']],[238,160,70]);
+path([['M',364,336],['C',352,350,346,362,354,374],['C',360,382,372,380,374,372],['C',376,360,368,350,364,336],['Z']],[238,160,70]);rays(306,350,60,92,9,-Math.PI*.85,-Math.PI*.15,[196,160,84],1.2)},
+luz:function(){rays(306,330,22,70,15,-Math.PI*.98,-Math.PI*.02,[196,160,84],1.3);ell(306,330,30,30,[PUR[0]+30,PUR[1]+26,PUR[2]+30]);ell(306,330,20,20,[PUR[0]+60,PUR[1]+50,PUR[2]+50]);
+rrect(293,342,26,56,3,CR2,null);line(293,356,319,356,[220,210,190],.8);path([['M',306,306],['C',316,318,316,330,306,336],['C',296,330,296,318,306,306],['Z']],[250,208,108]);path([['M',306,316],['C',311,324,311,330,306,334],['C',301,330,301,324,306,316],['Z']],[255,236,170]);ell(306,400,34,6,[190,150,60])},
+amor:function(){rays(306,350,50,84,11,-Math.PI*.9,-Math.PI*.1,[196,160,84],1.2);path([['M',306,394],['C',246,356,262,310,290,310],['C',302,310,306,322,306,328],['C',306,322,312,310,324,310],['C',352,310,366,356,306,394],['Z']],[196,70,80]);
+line(306,332,306,372,CR2,5);line(290,348,322,348,CR2,5)},
+agua:function(){drop(306,334,1.6,BL);drop(248,356,.9,[190,214,232]);drop(364,350,1,[190,214,232]);
+[388,398].forEach(function(y,i){path([['M',230,y],['C',256,y-8,282,y+8,306,y],['C',330,y-8,356,y+8,382,y]],null,i?[130,170,205]:BL,2.2)})},
+vid:function(){path([['M',306,304],['C',306,296,312,290,322,288]],null,[110,150,80],3);path([['M',312,296],['C',332,284,352,292,356,308],['C',336,314,320,308,312,296],['Z']],[96,150,96]);
+var C0=[[286,324],[306,324],[326,324],[296,342],[316,342],[286,342],[326,342],[306,360],[296,378],[316,378],[306,396]];C0.sort(function(a,b){return a[1]-b[1]});
+[[286,326],[306,326],[326,326],[296,344],[316,344],[306,362]].forEach(function(p){ell(p[0],p[1],10,10,[128,78,150]);ell(p[0]-3,p[1]-3,3,3,[190,150,205])});
+[[276,344],[336,344],[286,362],[326,362],[296,380],[316,380],[306,396]].forEach(function(p){ell(p[0],p[1],10,10,[110,66,134])})},
+cruz:function(){rays(306,350,50,88,13,-Math.PI*.95,-Math.PI*.05,[196,160,84],1.3);rect(297,294,18,108,G2);rect(268,322,76,18,G2);rect(300,297,12,102,LT);rect(271,325,70,12,LT)}
+};
+P.push('q 0 '+Y(410)+' '+W+' 410 re W n');M[ST0.key]();P.push('Q');
+/* fecha, parroquia */
+var f=rt.d.split('-'),d0=new Date(+f[0],+f[1]-1,+f[2]),d2=new Date(+f[0],+f[1]-1,+f[2]+2),ds=d0.getMonth()===d2.getMonth()?d0.getDate()+' – '+d2.getDate()+' DE '+MES[d0.getMonth()]+' · '+d0.getFullYear():d0.getDate()+' DE '+MES[d0.getMonth()]+' – '+d2.getDate()+' DE '+MES[d2.getMonth()]+' · '+d2.getFullYear();
+txt(ds,W/2,448,'B',20,RED,'c',3);txt('Parroquia San Miguel Arcángel',W/2,486,'B',27,INK,'c');txt('NETCONG, NEW JERSEY',W/2,506,'H',10.5,GRY,'c',3);line(252,522,360,522,GOLD,1.5);
+/* registro */
+txt('REGISTRO',48,556,'B',10.5,BRN,'l',4);txt('Ficha de Servidores',48,590,'B',28,INK,'l');
+fwrap('Escanea el código QR con la cámara de tu teléfono para llenar tu ficha de registro como servidor del retiro.','H',11.5,330).forEach(function(l,i){txt(l,48,614+i*15,'H',11.5,GRY,'l')});
+line(48,676,64,676,RED,1.6);line(58,671,64,676,RED,1.6);line(58,681,64,676,RED,1.6);txt('ESCANEA AQUÍ',74,680,'B',10.5,RED,'l',2.5);
+rrect(404,536,162,162,14,[255,255,255],GOLD,2);
+var n=qr.size+8,cs=138/n,ox=416+ (138-cs*n)/2,oy=548;
+P.push(C([17,17,17])+' rg');for(var y=0;y<qr.size;y++){var x=0;while(x<qr.size){if(qr.mods[y][x]){var x1=x;while(x1<qr.size&&qr.mods[y][x1])x1++;P.push((ox+(x+4)*cs-.15).toFixed(2)+' '+Y(oy+(y+5)*cs-.15)+' '+((x1-x)*cs+.3).toFixed(2)+' '+(cs+.3).toFixed(2)+' re');x=x1}else x++}}P.push('f');
+/* instrucciones */
+line(48,716,W-48,716,[225,215,195],.8);txt('CÓMO INSCRIBIRTE',48,731,'B',8.5,BRN,'l',3);
+var ST=['Abre la cámara de tu celular.','Apunta al código QR y toca el enlace que aparece.','Llena tu nombre, teléfono, parroquia y áreas donde has servido.','Toca «Enviar mis datos». ¡Listo!'];
+ST.forEach(function(s,i){var x=48+i*131;ell(x+8,750,8,8,GOLD);txt(String(i+1),x+8,753.5,'B',10,PUR,'c');fwrap(s,'H',8.8,104).slice(0,3).forEach(function(l,j){txt(l,x+22,748+j*10.5,'H',8.8,INK,'l')})});
+txt('Hermandad de Emaús · Parroquia San Miguel Arcángel',W/2,786,'H',7.5,GRY,'c');
+/* ensamblar */
+var c=P.join('\n'),objs=[];function add(s){objs.push(s);return objs.length}
+add('<< /Type /Catalog /Pages 2 0 R >>');add('<< /Type /Pages /Kids [8 0 R] /Count 1 >>');
+['Times-Roman','Times-Bold','Times-Italic','Helvetica','Helvetica-Bold'].forEach(function(n){add('<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>')});
+add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');
+add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> /Contents 8 0 R >>');
+/* el contenido es el objeto 8 y la página el 9 */
+objs[1]='<< /Type /Pages /Kids [9 0 R] /Count 1 >>';
+var out='%PDF-1.4\n',off=[];objs.forEach(function(o,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+var xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';off.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+
+function sOpenQR(){var rt=sCurRet();if(!rt)return;var box=$('sform');box.textContent='';
+box.appendChild(el('h2',{text:'Inscripción por código QR',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
+var base=location.origin+location.pathname.replace(/index\.html$/,''),url=base+'?servidor='+encodeURIComponent(rt.id),r=ecoQR(url);
+var card=el('div',{cls:'card'});card.appendChild(el('div',{cls:'qrt',text:rt.t}));
+card.appendChild(el('div',{cls:'ms',text:'Muestra este código en las reuniones de preparación. Cada servidor lo escanea con la cámara de su celular, llena sus datos y aparece solo en la lista de servidores de este retiro. La invitación en PDF toma sola el nombre, el lema y las fechas de este retiro, e incluye este mismo QR y las instrucciones.'}));
+if(!r||!/^https?:/.test(url)){card.appendChild(el('div',{cls:'qrst off',text:'No se pudo crear el código. Abre la app desde su enlace instalado (no desde un archivo) y vuelve a intentar.'}))}
+else{var cv=el('canvas',{cls:'qrcv','aria-label':'Código QR de inscripción para '+rt.t,role:'img'});qrDraw(cv,r,Math.max(2,Math.floor(560/(r.size+8))));card.appendChild(el('div',{cls:'qrw'},[cv]));
+var stt=el('div',{cls:'qrst',role:'status',text:'Comprobando...'});card.appendChild(stt);
+var db=window.ecoDB&&window.ecoDB(),tg=el('button',{type:'button',cls:'sm',text:'Cerrar inscripción'}),open=true;
+function paint(){stt.className='qrst '+(open?'on':'off');stt.textContent=open?'Inscripción abierta: los servidores ya pueden registrarse.':'Inscripción cerrada: el código ya no recibe datos.';tg.textContent=open?'Cerrar inscripción':'Abrir inscripción'}
+function setOpen(v){if(!db)return;db.collection('qr_retiros').doc(rt.id).set({t:rt.t,d:rt.d,open:v}).then(function(){open=v;paint()}).catch(function(){stt.className='qrst off';stt.textContent='No se pudo cambiar. Revisa tu conexión y que las reglas de Firebase estén publicadas.'})}
+if(!db){stt.className='qrst off';stt.textContent='Necesitas iniciar sesión y tener internet para activar la inscripción.';tg.hidden=true}
+else db.collection('qr_retiros').doc(rt.id).get().then(function(d){if(!d.exists){setOpen(true)}else{var x=d.data()||{};open=x.open!==false;if(x.t!==rt.t||x.d!==rt.d)db.collection('qr_retiros').doc(rt.id).set({t:rt.t,d:rt.d,open:open}).catch(function(){});paint()}}).catch(function(){stt.className='qrst off';stt.textContent='No se pudo comprobar. Revisa tu conexión y que las reglas de Firebase estén publicadas.'});
+tg.addEventListener('click',function(){setOpen(!open)});
+var dl=el('button',{type:'button',cls:'act',text:'Descargar invitación (PDF)',style:'margin:0 8px 8px 0'}),sh=el('button',{type:'button',cls:'act alt',text:'Compartir',style:'margin:0 8px 8px 0'}),cp=el('button',{type:'button',cls:'sm',text:'Copiar enlace'});
+var pfn='invitacion-servidores-'+window.ECO_PDF.slug(rt.t)+'.pdf';
+dl.addEventListener('click',function(){try{window.ECO_PDF.save(pfn,ecoFlyer(rt,r)).then(function(x){if(x!=='cancelado')sst('Invitación lista: '+pfn+'.')})}catch(e){sst('No se pudo crear la invitación.')}});
+function copy(){var a=$('stx');function fb(){a.style.display='block';a.value=url;a.focus();a.select();sst('Selecciona el enlace y cópialo.')}try{navigator.clipboard.writeText(url).then(function(){sst('Enlace copiado.')},fb)}catch(e){fb()}}
+cp.addEventListener('click',copy);
+sh.addEventListener('click',function(){var tx='Inscripción de servidores · '+rt.t+'. Llena tus datos aquí: '+url;
+if(!navigator.share){copy();return}var f=null;try{f=new File([new Blob([ecoFlyer(rt,r)],{type:'application/pdf'})],pfn,{type:'application/pdf'})}catch(e){}
+var d2=f&&navigator.canShare&&navigator.canShare({files:[f]})?{title:rt.t,text:tx,files:[f]}:{title:rt.t,text:tx,url:url};navigator.share(d2).catch(function(){})});
+var fst=flyerStyle(rt);card.appendChild(el('div',{cls:'ms',style:'margin:0 0 10px',text:'Ilustración de la invitación: '+fst.name+' ('+fst.why+'). Cada retiro cambia la ilustración y los colores.'}));
+card.appendChild(dl);card.appendChild(sh);card.appendChild(cp);card.appendChild(tg);
+card.appendChild(el('div',{cls:'ms',style:'margin-top:10px;word-break:break-all',text:url}));
+card.appendChild(el('div',{cls:'ms',style:'margin-top:10px',text:'Los datos llegan a la lista de servidores mientras tengas este retiro abierto en la app. Si alguien se inscribe dos veces, no se repite.'}))}
+var bk=el('button',{type:'button',cls:'sm',text:'Volver'});bk.addEventListener('click',function(){sClose('')});card.appendChild(bk);box.appendChild(card);sShow('form')}
+
 /* copiar y PDF */
 function sRetName(){var rt=sRets().filter(function(r){return r.id===sSel})[0];return rt?rt.t:'Retiro'}
-$('scopy').addEventListener('click',function(){var R=sRT(),q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0});
+$('scopy').addEventListener('click',function(){var R=sRT(),q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0||(m.parish||'').toLowerCase().indexOf(q)>=0});
 if(!l.length){sst('No hay nadie en la lista para copiar.');return}
-var t='Servidores · '+sRetName()+': '+l.length+'\n'+l.map(function(m){var a=sAtt(R,m);return m.name+(m.phone?' · '+m.phone:'')+(a.N?' · asistencia '+a.n+'/'+a.N:'')}).join('\n');
+var t='Servidores · '+sRetName()+': '+l.length+'\n'+l.map(function(m){var a=sAtt(R,m);return m.name+(m.phone?' · '+m.phone:'')+(m.parish?' · '+m.parish:'')+(areasText(m)?' · Áreas: '+areasText(m):'')+(a.N?' · asistencia '+a.n+'/'+a.N:'')}).join('\n');
 var a=$('stx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();sst('Selecciona el texto y cópialo.')}
 try{navigator.clipboard.writeText(t).then(function(){sst('Lista copiada.');a.style.display='none'},fb)}catch(e){fb()}});
 $('spdf').addEventListener('click',function(){var R=sRT(),P=window.ECO_PDF;if(!R.servers.length&&!R.meetings.length&&!sCurRet()){sst('Aún no hay datos para el PDF.');return}
-var rows=sSorted(R).map(function(m,i){var a=sAtt(R,m);return[String(i+1),m.name,m.phone||'—',a.N?(a.n+' de '+a.N):'—']});
+var rows=sSorted(R).map(function(m,i){var a=sAtt(R,m);return[String(i+1),m.name,m.phone||'—',m.parish||'—',areasText(m)||'—',a.N?(a.n+' de '+a.N):'—']});
 var mrows=sAll(R).map(function(it,i){return[String(i+1),fdl(pd(it.date)),it.label,it.tema||'—',it.rec?(it.rec.present.length+' de '+R.servers.length):'Pendiente']});
 var doc={title:'Servidores · '+sRetName(),subtitle:R.servers.length+' servidores · '+R.meetings.length+' reuniones con asistencia · Equipo de Coordinación Parroquial',blocks:[
-{h:'Servidores'},{table:{cols:[{h:'#',w:.6,a:'c'},{h:'Nombre',w:3.6,b:true},{h:'Teléfono',w:2,},{h:'Asistencia',w:1.6}],rows:rows}},
+{h:'Servidores'},{table:{cols:[{h:'#',w:.5,a:'c'},{h:'Nombre',w:2.6,b:true},{h:'Teléfono',w:1.8},{h:'Parroquia',w:2.2},{h:'Áreas',w:2.6},{h:'Asist.',w:1.1}],rows:rows,size:8.5}},
 {h:'Reuniones'},{table:{cols:[{h:'#',w:.6,a:'c'},{h:'Fecha',w:2.6},{h:'Tipo',w:2.6},{h:'Tema',w:2.6},{h:'Presentes',w:1.4}],rows:mrows,size:8.5}}]};
 P.make('servidores-del-retiro.pdf',doc,sst)});
-window.addEventListener('hashchange',function(){if((location.hash||'')==='#servidores')renderS()});
+window.addEventListener('hashchange',function(){if((location.hash||'')==='#servidores'){sSel=null;renderS()}});
 window.addEventListener('eco-retiros',function(){renderS()});
 renderS();
 
@@ -1937,7 +2172,31 @@ $('uup').addEventListener('click',function(){var b=this;if(b.getAttribute('data-
 var n=0,jobs=[];SYNCK.forEach(function(k){if(!canWriteKey(k))return;var v;if(k==='emaus:retiros'){try{v=JSON.parse(localStorage.getItem(k)||'null')}catch(e){v=null}}else v=Store.get(k,null);if(v===null||v===undefined)return;n++;jobs.push(DB.collection('datos').doc(docId(k)).set({v:JSON.stringify(v),by:ME.uid,t:FB.firestore.FieldValue.serverTimestamp()}))});
 Promise.all(jobs).then(function(){$('uupm').textContent='Se subieron '+n+' secciones.'}).catch(function(x){$('uupm').textContent=authErr(x)})});
 
-tinit();ginit();cinit();if(CLOUD)cloudBoot();else shareIn();
+window.ecoDB=function(){return CLOUD&&DB&&ME?DB:null};
+/* formulario público de inscripción de servidores (sin iniciar sesión) */
+function pubInit(id){document.body.classList.add('pub');$('pubf').hidden=false;
+function msg(t,ok){$('pub-load').hidden=true;$('pub-form').hidden=true;var m=$('pub-msg');m.hidden=false;m.textContent=t;m.style.color=ok?'':'var(--ot)'}
+if(!CLOUD){msg('Esta inscripción no está disponible ahora. Avisa al equipo de coordinación.');return}
+var base='https://www.gstatic.com/firebasejs/10.14.1/',files=['firebase-app-compat.js','firebase-firestore-compat.js'],i=0;
+function go(){var fb=window.firebase,db;try{fb.initializeApp(window.ECO_FIREBASE);db=fb.firestore()}catch(e){msg('No se pudo iniciar. Intenta de nuevo en un momento.');return}
+db.collection('qr_retiros').doc(id).get().then(function(d){var x=d.exists?(d.data()||{}):null;if(!x||x.open===false){msg('Esta inscripción está cerrada. Si crees que es un error, avisa al equipo de coordinación.');return}
+$('pub-load').hidden=true;$('pub-form').hidden=false;$('pub-t').textContent=x.t||'Retiro';
+if(x.d){var p=String(x.d).split('-');if(p.length===3){var f=new Date(+p[0],+p[1]-1,+p[2]);$('pub-d').textContent='Retiro: viernes '+f.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}}
+var get=window.ecoAreaPick($('pub-a'),[],'');
+$('pub-form').addEventListener('submit',function(e){e.preventDefault();var n=$('pub-n').value.trim(),ph=$('pub-p').value.trim(),q=$('pub-q').value.trim(),er=$('pub-e');
+if(n.length<2){er.textContent='Escribe tu nombre y apellido.';$('pub-n').focus();return}
+if(ph.replace(/\D/g,'').length<7){er.textContent='Escribe tu número de teléfono.';$('pub-p').focus();return}
+if(!q){er.textContent='Escribe tu parroquia (o de qué parroquia es tu hermandad).';$('pub-q').focus();return}
+var ag=get();er.textContent='';var b=$('pub-s');b.disabled=true;b.textContent='Enviando...';
+db.collection('inscripciones').add({retiro:id,name:n,phone:ph,email:$('pub-m').value.trim(),parish:q,areas:ag.areas,areaOther:ag.other,t:fb.firestore.FieldValue.serverTimestamp()}).then(function(){
+msg('¡Listo, '+n.split(' ')[0]+'! Tus datos fueron enviados. Gracias por servir. Ya puedes cerrar esta página.',true);
+var again=document.createElement('button');again.type='button';again.className='sm';again.textContent='Inscribir a otra persona';again.addEventListener('click',function(){$('pub-form').reset();$('pub-msg').hidden=true;$('pub-form').hidden=false;b.disabled=false;b.textContent='Enviar mis datos';get=window.ecoAreaPick($('pub-a'),[],'');window.scrollTo(0,0)});$('pub-msg').appendChild(document.createElement('br'));$('pub-msg').appendChild(again)
+}).catch(function(x){b.disabled=false;b.textContent='Enviar mis datos';er.textContent=(x&&x.code==='permission-denied')?'Esta inscripción está cerrada o no está disponible.':'No se pudo enviar. Revisa tu internet e intenta otra vez.'})})
+}).catch(function(){msg('No se pudo abrir la inscripción. Revisa tu internet e intenta otra vez.')})}
+if(window.firebase&&window.firebase.firestore)return go();
+(function next(){if(i>=files.length)return go();var sc=document.createElement('script');sc.src=base+files[i++];sc.onload=next;sc.onerror=function(){msg('No se pudo cargar. Revisa tu internet e intenta otra vez.')};document.head.appendChild(sc)})()}
+var PUBID=(location.search.match(/[?&]servidor=([^&#]+)/)||[])[1];
+tinit();ginit();cinit();if(PUBID)pubInit(decodeURIComponent(PUBID));else if(CLOUD)cloudBoot();else shareIn();
 if(!Store.persistent){mst('Este navegador no permite guardar de forma permanente. Los datos se perderán al cerrar la página.')}
 })();
 </script>
