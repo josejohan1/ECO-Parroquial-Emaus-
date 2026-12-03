@@ -1771,17 +1771,25 @@ function loadSDK(cb){if(window.firebase&&window.firebase.firestore)return cb();v
 function authErr(e){var c=(e&&e.code)||'';if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-email')return 'Correo o contraseña incorrectos.';if(c==='auth/too-many-requests')return 'Demasiados intentos. Espera unos minutos.';if(c==='auth/network-request-failed')return 'Sin conexión a internet.';if(c==='auth/email-already-in-use')return 'Ese correo ya tiene una cuenta.';if(c==='auth/weak-password')return 'La contraseña debe tener al menos 6 caracteres.';return 'No se pudo completar ('+(c||'error')+').'}
 function onAuth(u){UNSUB.forEach(function(f){try{f()}catch(e){}});UNSUB=[];
 if(!u){ME=null;ROLE='none';setRoleUI();showLogin('');return}
+if(expired(AWAY)){signOut();return}
 DB.collection('usuarios').doc(u.uid).get().then(function(d){
 var data=d.exists?(d.data()||{}):null;if(!data||!ROLES[data.rol]){ME=u;ROLE='none';setRoleUI();showLogin('Tu cuenta ('+u.email+') todavía no tiene permiso. Pídele al administrador que te dé acceso.',true);return}
 var last=localStorage.getItem('eco:uid');localStorage.setItem('eco:uid',u.uid);if(last&&last!==u.uid){wipeLocal();location.reload();return}
-ME=u;ME.nombre=data.nombre||u.email;ROLE=data.rol;hideLogin();setRoleUI();subscribe();rerenderAll();window.dispatchEvent(new Event('hashchange'));shareIn();if(ROLE==='admin')usersSub()
+ME=u;ME.nombre=data.nombre||u.email;ROLE=data.rol;touch();hideLogin();setRoleUI();subscribe();rerenderAll();window.dispatchEvent(new Event('hashchange'));shareIn();if(ROLE==='admin')usersSub()
 }).catch(function(e){showLogin('No se pudo verificar tu cuenta ('+((e&&e.code)||'error')+'). Revisa tu conexión.',true)})}
 function cloudBoot(){showLogin('Cargando...');loadSDK(function(){try{FB=window.firebase;FB.initializeApp(window.ECO_FIREBASE);AUTH=FB.auth();DB=FB.firestore();
 var go=function(){try{DB.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}AUTH.onAuthStateChanged(onAuth)};
 if(localStorage.getItem('eco:needclear')){DB.clearPersistence().catch(function(){}).then(function(){localStorage.removeItem('eco:needclear');go()})}else go()}catch(e){showLogin('No se pudo iniciar el servicio.')}})}
 $('lgform').addEventListener('submit',function(e){e.preventDefault();var m=$('lgmsg');m.textContent='Entrando...';AUTH.signInWithEmailAndPassword($('lgem').value.trim(),$('lgpw').value).then(function(){$('lgpw').value=''}).catch(function(x){m.textContent=authErr(x)})});
 $('lgfor').addEventListener('click',function(){var em=$('lgem').value.trim(),m=$('lgmsg');if(!em){m.textContent='Escribe tu correo arriba y toca otra vez.';$('lgem').focus();return}AUTH.sendPasswordResetEmail(em).then(function(){m.textContent='Te enviamos un correo para crear una contraseña nueva.'}).catch(function(x){m.textContent=authErr(x)})});
-function signOut(){localStorage.setItem('eco:needclear','1');wipeLocal();AUTH.signOut().then(function(){location.hash='#inicio';location.reload()})}
+var AWAY=5*60000,IDLE=10*60000,LT=0;
+function lastT(){try{return +localStorage.getItem('eco:last')||0}catch(e){return 0}}
+function touch(){try{localStorage.setItem('eco:last',String(Date.now()))}catch(e){}}
+function expired(w){var l=lastT();return !!l&&Date.now()-l>w}
+['touchstart','click','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,function(){var n=Date.now();if(ME&&n-LT>15000){LT=n;touch()}},{passive:true,capture:true})});
+document.addEventListener('visibilitychange',function(){if(!ME)return;if(document.hidden)touch();else if(expired(AWAY))signOut();else touch()});
+setInterval(function(){if(ME&&!document.hidden&&expired(IDLE))signOut()},30000);
+function signOut(){try{localStorage.removeItem('eco:last')}catch(e){}localStorage.setItem('eco:needclear','1');wipeLocal();AUTH.signOut().then(function(){location.hash='#inicio';location.reload()})}
 $('lgout').addEventListener('click',signOut);$('accout').addEventListener('click',signOut);
 $('accpw').addEventListener('click',function(){if(!ME)return;AUTH.sendPasswordResetEmail(ME.email).then(function(){toast('Te enviamos un correo para cambiar tu contraseña.')}).catch(function(x){toast(authErr(x))})});
 /* Usuarios (solo administrador) */
