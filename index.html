@@ -856,7 +856,7 @@ $('dstart').addEventListener('change',function(){var d=dirGet();d.start=this.val
 
 /* ---------- Miembros y asistencia ---------- */
 var TYPES={form:'Formación semanal',gen:'Reunión General',com:'Pequeña comunidad',eco:'Reunión del ECO',ret:'Preparación de retiro'};/* en el formulario solo se ofrecen form y gen; los demás se conservan para reuniones antiguas */
-var ST={ok:'Activo',risk:'En riesgo',off:'Inactivo',inf:'Ausencia informada'};
+var ST={ok:'Activo',risk:'En riesgo',off:'Inactivo',inf:'Excusados'};
 var PC={ok:'p-ok',risk:'p-risk',off:'p-off',inf:'p-inf'};
 var MB=[],MT=[],filt=null,tab='m',editM=null,editR=null;
 function load(){MB=Store.get('eco:miembros',[]);MT=Store.get('eco:reuniones',[]);if(!Array.isArray(MB))MB=[];if(!Array.isArray(MT))MT=[]}
@@ -923,12 +923,12 @@ $('msh-x').addEventListener('click',shClose);
 $('msheet').addEventListener('click',function(e){if(e.target===this)shClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('msheet').hidden)shClose()});
 function renderStats(){var c={ok:0,risk:0,off:0,inf:0};MB.forEach(function(m){c[status(m)]++});var box=$('mstats');box.textContent='';
-['ok','risk','off','inf'].forEach(function(k){var b=el('button',{type:'button',cls:'sb','data-k':k,'aria-pressed':filt===k?'true':'false'},[el('b',{text:String(c[k])}),el('span',{text:({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Con aviso'})[k]})]);
+['ok','risk','off','inf'].forEach(function(k){var b=el('button',{type:'button',cls:'sb','data-k':k,'aria-pressed':filt===k?'true':'false'},[el('b',{text:String(c[k])}),el('span',{text:({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Excusados'})[k]})]);
 b.addEventListener('click',function(){filt=filt===k?null:k;tab='m';renderM()});box.appendChild(b)})}
 function renderMembers(){var box=$('mlist'),q=$('msearch').value.trim().toLowerCase();box.textContent='';
 var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0)});
 if(!MB.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay miembros. Toca el botón de persona con + para agregar.'}));return}
-if(filt){var fb=el('button',{type:'button',text:'Quitar filtro'});fb.addEventListener('click',function(){filt=null;renderM()});box.appendChild(el('div',{cls:'mfil'},[el('span',{text:'Mostrando: '+({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Con aviso'})[filt]}),fb]))}
+if(filt){var fb=el('button',{type:'button',text:'Quitar filtro'});fb.addEventListener('click',function(){filt=null;renderM()});box.appendChild(el('div',{cls:'mfil'},[el('span',{text:'Mostrando: '+({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Excusados'})[filt]}),fb]))}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay hermanos con ese filtro.'}));return}
 l.forEach(function(m){var s=status(m),r=ratio2(m),row=el('div',{cls:'mrow2'});
 row.appendChild(el('div',{cls:'mav','aria-hidden':'true',text:initials(m.name)}));
@@ -1016,8 +1016,8 @@ function addV(){var n=vi.value.trim();if(!n)return;if(vis.some(function(x){retur
 vb.addEventListener('click',addV);vi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addV()}});
 card.appendChild(el('div',{id:'mf-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar asistencia',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
-if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Borrar asistencia'});dl.addEventListener('click',function(){if(dl.getAttribute('data-armed')!=='1'){dl.setAttribute('data-armed','1');dl.textContent='¿Seguro? Toca otra vez';return}
-MT=MT.filter(function(x){return x.id!==id});save();tab='r';closeForm('Asistencia borrada.')});card.appendChild(dl)}
+if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Borrar reunión'});dl.addEventListener('click',function(){if(dl.getAttribute('data-armed')!=='1'){dl.setAttribute('data-armed','1');dl.textContent='¿Seguro? Toca otra vez';return}
+MT=MT.filter(function(x){return x.id!==id});save();tab='r';closeForm('Reunión borrada.')});card.appendChild(dl)}
 box.appendChild(card);show('meeting');
 function cnt(){var n=list.querySelectorAll('input[data-id]:checked').length,e=list.querySelectorAll('input[data-x]:checked').length;$('mf-c').textContent='Presentes: '+n+' de '+MB.length+' · Con aviso: '+e+' · Sin aviso: '+(MB.length-n-e)+(vis.length?' · Visitantes: '+vis.length:'')}cnt();drawV();
 list.addEventListener('change',cnt);
@@ -1153,8 +1153,8 @@ all.addEventListener('click',function(){list.querySelectorAll('input[data-id]').
 none.addEventListener('click',function(){list.querySelectorAll('input[data-id]').forEach(function(c){c.checked=false;c.dispatchEvent(new Event('change'))});cnt()});
 card.appendChild(el('div',{id:'sf-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar asistencia',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
-if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Borrar asistencia'});dl.addEventListener('click',function(){if(dl.getAttribute('data-armed')!=='1'){dl.setAttribute('data-armed','1');dl.textContent='¿Seguro? Toca otra vez';return}
-var R2=sRT();R2.meetings=R2.meetings.filter(function(x){return x.id!==id});sWrite(R2);sTab='r';sClose('Asistencia borrada.')});card.appendChild(dl)}
+if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Borrar reunión'});dl.addEventListener('click',function(){if(dl.getAttribute('data-armed')!=='1'){dl.setAttribute('data-armed','1');dl.textContent='¿Seguro? Toca otra vez';return}
+var R2=sRT();R2.meetings=R2.meetings.filter(function(x){return x.id!==id});sWrite(R2);sTab='r';sClose('Reunión borrada.')});card.appendChild(dl)}
 box.appendChild(card);sShow('form');cnt();if(fixed){['sf-d','sf-s'].forEach(function(i){$(i).disabled=true})}
 sv.addEventListener('click',function(){var d=$('sf-d').value;if(!d){$('sf-e').textContent='Elige la fecha.';return}
 var ot=$('sf-o')?$('sf-o').value.trim():'';if(!fixed&&!legacy&&!ot){$('sf-e').textContent='Escribe qué tipo de reunión es.';$('sf-o').focus();return}
