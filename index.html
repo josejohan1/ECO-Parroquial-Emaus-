@@ -219,6 +219,52 @@ body[data-role]:not([data-role="admin"]):not([data-role="coordinador"]) #bsave,b
 .rc.ps{opacity:.88}
 .rback{margin:0 0 10px}
 .rempty{grid-column:1/-1;text-align:center;padding:26px 16px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);font:.95rem/1.45 system-ui,sans-serif}
+/* ===== Miembros y asistencia: diseño compacto ===== */
+#v-miembros h1{font-size:1.5rem}
+.sumc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px;margin-bottom:12px}
+.sumt{font:600 .85rem system-ui,sans-serif;color:var(--muted);padding:0 4px 8px}
+.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+#mstats .sb{background:transparent;border:0;border-radius:10px;padding:8px 2px;text-align:center;min-width:0;outline:0}
+#mstats .sb b{font-size:1.7rem;font-weight:700}
+#mstats .sb span{display:block;font:.74rem/1.25 system-ui,sans-serif;color:var(--muted);margin-top:2px}
+#mstats .sb[aria-pressed=true]{background:var(--nbg)}
+#mstats .sb[data-k=ok] b{color:var(--oktx)}#mstats .sb[data-k=risk] b{color:var(--wt)}#mstats .sb[data-k=off] b{color:var(--muted)}#mstats .sb[data-k=inf] b{color:var(--a)}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--a);color:var(--bg);font:700 1.05rem system-ui,sans-serif;cursor:pointer;margin-bottom:14px}
+.pbtn:focus-visible,.ibtn:focus-visible,.utabs button:focus-visible,.shi:focus-visible,.mdots:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.utabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:12px}
+.utabs button{flex:1;font:600 .95rem system-ui,sans-serif;padding:12px 6px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.utabs button[aria-pressed=true]{color:var(--a);border-bottom-color:var(--a)}
+.srow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.sinp{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--muted);min-height:46px}
+.sinp input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:1rem system-ui,sans-serif;padding:10px 0;outline:0;box-shadow:none;margin:0}
+.sinp:focus-within{border-color:var(--a)}
+.ibtn{flex:none;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:var(--a);color:var(--bg);cursor:pointer;padding:0}
+.ibtn.x{background:transparent;color:var(--muted);font-size:1.7rem;line-height:1;width:44px;height:44px}
+.mlist .mrow2{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.mav{flex:none;width:44px;height:44px;border-radius:50%;background:var(--nbg);color:var(--a);display:flex;align-items:center;justify-content:center;font:700 .95rem system-ui,sans-serif}
+.mi{flex:1;min-width:0}
+.mi b{display:block;font-size:1.02rem;overflow-wrap:anywhere}
+.mi .ms{margin-top:1px}
+.mst2{font:.82rem system-ui,sans-serif;margin-top:2px;display:flex;align-items:center;gap:6px}
+.mst2 i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.mst2.ok{color:var(--oktx)}.mst2.risk{color:var(--wt)}.mst2.off{color:var(--ot)}.mst2.inf{color:var(--ntx)}
+.mdots{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--muted);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mfil{display:flex;align-items:center;justify-content:space-between;gap:8px;font:.85rem system-ui,sans-serif;color:var(--muted);padding:6px 2px}
+.mfil button{border:0;background:transparent;color:var(--a);font:600 .85rem system-ui,sans-serif;cursor:pointer;min-height:36px}
+.mtools{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.mtools .sm{margin:0}
+.sheetbg{position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheetbg[hidden]{display:none}
+.sheet{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:6px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.sheetbg{align-items:center}.sheet{border-radius:18px}}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0 6px;margin-bottom:4px}
+.shh b{font:700 1.1rem system-ui,sans-serif;min-width:0;overflow-wrap:anywhere}
+.shi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--text);font:1rem system-ui,sans-serif;padding:14px 4px;min-height:52px;cursor:pointer;text-decoration:none;border-radius:8px}
+.shi svg{flex:none;color:var(--muted)}
+.shi:active{background:var(--nbg)}
+.shk{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font:.95rem system-ui,sans-serif}
+.shk span:first-child{color:var(--muted)}.shk span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.shn{font:.9rem/1.45 system-ui,sans-serif;color:var(--muted);padding:10px 2px}
+.shb{border:0;background:transparent;color:var(--a);font:600 .9rem system-ui,sans-serif;padding:8px 0;min-height:40px;cursor:pointer}
 body[data-rod] #v-directorio button,body[data-rod] #v-directorio input{display:none!important}
 /* ===== Escritorio: menú lateral fijo y contenido más ancho (≥1000px) ===== */
 @media (min-width:1000px){
@@ -377,24 +423,23 @@ body{padding-bottom:64px}
 <p class="foot">Los datos se guardan solo en este dispositivo hasta que conectemos el inicio de sesión. Mientras tanto, usa nombres de prueba.</p>
 </section>
 <section class="view" id="v-miembros"><h1 tabindex="-1">Miembros y asistencia</h1>
-<p class="sub">Hermandad de Emaús · reunión semanal de formación</p>
+<p class="sub">Hermandad de Emaús</p>
 <div id="mmain">
 <div class="card" id="mex" hidden><div class="days">Hay datos de ejemplo en esta lista. Bórralos cuando agregues los hermanos reales.</div><div style="margin-top:8px"><button type="button" class="sm dng" id="mexdel">Borrar ejemplos</button></div></div>
-<div class="stats4" id="mstats"></div>
-<div class="mact"><button type="button" class="act" id="mreg">Registrar reunión</button><button type="button" class="act alt" id="madd">Agregar miembro</button></div>
-<div class="seg" role="group" aria-label="Ver"><button type="button" id="tabm" aria-pressed="true">Miembros</button><button type="button" id="tabr" aria-pressed="false">Reuniones</button><button type="button" id="tabv" aria-pressed="false">Visitantes</button></div>
-<div class="card">
-<div id="msearchw" class="fld"><label for="msearch">Buscar</label><input type="text" id="msearch" placeholder="Nombre o teléfono" autocomplete="off"></div>
-<div id="mlist"></div>
-<div style="margin-top:10px"><button type="button" class="sm" id="mcopy">Copiar lista</button> <button type="button" class="sm" id="mpdf">Descargar PDF</button></div>
+<div class="sumc"><div class="sumt">Resumen de miembros</div><div class="sumg" id="mstats"></div></div>
+<button type="button" class="pbtn" id="mreg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M9 15l2 2 4-4"/></svg>Registrar asistencia</button>
+<div class="utabs" role="group" aria-label="Ver"><button type="button" id="tabm" aria-pressed="true">Miembros</button><button type="button" id="tabr" aria-pressed="false">Reuniones</button><button type="button" id="tabv" aria-pressed="false">Visitantes</button></div>
+<div id="msearchw" class="srow"><div class="sinp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="msearch" placeholder="Buscar miembro..." aria-label="Buscar miembro por nombre o teléfono" autocomplete="off"></div><button type="button" class="ibtn" id="madd" aria-label="Agregar miembro" title="Agregar miembro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3-6 7-6M18 8v6M15 11h6"/></svg></button></div>
+<div id="mlist" class="mlist"></div>
+<div class="mtools"><button type="button" class="sm" id="mcopy">Copiar lista</button><button type="button" class="sm" id="mpdf">Descargar PDF</button></div>
 <div id="mst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
 <textarea id="mtx" readonly style="display:none;width:100%;height:140px;margin-top:8px;font:.8rem system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
-</div>
 <details class="card" style="margin-top:0"><summary style="font:600 .9rem system-ui,sans-serif;cursor:pointer">Cómo se calcula quién está activo</summary>
 <p class="days" style="margin:8px 0 0;line-height:1.5"><b>Activo:</b> asistió a alguna reunión en los últimos 3 meses.<br><b>En riesgo:</b> entre 3 y 6 meses sin asistir. Conviene contactarlo.<br><b>Inactivo:</b> 6 meses o más sin asistir y sin avisar (Ser y Hacer, art. 53).<br><b>Ausencia informada:</b> pasó de 3 meses, pero en la última reunión avisó que no vendría (se marca al registrar la reunión). No cuenta como inactivo. Una falta sin aviso sí suma tiempo sin asistir.<br><b>Visitantes:</b> se anotan en cada reunión y no cuentan como activos ni inactivos.<br>Si un hermano es nuevo y aún no asiste, se cuenta desde su fecha de ingreso. El corte de 3 meses es una sugerencia nuestra; el estatuto solo fija los 6 meses.</p></details>
 </div>
 <div id="mform" hidden></div>
 <div id="medit" hidden></div>
+<div id="msheet" class="sheetbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="msh-t"><div class="shh"><b id="msh-t"></b><button type="button" class="ibtn x" id="msh-x" aria-label="Cerrar">&times;</button></div><div id="msh-b"></div></div></div>
 <p class="foot">Los datos se guardan solo en este dispositivo hasta que conectemos el inicio de sesión. Mientras tanto, usa nombres de prueba.</p>
 </section>
 <section class="view" id="v-tesoreria"><h1 tabindex="-1" id="th1">Tesorería del retiro</h1>
@@ -807,19 +852,62 @@ function mst(msg){$('mst').textContent=msg||''}
 function show(mode){$('mmain').hidden=mode!=='list';$('mform').hidden=mode!=='meeting';$('medit').hidden=mode!=='member';window.scrollTo(0,0)}
 function sortedM(){return MB.slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')})}
 
+function ratio2(m){var rs=MT.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,8).filter(function(r){return !m.joined||r.date>=m.joined});var n=0,e=0;rs.forEach(function(r){if(r.present.indexOf(m.id)>=0)n++;else if((r.exc||[]).indexOf(m.id)>=0)e++});return{n:n,N:rs.length,e:e,f:rs.length-n-e}}
+function initials(s){var w=s.trim().split(/\s+/).filter(Boolean);return((w[0]||'?').charAt(0)+(w.length>1?w[1].charAt(0):'')).toUpperCase()}
+var SVG={user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3M3 4v4h4M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13v3l2 1"/>',msg:'<path d="M4 5h16v11H9l-5 4V5z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',dots:'<circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>'};
+function svg(k,sz){return '<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="'+(k==='dots'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SVG[k]+'</svg>'}
+function shItem(tag,k,text,attrs,fn){var b=el(tag,attrs||{});b.className='shi';var ic=el('span');ic.innerHTML=svg(k);b.appendChild(ic);b.appendChild(el('span',{text:text}));if(fn)b.addEventListener('click',fn);return b}
+function shOpen(m){shMenu(m);$('msheet').hidden=false;document.body.style.overflow='hidden';$('msh-x').focus()}
+function shClose(){$('msheet').hidden=true;document.body.style.overflow=''}
+function shBack(m){var b=el('button',{type:'button',cls:'shb',text:'‹ Volver'});b.addEventListener('click',function(){shMenu(m)});return b}
+function shMenu(m){$('msh-t').textContent=m.name;var b=$('msh-b');b.textContent='';
+b.appendChild(shItem('button','user','Ver perfil',{type:'button'},function(){shProfile(m)}));
+b.appendChild(shItem('button','edit','Editar información',{type:'button'},function(){shClose();openMember(m.id)}));
+b.appendChild(shItem('button','hist','Historial de asistencia',{type:'button'},function(){shHist(m)}));
+b.appendChild(shItem('button','phone','Contactar miembro',{type:'button'},function(){shContact(m)}));
+b.appendChild(shItem('button','cal','Registrar ausencia informada',{type:'button'},function(){shInf(m)}))}
+function shRow(k,v){return el('div',{cls:'shk'},[el('span',{text:k}),el('span',{text:v})])}
+function shProfile(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var s=status(m),la=lastAtt(m.id);
+b.appendChild(shRow('Estado',ST[s]));
+var ph=el('div',{cls:'shk'},[el('span',{text:'Teléfono'})]);if(m.phone){ph.appendChild(el('a',{href:'tel:'+m.phone.replace(/[^\d+]/g,''),text:m.phone,style:'color:var(--a)'}))}else ph.appendChild(el('span',{text:'No registrado'}));b.appendChild(ph);
+b.appendChild(shRow('Correo',m.email||'No registrado'));
+b.appendChild(shRow('Ingreso a la Hermandad',m.joined?fd(pd(m.joined)):'—'));
+b.appendChild(shRow('Última asistencia',la?fd(pd(la)):'Aún sin asistencias'));
+b.appendChild(el('div',{cls:'shn',text:ratio(m)+'.'}))}
+function shHist(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));
+var rs=MT.slice().sort(function(a,c){return a.date<c.date?1:-1}).filter(function(r){return !m.joined||r.date>=m.joined}).slice(0,15);
+if(!rs.length){b.appendChild(el('div',{cls:'shn',text:'Aún no hay reuniones registradas desde su ingreso.'}));return}
+rs.forEach(function(r){var st=r.present.indexOf(m.id)>=0?'Presente':((r.exc||[]).indexOf(m.id)>=0?'Avisó':'Faltó sin aviso');b.appendChild(shRow(fdl(pd(r.date)),st))})}
+function shContact(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var any=false,d=(m.phone||'').replace(/[^\d]/g,'');
+if(d){any=true;b.appendChild(shItem('a','phone','Llamar · '+m.phone,{href:'tel:'+m.phone.replace(/[^\d+]/g,'')}));
+b.appendChild(shItem('a','msg','Mensaje de texto',{href:'sms:'+m.phone.replace(/[^\d+]/g,'')}));
+b.appendChild(shItem('a','msg','WhatsApp',{href:'https://wa.me/'+(d.length===10?'1'+d:d),target:'_blank',rel:'noopener'}))}
+if(m.email){any=true;b.appendChild(shItem('a','mail','Correo · '+m.email,{href:'mailto:'+m.email}))}
+if(!any)b.appendChild(el('div',{cls:'shn',text:'Este miembro no tiene teléfono ni correo guardado. Agrégalo en “Editar información”.'}))}
+function shInf(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var r=lastMt();
+if(!r){b.appendChild(el('div',{cls:'shn',text:'Aún no hay reuniones registradas.'}));return}
+if(r.present.indexOf(m.id)>=0){b.appendChild(el('div',{cls:'shn',text:m.name+' asistió a la última reunión ('+fd(pd(r.date))+'). No hace falta registrar ausencia.'}));return}
+var has=(r.exc||[]).indexOf(m.id)>=0;
+b.appendChild(el('div',{cls:'shn',text:(has?'Ya está marcado como que avisó para la reunión del ':'Marca que avisó que no vendría a la reunión del ')+fd(pd(r.date))+'. Una falta con aviso no cuenta como inactivo.'}));
+var go=el('button',{type:'button',cls:'pbtn',text:has?'Quitar aviso':'Marcar que avisó'});go.style.marginTop='4px';
+go.addEventListener('click',function(){r.exc=r.exc||[];if(has)r.exc=r.exc.filter(function(x){return x!==m.id});else r.exc.push(m.id);save();renderM();shClose();mst(has?'Aviso quitado.':'Ausencia informada registrada.')});b.appendChild(go)}
+$('msh-x').addEventListener('click',shClose);
+$('msheet').addEventListener('click',function(e){if(e.target===this)shClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('msheet').hidden)shClose()});
 function renderStats(){var c={ok:0,risk:0,off:0,inf:0};MB.forEach(function(m){c[status(m)]++});var box=$('mstats');box.textContent='';
-['ok','risk','off','inf'].forEach(function(k){var b=el('button',{type:'button',cls:'sb','aria-pressed':filt===k?'true':'false'},[el('b',{text:String(c[k])}),el('span',{text:({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Ausencia informada'})[k]})]);
+['ok','risk','off','inf'].forEach(function(k){var b=el('button',{type:'button',cls:'sb','data-k':k,'aria-pressed':filt===k?'true':'false'},[el('b',{text:String(c[k])}),el('span',{text:({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Con aviso'})[k]})]);
 b.addEventListener('click',function(){filt=filt===k?null:k;tab='m';renderM()});box.appendChild(b)})}
 function renderMembers(){var box=$('mlist'),q=$('msearch').value.trim().toLowerCase();box.textContent='';
 var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0)});
-if(!MB.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay miembros. Toca "Agregar miembro".'}));return}
+if(!MB.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay miembros. Toca el botón de persona con + para agregar.'}));return}
+if(filt){var fb=el('button',{type:'button',text:'Quitar filtro'});fb.addEventListener('click',function(){filt=null;renderM()});box.appendChild(el('div',{cls:'mfil'},[el('span',{text:'Mostrando: '+({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Con aviso'})[filt]}),fb]))}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay hermanos con ese filtro.'}));return}
-l.forEach(function(m){var s=status(m),la=lastAtt(m.id),row=el('div',{cls:'mrow'});
+l.forEach(function(m){var s=status(m),r=ratio2(m),row=el('div',{cls:'mrow2'});
+row.appendChild(el('div',{cls:'mav','aria-hidden':'true',text:initials(m.name)}));
 var nm=el('b',{text:m.name});if(m.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
-row.appendChild(el('div',{cls:'mh'},[nm,el('span',{cls:'pill '+PC[s],text:ST[s]})]));
-row.appendChild(el('div',{cls:'ms',text:(la?'Última asistencia: '+fd(pd(la)):'Aún sin asistencias')+' · '+ratio(m)}));
-if(m.phone)row.appendChild(el('div',{cls:'ms',text:m.phone}));
-var ed=el('button',{type:'button',cls:'sm',text:'Editar'});ed.setAttribute('aria-label','Editar a '+m.name);ed.addEventListener('click',function(){openMember(m.id)});row.appendChild(ed);box.appendChild(row)})}
+var mi=el('div',{cls:'mi'},[nm,el('div',{cls:'ms',text:r.N?('Asistencia: '+r.n+'/'+r.N+(r.f?' · '+r.f+' sin aviso':'')):'Aún sin reuniones'}),el('div',{cls:'mst2 '+s},[el('i'),el('span',{text:ST[s]})])]);row.appendChild(mi);
+var dt=el('button',{type:'button',cls:'mdots'});dt.innerHTML=svg('dots',20);dt.setAttribute('aria-label','Acciones de '+m.name);row.appendChild(dt);
+row.addEventListener('click',function(){shOpen(m)});box.appendChild(row)})}
 function renderMeetings(){var box=$('mlist');box.textContent='';var l=MT.slice().sort(function(a,b){return a.date<b.date?1:-1});
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay reuniones registradas. Toca "Registrar reunión".'}));return}
 l.forEach(function(r){var row=el('div',{cls:'mrow'});var nm=el('b',{text:fdl(pd(r.date))});if(r.example)nm.appendChild(el('span',{cls:'ex',text:'Ejemplo'}));
