@@ -182,10 +182,15 @@ a.act{display:inline-block;text-decoration:none;text-align:center}
 .gexp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--a);font:600 1rem system-ui,sans-serif;cursor:pointer}
 .gtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.gtt{min-width:0}
 .gplus{flex:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--a);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px}.gplus[hidden]{display:none}
-.gcard{padding:0 0 10px;overflow:hidden}
-.gcard>:not(.gmh){margin-left:14px;margin-right:14px}
-.gcard .gmh{margin:0 0 12px;padding:14px 14px 12px;background:linear-gradient(135deg,#0f2b4a 0%,#1a4a78 100%);border-bottom:3px solid #c9a227;color:#fff}
-.gcard .gmh b{color:#fff}.gcard .gmh .gnb{color:#fff}.gcard .gmh .gnb.gtd{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
+.gcard{padding:0 0 12px;overflow:hidden;border:1px solid color-mix(in srgb,var(--a) 22%,var(--line));border-top:3px solid var(--a);box-shadow:0 2px 10px color-mix(in srgb,var(--a) 10%,transparent)}
+.gcard>:not(.gmh):not(#gcalw){margin-left:14px;margin-right:14px}.gcard #gcalw .gdow,.gcard #gcalw .gcells{margin-left:14px;margin-right:14px}
+.gcard .gmh{margin:0 0 12px;padding:14px;background:color-mix(in srgb,var(--a) 9%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--a) 18%,var(--line))}
+.gcard .gmh b{color:var(--text);font-weight:800}
+.gcard .gmh .gnb{width:42px;height:42px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));background:var(--card);color:var(--a);border-radius:12px;font-size:1.4rem;padding:0}
+.gcard .gdow{background:color-mix(in srgb,var(--a) 7%,var(--card));border-radius:10px;padding:8px 0 4px;margin-bottom:2px}
+.gcard .glg{background:color-mix(in srgb,var(--a) 5%,var(--card));margin:8px 0 0;padding:12px 14px 2px;border-top:1px solid color-mix(in srgb,var(--a) 14%,var(--line))}
+.gaddb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin:12px 0 14px;border:0;border-radius:12px;background:var(--a);color:var(--bg);font:700 1rem system-ui,sans-serif;cursor:pointer}.gaddb[hidden]{display:none}
+.gevb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.gevb .sm{margin:0}.gtb{display:inline-flex;align-items:center;gap:6px}.gtb[hidden],#gall[hidden]{display:none}
 .gdow span{color:var(--a);font-weight:700}
 .gdt.ob{background:color-mix(in srgb,var(--c-ob) 13%,var(--card))}.gdt.fi{background:color-mix(in srgb,var(--c-fi) 15%,var(--card))}.gdt.ac{background:color-mix(in srgb,var(--c-ac) 13%,var(--card))}.gdt.re{background:color-mix(in srgb,var(--c-re) 13%,var(--card))}.gdt.pa{background:color-mix(in srgb,var(--c-pa) 13%,var(--card))}.gdt.dom{background:color-mix(in srgb,var(--c-dom) 18%,var(--card))}
 .gmh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.gmh b{font:700 1.3rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -446,18 +451,19 @@ body{padding-bottom:64px}
 <p class="foot">Avisos basados en el calendario litúrgico romano. Los días de precepto varían según el país (p. ej. Ascensión y Epifanía se trasladan al domingo en algunos lugares); confirma con tu parroquia o diócesis. Son solo avisos: tú decides la fecha.</p>
 </div>
 </section>
-<section class="view" id="v-general"><div class="gtop"><div class="gtt"><h1 tabindex="-1">Calendario general</h1>
-<p class="sub">Agenda de la hermandad</p></div><button type="button" class="gplus" id="gadd" aria-label="Agregar actividad"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<section class="view" id="v-general"><h1 tabindex="-1">Calendario general</h1>
+<p class="sub">Agenda de la hermandad</p>
+<button type="button" class="gaddb" id="gadd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar actividad</span></button>
 <div id="gmain">
 <div class="card gcard">
-<div class="gmh"><b id="gmon" aria-live="polite"></b><div class="gnv"><button type="button" class="gnb" id="gprev" aria-label="Mes anterior">&lsaquo;</button><button type="button" class="gnb gtd" id="gtoday">Hoy</button><button type="button" class="gnb" id="gnext" aria-label="Mes siguiente">&rsaquo;</button></div></div>
+<div class="gmh"><b id="gmon" aria-live="polite"></b><div class="gnv"><button type="button" class="gnb" id="gprev" aria-label="Mes anterior">&lsaquo;</button><button type="button" class="gnb" id="gnext" aria-label="Mes siguiente">&rsaquo;</button></div></div>
 <div class="gtools"><button type="button" class="gfb" id="gfbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span id="gfn">Filtros</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="gvw" role="group" aria-label="Vista"><button type="button" id="gvm" aria-label="Vista de calendario" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button><button type="button" id="gvl" aria-label="Vista de lista" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button></div></div>
 <div id="gpar" role="status" style="font:.8rem/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 6px"></div>
 <div id="gcalw"><div class="gdow" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
 <div class="gcells" id="gcells"></div>
 <div class="glg" aria-hidden="true"><span><i class="ob"></i>Precepto</span><span><i class="fi"></i>Fiestas</span><span><i class="ac"></i>Actividades</span><span><i class="re"></i>Retiros</span><span><i class="pa"></i>Parroquia</span><span><i class="dom"></i>Domingos</span></div></div>
 </div>
-<div class="gevh"><h2 class="ch" id="glh"></h2><button type="button" class="sm" id="gall" hidden>Ver todo el mes</button></div>
+<div class="gevh"><h2 class="ch" id="glh"></h2><div class="gevb"><button type="button" class="sm gtb" id="gtoday"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Ir a hoy</span></button><button type="button" class="sm" id="gall" hidden>Ver todo el mes</button></div></div>
 <div id="glist"></div><button type="button" class="gexp" id="gexp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5L12 18l2.5-2.5"/></svg><span>Exportar calendario</span></button><div id="gst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
 <p class="foot">En rojo: fiestas y domingos de precepto. Ascensión se celebra el jueves (provincia de Newark). Cuando el 1 de enero, el 15 de agosto o el 1 de noviembre caen en sábado o lunes, no son de precepto.</p>
 </div>
@@ -1648,7 +1654,7 @@ if(k===GSEL)b.setAttribute('aria-pressed','true');box.appendChild(b)})(d)}
 var sel=GV==='month'?GSEL:'',cur=iso(first)<=td&&td<=iso(last),mn=GM.toLocaleDateString('es',{month:'long'});
 var list=sel?evs.filter(function(e){return e.date<=sel&&(e.end||e.date)>=sel}):evs.filter(function(e){return e.date>=iso(first)&&e.date<=iso(last)&&(GV==='list'||!cur||(e.end||e.date)>=td)});
 $('glh').textContent=sel?cap(fdl(pd(sel))):(GV==='month'&&cur?'Próximos eventos':'Eventos de '+mn);
-$('gall').hidden=!sel;$('gcalw').hidden=GV==='list';$('gvm').setAttribute('aria-pressed',GV==='month'?'true':'false');$('gvl').setAttribute('aria-pressed',GV==='list'?'true':'false');
+$('gall').hidden=!sel;$('gtoday').hidden=cur&&(GV==='list'||!GSEL||GSEL===td);$('gcalw').hidden=GV==='list';$('gvm').setAttribute('aria-pressed',GV==='month'?'true':'false');$('gvl').setAttribute('aria-pressed',GV==='list'?'true':'false');
 var nf=Object.keys(GF).filter(function(k){return GF[k]}).length;$('gfn').textContent='Filtros ('+nf+')';gList(list)}
 function gList(list){var box=$('glist');box.textContent='';
 if(!list.length){box.appendChild(el('div',{cls:'days',text:GSEL?'No hay nada este día.':'No hay más eventos con estos filtros en este mes.'}));return}
