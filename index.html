@@ -177,6 +177,31 @@ a.act{display:inline-block;text-decoration:none;text-align:center}
 :root{--c-ob:#d33a30;--c-fi:#c98a00;--c-ac:#12926b;--c-re:#7a52d1;--c-dom:#9aa8b8;--c-pa:#0891b2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-ob:#ff8a80;--c-fi:#f2c14e;--c-ac:#4ad4a5;--c-re:#b79cff;--c-dom:#6f8196;--c-pa:#5cc8e8}}
 :root[data-theme="dark"]{--c-ob:#ff8a80;--c-fi:#f2c14e;--c-ac:#4ad4a5;--c-re:#b79cff;--c-dom:#6f8196;--c-pa:#5cc8e8}
+.glg i.pa,.gd i.pa,.gbar.pa{margin:0;display:block;gap:0}.sq.pa{margin:0;display:inline-block;gap:0}
+.glg{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 8px}.glg span{align-items:center}.glg i{flex:none}
+.gexp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--a);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.gtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.gtt{min-width:0}
+.gplus{flex:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--a);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px}.gplus[hidden]{display:none}
+.gcard{padding:0 0 10px;overflow:hidden}
+.gcard>:not(.gmh){margin-left:14px;margin-right:14px}
+.gcard .gmh{margin:0 0 12px;padding:14px 14px 12px;background:linear-gradient(135deg,#0f2b4a 0%,#1a4a78 100%);border-bottom:3px solid #c9a227;color:#fff}
+.gcard .gmh b{color:#fff}.gcard .gmh .gnb{color:#fff}.gcard .gmh .gnb.gtd{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
+.gdow span{color:var(--a);font-weight:700}
+.gdt.ob{background:color-mix(in srgb,var(--c-ob) 13%,var(--card))}.gdt.fi{background:color-mix(in srgb,var(--c-fi) 15%,var(--card))}.gdt.ac{background:color-mix(in srgb,var(--c-ac) 13%,var(--card))}.gdt.re{background:color-mix(in srgb,var(--c-re) 13%,var(--card))}.gdt.pa{background:color-mix(in srgb,var(--c-pa) 13%,var(--card))}.gdt.dom{background:color-mix(in srgb,var(--c-dom) 18%,var(--card))}
+.gmh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.gmh b{font:700 1.3rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.gnv{display:flex;align-items:center;gap:6px}.gnb{min-width:40px;height:40px;border:0;background:transparent;color:var(--text);font:600 1.5rem system-ui,sans-serif;border-radius:10px;cursor:pointer;padding:0 6px}
+.gnb.gtd{font:600 .9rem system-ui,sans-serif;border:1px solid var(--line);padding:0 14px}
+.gtools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.gfb{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:600 .95rem system-ui,sans-serif;padding:0 12px;cursor:pointer}
+.gvw{display:flex;gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg)}.gvw button{width:42px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}.gvw button[aria-pressed=true]{background:var(--card);color:var(--a);box-shadow:0 0 0 1px var(--a) inset}
+.glg{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font:.78rem system-ui,sans-serif;color:var(--muted)}.glg span{display:inline-flex;align-items:center;gap:6px}.glg i{width:9px;height:9px;border-radius:50%;display:block}
+.glg i.ob{background:var(--c-ob)}.glg i.fi{background:var(--c-fi)}.glg i.ac{background:var(--c-ac)}.glg i.re{background:var(--c-re)}.glg i.pa{background:var(--c-pa)}.glg i.dom{background:var(--c-dom)}
+.gevh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 6px}.gevh .ch{margin:0}
+#glist{background:var(--card);border-radius:14px;padding:4px 12px}
+.gsx{width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 4px}.gsall{border:0;background:transparent;color:var(--a);font:600 .95rem system-ui,sans-serif;cursor:pointer;padding:8px 0}
+.gfr{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:1rem system-ui,sans-serif;text-align:left;cursor:pointer;padding:6px 2px}.gfr:last-child{border-bottom:0}
+.gfr i.dt{width:12px;height:12px;border-radius:50%;flex:none}.gfr span:first-of-type{flex:1}
+.gfr .ck{flex:none;box-sizing:border-box;padding:0!important;min-height:0!important;width:22px;min-width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;color:transparent;font:700 12px/1 system-ui,sans-serif}.gfr[aria-pressed=true] .ck{background:var(--a);border-color:var(--a);color:var(--bg)}
 .gnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.gnav b{font:700 1.05rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
 .gfil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .gchip{display:inline-flex;align-items:center;gap:6px;font:600 .78rem system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 10px;margin:0;cursor:pointer;background:var(--bg)}
@@ -184,16 +209,15 @@ a.act{display:inline-block;text-decoration:none;text-align:center}
 .sq{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--c-dom)}
 .sq.ob,.gd i.ob,.gbar.ob{background:var(--c-ob)}.sq.fi,.gd i.fi,.gbar.fi{background:var(--c-fi)}.sq.ac,.gd i.ac,.gbar.ac{background:var(--c-ac)}.sq.re,.gd i.re,.gbar.re{background:var(--c-re)}.gd i.dom,.gbar.dom{background:var(--c-dom)}.sq.pa,.gd i.pa,.gbar.pa{background:var(--c-pa)}
 .cfw{font:.85rem/1.45 system-ui,sans-serif;margin:8px 0;padding:9px 12px;border-radius:10px;background:var(--w);color:var(--wt)}.cfw.ok{background:var(--okbg);color:var(--oktx)}.cfw.nt{background:var(--nbg);color:var(--ntx)}.cfw b{display:block;margin-bottom:2px}
-.gdow,.gcells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.gdow,.gcells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
 .gdow span{font:600 .7rem system-ui,sans-serif;text-align:center;color:var(--muted);padding-bottom:4px}
-.gc{min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:600 .85rem system-ui,sans-serif;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0}
-.gc.out{opacity:.4}.gc.td{outline:2px solid var(--a);outline-offset:-2px}.gc.hasob{background:var(--o);border-color:var(--c-ob);color:var(--ot)}
-.gc.sel{background:var(--a);border-color:var(--a);color:var(--bg)}
+.gc{min-height:56px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--text);font:500 .95rem system-ui,sans-serif;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:0}.gc>span:first-child{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gc.out{opacity:.4}.gc.hasob>span:first-child{color:var(--c-ob);font-weight:700}.gc.td>span:first-child{background:var(--a);color:var(--bg);font-weight:700}.gc.sel>span:first-child{box-shadow:0 0 0 2px var(--a) inset}.gc.td.sel>span:first-child{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--a)}
 .gd{display:flex;gap:3px;min-height:7px;flex-wrap:wrap;justify-content:center}.gd i{width:7px;height:7px;border-radius:50%;display:block}
 .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.grow{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.grow:first-child{border-top:0}
+.grow{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.grow .gbar{align-self:stretch}.grow:first-child{border-top:0}
 .gbar{width:5px;border-radius:3px;flex:none}
-.gdt{flex:none;width:46px;text-align:center;font:.72rem system-ui,sans-serif;color:var(--muted);text-transform:uppercase}.gdt b{display:block;font:700 1.05rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}
+.gdt{flex:none;width:56px;padding:8px 0;border-radius:12px;background:var(--bg);text-align:center;font:.72rem system-ui,sans-serif;color:var(--muted);text-transform:uppercase}.gdt b{display:block;font:700 1.05rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}
 .gbody{flex:1;min-width:0;font:.95rem system-ui,sans-serif}.gbody b{overflow-wrap:anywhere}
 .gsum{font:600 .9rem system-ui,sans-serif;cursor:pointer}.gsteps{list-style:decimal;font:.88rem/1.45 system-ui,sans-serif;padding-left:20px;margin:8px 0}.gsteps li{display:list-item;padding:3px 0;border:0}
 .cchip{font:600 .78rem system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--bg);color:var(--text);cursor:pointer;min-height:36px}
@@ -422,35 +446,22 @@ body{padding-bottom:64px}
 <p class="foot">Avisos basados en el calendario litúrgico romano. Los días de precepto varían según el país (p. ej. Ascensión y Epifanía se trasladan al domingo en algunos lugares); confirma con tu parroquia o diócesis. Son solo avisos: tú decides la fecha.</p>
 </div>
 </section>
-<section class="view" id="v-general"><h1 tabindex="-1">Calendario general</h1>
-<p class="sub">Fiestas de la Iglesia, actividades y reuniones de la hermandad</p>
+<section class="view" id="v-general"><div class="gtop"><div class="gtt"><h1 tabindex="-1">Calendario general</h1>
+<p class="sub">Agenda de la hermandad</p></div><button type="button" class="gplus" id="gadd" aria-label="Agregar actividad"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div id="gmain">
-<div class="card">
-<div class="gnav"><button type="button" class="sm" id="gprev" aria-label="Mes anterior">&lsaquo;</button><b id="gmon" aria-live="polite"></b><button type="button" class="sm" id="gnext" aria-label="Mes siguiente">&rsaquo;</button></div>
-<div class="gfil" id="gfil"></div><div id="gpar" role="status" style="font:.8rem/1.4 system-ui,sans-serif;color:var(--muted);margin:6px 0 0"></div>
-<div class="gdow" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+<div class="card gcard">
+<div class="gmh"><b id="gmon" aria-live="polite"></b><div class="gnv"><button type="button" class="gnb" id="gprev" aria-label="Mes anterior">&lsaquo;</button><button type="button" class="gnb gtd" id="gtoday">Hoy</button><button type="button" class="gnb" id="gnext" aria-label="Mes siguiente">&rsaquo;</button></div></div>
+<div class="gtools"><button type="button" class="gfb" id="gfbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span id="gfn">Filtros</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="gvw" role="group" aria-label="Vista"><button type="button" id="gvm" aria-label="Vista de calendario" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button><button type="button" id="gvl" aria-label="Vista de lista" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button></div></div>
+<div id="gpar" role="status" style="font:.8rem/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 6px"></div>
+<div id="gcalw"><div class="gdow" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
 <div class="gcells" id="gcells"></div>
+<div class="glg" aria-hidden="true"><span><i class="ob"></i>Precepto</span><span><i class="fi"></i>Fiestas</span><span><i class="ac"></i>Actividades</span><span><i class="re"></i>Retiros</span><span><i class="pa"></i>Parroquia</span><span><i class="dom"></i>Domingos</span></div></div>
 </div>
-<div class="mact"><button type="button" class="act" id="gadd">Agregar actividad</button><button type="button" class="act alt" id="gexpb">Exportar a Google Calendar</button></div>
-<div class="card"><div class="gh"><h2 class="ch" id="glh" style="margin:0"></h2><button type="button" class="sm" id="gall" hidden>Ver todo el mes</button><button type="button" class="sm" id="gtoday">Hoy</button></div><div id="glist"></div><div id="gst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div></div>
-<p class="foot">En rojo: fiestas y domingos de obligación. Ascensión se celebra el jueves (provincia de Newark). Cuando el 1 de enero, el 15 de agosto o el 1 de noviembre caen en sábado o lunes, no son de obligación.</p>
+<div class="gevh"><h2 class="ch" id="glh"></h2><button type="button" class="sm" id="gall" hidden>Ver todo el mes</button></div>
+<div id="glist"></div><button type="button" class="gexp" id="gexp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5L12 18l2.5-2.5"/></svg><span>Exportar calendario</span></button><div id="gst" role="status" style="font:.8rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:6px"></div>
+<p class="foot">En rojo: fiestas y domingos de precepto. Ascensión se celebra el jueves (provincia de Newark). Cuando el 1 de enero, el 15 de agosto o el 1 de noviembre caen en sábado o lunes, no son de precepto.</p>
 </div>
 <div id="gform" hidden></div>
-<div id="gexp" hidden>
-<h2 style="font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px">Exportar a Google Calendar</h2>
-<div class="card"><h2 class="ch">Qué incluir</h2><div class="gfil" id="gexf"></div>
-<div class="fld" style="margin-top:12px"><label for="gey">Años</label><select id="gey"></select></div>
-<button type="button" class="act" id="gdl" style="margin:0 8px 0 0">Descargar calendario.ics</button><button type="button" class="sm" id="gtx">Ver / copiar texto</button>
-<div id="gdst" role="status" style="font:.85rem system-ui,sans-serif;color:var(--b);min-height:1.2em;margin-top:8px"></div>
-<textarea id="gtxa" readonly style="display:none;width:100%;height:160px;margin-top:8px;font:.75rem ui-monospace,monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
-</div>
-<div class="card"><h2 class="ch">Cómo ponerlo en Google Calendar</h2>
-<details><summary class="gsum">A. Agregar una sola vez (importar)</summary><ol class="gsteps"><li>En una computadora abre calendar.google.com.</li><li>Toca la rueda de ajustes, luego Configuración, luego Importar y exportar.</li><li>Elige el archivo calendario.ics y el calendario donde se guardará. Toca Importar.</li></ol><p class="ms">Así los eventos quedan fijos: si cambias algo después, hay que importar otra vez.</p></details>
-<details style="margin-top:8px"><summary class="gsum">B. Que se actualice solo (suscripción)</summary><ol class="gsteps"><li>Sube calendario.ics a GitHub, en el mismo lugar que index.html, reemplazando el anterior cada vez que cambies algo.</li><li>Cada persona abre calendar.google.com en una computadora, toca el signo + junto a "Otros calendarios", elige "Desde URL" y pega la dirección de abajo.</li><li>Desde ahí Google lo mantiene al día. Puede tardar hasta un día en reflejar un cambio.</li></ol>
-<div class="fld" style="margin-top:10px"><label for="gurl">Dirección del calendario</label><input type="url" id="gurl" placeholder="https://TU-USUARIO.github.io/TU-REPO/calendario.ics" autocomplete="off"></div>
-<button type="button" class="sm" id="gurls">Guardar</button> <button type="button" class="sm" id="gurlc">Copiar dirección</button></details></div>
-<button type="button" class="sm" id="gback">Volver al calendario</button>
-</div>
 </section>
 <section class="view" id="v-directorio"><h1 tabindex="-1">Directorio ECO</h1>
 <p class="sub">Equipo Coordinador Parroquial de hombres</p>
@@ -565,6 +576,7 @@ body{padding-bottom:64px}
 <nav class="tabs" id="tabs" aria-label="Navegación rápida"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10z"/></svg>Inicio</a><a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Calendario</a><a href="#directorio" data-v="directorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.8.8 3 2.6 3 5.7"/></svg>Equipo</a><button type="button" id="tabmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menú</button></nav>
 <div id="ctoast" role="status" aria-live="polite" hidden></div>
 <div id="msheet" class="sheetbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="msh-t"><div class="shh"><b id="msh-t"></b><button type="button" class="ibtn x" id="msh-x" aria-label="Cerrar">&times;</button></div><div id="msh-b"></div></div></div>
+<div id="gsheet" class="sheetbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gsh-t"><div class="gsx"></div><div class="shh"><b id="gsh-t">Filtrar calendario</b><button type="button" class="gsall" id="gsh-all">Seleccionar todo</button></div><div class="ms" style="margin:4px 0">Selecciona las categorías que deseas visualizar.</div><div id="gsh-b"></div><button type="button" class="pbtn" id="gsh-ok" style="width:100%;margin-top:12px">Aplicar filtros</button></div></div>
 <script>
 /* Generador de PDF sin librerías externas (Helvetica, A4) */
 (function(){
@@ -1537,7 +1549,8 @@ $('ttm').addEventListener('click',function(){ttabs('m')});$('ttp').addEventListe
 function tinit(){tload();tseed();tload();pbLoad();pbRender();var h=(location.hash||'').replace('#','');if(h==='hermandad')tswitch('h');else{renderT();ttabs('m')}window.addEventListener('hashchange',tsync)}
 
 /* ---------- Calendario general ---------- */
-var GCAT={ob:'Obligación',fi:'Otras fiestas',dom:'Domingos',ac:'Actividades',re:'Retiros',pa:'Parroquia'};
+var GFN={ob:'Solemnidades de precepto',fi:'Otras fiestas litúrgicas',dom:'Domingos',ac:'Actividades de la hermandad',re:'Retiros',pa:'Eventos parroquiales'},GV=(function(){try{return localStorage.getItem('eco:gview')==='list'?'list':'month'}catch(e){return'month'}})();
+var GCAT={ob:'Precepto',fi:'Otras fiestas',dom:'Domingos',ac:'Actividades',re:'Retiros',pa:'Parroquia'};
 var GF={ob:true,fi:true,dom:false,ac:true,re:true,pa:true},GM=null,GSEL='',GA=[],LITC={},GW=null;
 var DAYMS=86400000;
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -1563,14 +1576,14 @@ else if(d>=adv1&&d<=adv4)n='Domingo de Adviento '+((Math.round((d-adv1)/DAYMS)/7
 else if(o>=-42&&o<=-14)n='Domingo de Cuaresma '+((o+42)/7+1);
 else if(o>=14&&o<=42)n='Domingo de Pascua '+(o/7+1);
 else n='Domingo del Tiempo Ordinario';
-put(d,n,c,c==='ob'?'Domingo, día de obligación':'Domingo, día de obligación')}
+put(d,n,c,c==='ob'?'Domingo, día de precepto':'Domingo, día de precepto')}
 if(!sp[hfk]&&!hf)put(D(12,30),'La Sagrada Familia','fi');
 if(bap.getDay()!==0)put(bap,'Bautismo del Señor','fi');
-function ob3(m,dd,name,msg){var x=D(m,dd),w=x.getDay();if(w===6||w===1)put(x,name,'fi','Este año no es de obligación (cae en '+(w===6?'sábado':'lunes')+')');else put(x,name,'ob',msg||'Día de obligación')}
+function ob3(m,dd,name,msg){var x=D(m,dd),w=x.getDay();if(w===6||w===1)put(x,name,'fi','Este año no es de precepto (cae en '+(w===6?'sábado':'lunes')+')');else put(x,name,'ob',msg||'Día de precepto')}
 ob3(1,1,'Santa María, Madre de Dios');ob3(8,15,'Asunción de la Virgen María');ob3(11,1,'Todos los Santos');
-if(D(12,8).getDay()===0)put(D(12,9),'Inmaculada Concepción (trasladada al lunes)','fi','Sin obligación este año');else put(D(12,8),'Inmaculada Concepción','ob','Día de obligación');
-put(D(12,25),'Navidad del Señor','ob','Día de obligación');
-put(R(39),'Ascensión del Señor','ob','Día de obligación (jueves)');
+if(D(12,8).getDay()===0)put(D(12,9),'Inmaculada Concepción (trasladada al lunes)','fi','Sin precepto este año');else put(D(12,8),'Inmaculada Concepción','ob','Día de precepto');
+put(D(12,25),'Navidad del Señor','ob','Día de precepto');
+put(R(39),'Ascensión del Señor','ob','Día de precepto (jueves)');
 [[1,21,'Nuestra Señora de la Altagracia'],[2,2,'Presentación del Señor'],[3,19,'San José, esposo de la Virgen María'],[6,24,'Natividad de San Juan Bautista'],[6,29,'San Pedro y San Pablo'],[7,16,'Nuestra Señora del Carmen'],[8,6,'Transfiguración del Señor'],[9,8,'Natividad de la Virgen María'],[9,14,'Exaltación de la Santa Cruz'],[9,24,'Nuestra Señora de las Mercedes'],[9,29,'San Miguel Arcángel (fiesta patronal)','Santos Arcángeles Miguel, Gabriel y Rafael'],[10,7,'Nuestra Señora del Rosario'],[11,2,'Conmemoración de los Fieles Difuntos'],[11,9,'Dedicación de la Basílica de Letrán'],[12,12,'Nuestra Señora de Guadalupe'],[12,24,'Nochebuena'],[12,26,'San Esteban, primer mártir'],[12,28,'Santos Inocentes']].forEach(function(x){put(D(x[0],x[1]),x[2],'fi',x[3])});
 var an=D(3,25),ao=Math.round((an-E)/DAYMS),at=an;if(ao>=-7&&ao<=7)at=R(8);else if(an.getDay()===0&&ao<0)at=D(3,26);
 put(at,'Anunciación del Señor'+(at!==an?' (trasladada)':''),'fi');
@@ -1618,30 +1631,32 @@ out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:((a.time||'')<(b.
 function ftime(t){var p=t.split(':');return new Date(2000,0,1,+p[0],+p[1]).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}
 function repText(a){var r=a.rep;return r==='w'?'Cada semana':r==='b'?'Cada 2 semanas':r==='m'?'Cada mes':'Una sola vez'}
 function gmsg(x){$('gst').textContent=x||''}
-function gFilters(box,F,onchg){box.textContent='';Object.keys(GCAT).forEach(function(k){if(k==='pa'&&F===GXF)return;var cb=el('input',{type:'checkbox','data-k':k});cb.checked=!!F[k];
+function gFilters(box,F,onchg){box.textContent='';Object.keys(GCAT).forEach(function(k){var cb=el('input',{type:'checkbox','data-k':k});cb.checked=!!F[k];
 cb.addEventListener('change',function(){F[k]=cb.checked;if(onchg)onchg()});
 box.appendChild(el('label',{cls:'gchip'},[cb,el('i',{cls:'sq '+k}),document.createTextNode(GCAT[k])]))})}
 function gRender(){if(!GM){var t=today();GM=new Date(t.getFullYear(),t.getMonth(),1,12)}
 var y=GM.getFullYear(),m=GM.getMonth(),first=new Date(y,m,1,12),last=new Date(y,m+1,0,12),st=addD(first,-first.getDay()),en=addD(last,6-last.getDay());
-$('gmon').textContent=cap(GM.toLocaleDateString('es',{month:'long',year:'numeric'}));
+$('gmon').textContent=cap(GM.toLocaleDateString('es',{month:'long'}))+' '+GM.getFullYear();
 parEnsure(iso(st),iso(en));var evs=gEvents(iso(st),iso(en),GF),by={};
 evs.forEach(function(e){var a=e.date,b=e.end||e.date;for(var d=pd(a);iso(d)<=b;d=addD(d,1)){(by[iso(d)]=by[iso(d)]||[]).push(e)}});
-var box=$('gcells'),td=iso(today());box.textContent='';
+var box=$('gcells'),td=iso(today());box.textContent='';var rc={};evs.forEach(function(e){if(e.c==='pa'){var q=e.t;rc[q]=(rc[q]||0)+1}});
 for(var d=st;d<=en;d=addD(d,1)){(function(d){var k=iso(d),L=by[k]||[],cl='gc'+(d.getMonth()!==m?' out':'')+(k===td?' td':'')+(k===GSEL?' sel':'')+(L.some(function(e){return e.c==='ob'})?' hasob':'');
-var dots=el('span',{cls:'gd'}),seen={};L.forEach(function(e){if(!seen[e.c]){seen[e.c]=1;dots.appendChild(el('i',{cls:e.c}))}});
+var dots=el('span',{cls:'gd'}),seen={};L.forEach(function(e){if(e.c==='pa'&&rc[e.t]>=4)return;if(!seen[e.c]){seen[e.c]=1;dots.appendChild(el('i',{cls:e.c}))}});
 var b=el('button',{type:'button',cls:cl,'data-k':k},[el('span',{text:String(d.getDate())}),dots]);
 b.setAttribute('aria-label',d.getDate()+' de '+d.toLocaleDateString('es',{month:'long'})+(L.length?': '+L.map(function(e){return e.t}).join(', '):''));
 if(k===GSEL)b.setAttribute('aria-pressed','true');box.appendChild(b)})(d)}
-var list=GSEL?evs.filter(function(e){return e.date<=GSEL&&(e.end||e.date)>=GSEL}):evs.filter(function(e){return e.date>=iso(first)&&e.date<=iso(last)});
-$('glh').textContent=GSEL?cap(fdl(pd(GSEL))):'Eventos de '+GM.toLocaleDateString('es',{month:'long'});
-$('gall').hidden=!GSEL;gList(list)}
+var sel=GV==='month'?GSEL:'',cur=iso(first)<=td&&td<=iso(last),mn=GM.toLocaleDateString('es',{month:'long'});
+var list=sel?evs.filter(function(e){return e.date<=sel&&(e.end||e.date)>=sel}):evs.filter(function(e){return e.date>=iso(first)&&e.date<=iso(last)&&(GV==='list'||!cur||(e.end||e.date)>=td)});
+$('glh').textContent=sel?cap(fdl(pd(sel))):(GV==='month'&&cur?'Próximos eventos':'Eventos de '+mn);
+$('gall').hidden=!sel;$('gcalw').hidden=GV==='list';$('gvm').setAttribute('aria-pressed',GV==='month'?'true':'false');$('gvl').setAttribute('aria-pressed',GV==='list'?'true':'false');
+var nf=Object.keys(GF).filter(function(k){return GF[k]}).length;$('gfn').textContent='Filtros ('+nf+')';gList(list)}
 function gList(list){var box=$('glist');box.textContent='';
-if(!list.length){box.appendChild(el('div',{cls:'days',text:GSEL?'No hay nada este día.':'No hay eventos con estos filtros en este mes.'}));return}
+if(!list.length){box.appendChild(el('div',{cls:'days',text:GSEL?'No hay nada este día.':'No hay más eventos con estos filtros en este mes.'}));return}
 list.forEach(function(e){var row=el('div',{cls:'grow'});row.appendChild(el('span',{cls:'gbar '+e.c}));
 var dt=pd(e.date),when=e.end&&e.end!==e.date?dt.getDate()+'–'+pd(e.end).getDate():String(dt.getDate());
-row.appendChild(el('div',{cls:'gdt'},[el('b',{text:when}),el('span',{text:dt.toLocaleDateString('es',{weekday:'short'})})]));
+row.appendChild(el('div',{cls:'gdt '+e.c},[el('span',{text:dt.toLocaleDateString('es',{month:'short'}).replace('.','')}),el('b',{text:(e.end&&e.end!==e.date?when:when.padStart(2,'0'))})]));
 var body=el('div',{cls:'gbody'}),tt=el('b',{text:e.t});body.appendChild(tt);
-var meta=[];if(e.c==='ob')meta.push('Obligación');else if(e.c==='ac'){meta.push(e.time?ftime(e.time)+' a '+ftime(addMin(e.time,e.dur)):'Todo el día');if(e.series)meta.push(repText(GA.filter(function(a){return a.id===e.id})[0]||{}))}else if(e.c==='re')meta.push('Retiros');else if(e.c==='pa'){meta.push('Parroquia · '+(e.time?ftime(e.time)+' a '+ftime(addMin(e.time,e.dur)):'Todo el día'))}
+var meta=[];if(e.c==='ob'&&!e.note)meta.push('Día de precepto');else if(e.c==='ac'){meta.push(e.time?ftime(e.time)+' a '+ftime(addMin(e.time,e.dur)):'Todo el día');if(e.series)meta.push(repText(GA.filter(function(a){return a.id===e.id})[0]||{}))}else if(e.c==='re')meta.push('Retiros');else if(e.c==='pa'){meta.push('Parroquia · '+(e.time?ftime(e.time)+' a '+ftime(addMin(e.time,e.dur)):'Todo el día'))}
 if(e.place)meta.push(e.place);if(e.note&&e.c!=='re')meta.push(e.note);
 if(meta.length)body.appendChild(el('div',{cls:'ms',text:meta.join(' · ')}));
 if(e.c==='ac'&&isAdmin()){var act=el('div',{style:'margin-top:6px;display:flex;gap:8px;flex-wrap:wrap'});
@@ -1651,7 +1666,7 @@ var a=GA.filter(function(x){return x.id===e.id})[0];a.ex=(a.ex||[]).concat([e.da
 body.appendChild(act)}
 row.appendChild(body);box.appendChild(row)})}
 function addMin(t,mn){var p=t.split(':'),x=new Date(2000,0,1,+p[0],+p[1]+mn);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')}
-function gshow(mode){$('gmain').hidden=mode!=='main';$('gform').hidden=mode!=='form';$('gexp').hidden=mode!=='exp';window.scrollTo(0,0)}
+function gshow(mode){$('gmain').hidden=mode!=='main';$('gform').hidden=mode!=='form';window.scrollTo(0,0)}
 function openAct(id){var src=id?GA.filter(function(x){return x.id===id})[0]:null;
 var w=src?JSON.parse(JSON.stringify(src)):{id:uid(),title:'',date:GSEL||iso(today()),time:'19:00',dur:60,place:'',notes:'',rep:'none',until:'',ex:[],seq:0};w.ex=w.ex||[];
 var box=$('gform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar actividad':'Agregar actividad',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
@@ -1711,7 +1726,7 @@ function buildICS(F,y0,y1){var L=[],n=0,now=new Date(),stamp=now.getUTCFullYear(
 function P(x){L.push(fold(x))}
 ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ECO Emaus//Calendario//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:ECO Emaús - Calendario','X-WR-TIMEZONE:America/New_York','REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H','BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'].forEach(P);
 function allDay(uid,t,a,b,desc){n++;P('BEGIN:VEVENT');P('UID:'+uid);P('DTSTAMP:'+stamp);P('SUMMARY:'+icsEsc(t));P('DTSTART;VALUE=DATE:'+d8(a));P('DTEND;VALUE=DATE:'+d8(iso(addD(pd(b),1))));if(desc)P('DESCRIPTION:'+icsEsc(desc));P('TRANSP:TRANSPARENT');P('END:VEVENT')}
-for(var y=y0;y<=y1;y++){var M=lit(y);Object.keys(M).sort().forEach(function(k){M[k].forEach(function(e){if(!F[e.c])return;allDay('f-'+d8(k)+'-'+e.c+'-'+d8(e.t.replace(/[^A-Za-z]/g,'').slice(0,12))+'@eco-emaus',e.c==='ob'&&e.t.indexOf('Domingo')<0?e.t+' (obligación)':e.t,k,k,e.note)})})}
+for(var y=y0;y<=y1;y++){var M=lit(y);Object.keys(M).sort().forEach(function(k){M[k].forEach(function(e){if(!F[e.c])return;allDay('f-'+d8(k)+'-'+e.c+'-'+d8(e.t.replace(/[^A-Za-z]/g,'').slice(0,12))+'@eco-emaus',e.c==='ob'&&e.t.indexOf('Domingo')<0?e.t+' (precepto)':e.t,k,k,e.note)})})}
 if(F.re)gRet().forEach(function(e){allDay(e.key+'@eco-emaus',e.t,e.date,e.end||e.date,e.note||'')});
 if(F.ac)GA.forEach(function(a){n++;P('BEGIN:VEVENT');P('UID:act-'+a.id+'@eco-emaus');P('DTSTAMP:'+stamp);P('SEQUENCE:'+(a.seq||0));P('SUMMARY:'+icsEsc(a.title));
 if(a.time){P('DTSTART;TZID=America/New_York:'+dtl(a.date,a.time));P('DTEND;TZID=America/New_York:'+dtEnd(a.date,a.time,a.dur||60))}else{P('DTSTART;VALUE=DATE:'+d8(a.date));P('DTEND;VALUE=DATE:'+d8(iso(addD(pd(a.date),1))))}
@@ -1719,24 +1734,27 @@ if(a.rep&&a.rep!=='none'){var rr='FREQ='+(a.rep==='m'?'MONTHLY':'WEEKLY')+(a.rep
 (a.ex||[]).forEach(function(k){P(a.time?'EXDATE;TZID=America/New_York:'+dtl(k,a.time):'EXDATE;VALUE=DATE:'+d8(k))})}
 if(a.place)P('LOCATION:'+icsEsc(a.place));if(a.notes)P('DESCRIPTION:'+icsEsc(a.notes));P('END:VEVENT')});
 P('END:VCALENDAR');return{text:L.join('\r\n')+'\r\n',n:n}}
-var GXF={ob:true,fi:true,dom:false,ac:true,re:true};
-function openExp(){var y=today().getFullYear(),s=$('gey');s.textContent='';[[y+','+(y+1),y+' y '+(y+1)],[y+','+y,'Solo '+y],[(y+1)+','+(y+1),'Solo '+(y+1)],[y+','+(y+2),y+' al '+(y+2)]].forEach(function(o){s.appendChild(el('option',{value:o[0],text:o[1]}))});
-gFilters($('gexf'),GXF);$('gdst').textContent='';$('gtxa').style.display='none';$('gurl').value=Store.get('eco:cal-url','')||'';$('gurl').disabled=!isAdmin();$('gurls').hidden=!isAdmin();gshow('exp')}
-function gMake(){var p=$('gey').value.split(',');return buildICS(GXF,+p[0],+p[1])}
-$('gdl').addEventListener('click',function(){var r=gMake(),st=$('gdst');$('gtxa').value=r.text;
-try{var b=new Blob([r.text],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=el('a',{href:u,download:'calendario.ics'});document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},2000);st.textContent='Archivo preparado ('+r.n+' eventos). Si no se descargó, toca "Ver / copiar texto".'}catch(e){st.textContent='No se pudo descargar aquí. Toca "Ver / copiar texto" o abre la app instalada.'}});
-$('gtx').addEventListener('click',function(){var r=gMake(),a=$('gtxa');a.value=r.text;a.style.display='block';a.focus();a.select();try{navigator.clipboard.writeText(r.text).then(function(){$('gdst').textContent='Texto copiado ('+r.n+' eventos). Pégalo en un archivo llamado calendario.ics.'},function(){$('gdst').textContent='Selecciona el texto y cópialo.'})}catch(e){$('gdst').textContent='Selecciona el texto y cópialo.'}});
-$('gurls').addEventListener('click',function(){var v=$('gurl').value.trim();if(v&&!/^https:\/\/[^\s]+$/.test(v)){$('gdst').textContent='La dirección debe empezar con https://';return}Store.set('eco:cal-url',v);$('gdst').textContent='Dirección guardada.'});
-$('gurlc').addEventListener('click',function(){var v=$('gurl').value.trim();if(!v){$('gdst').textContent='Aún no hay dirección guardada.';return}try{navigator.clipboard.writeText(v).then(function(){$('gdst').textContent='Dirección copiada.'},function(){$('gurl').select();$('gdst').textContent='Selecciona y copia la dirección.'})}catch(e){$('gurl').select()}});
-$('gback').addEventListener('click',function(){gclose('')});
 $('gprev').addEventListener('click',function(){GM=new Date(GM.getFullYear(),GM.getMonth()-1,1,12);GSEL='';gRender()});
 $('gnext').addEventListener('click',function(){GM=new Date(GM.getFullYear(),GM.getMonth()+1,1,12);GSEL='';gRender()});
 $('gtoday').addEventListener('click',function(){var t=today();GM=new Date(t.getFullYear(),t.getMonth(),1,12);GSEL=iso(t);gRender()});
 $('gall').addEventListener('click',function(){GSEL='';gRender()});
 $('gcells').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');GSEL=GSEL===k?'':k;gRender()});
 $('gadd').addEventListener('click',function(){if(!isAdmin()){gmsg('Solo los administradores pueden agregar actividades.');return}openAct(null)});
-$('gexpb').addEventListener('click',openExp);
-function ginit(){gload();gFilters($('gfil'),GF,function(){gRender()});$('gadd').hidden=!isAdmin();gRender();window.addEventListener('hashchange',function(){if((location.hash||'')==='#general'){gshow('main');gRender()}})}
+var GD=null;
+$('gexp').addEventListener('click',function(){var F={};Object.keys(GF).forEach(function(k){F[k]=GF[k]});F.pa=false;var y=today().getFullYear(),r=buildICS(F,y,y+1);
+try{var b=new Blob([r.text],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=el('a',{href:u,download:'calendario-eco.ics'});document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},3000);gmsg('Calendario descargado: calendario-eco.ics ('+r.n+' eventos de '+y+' y '+(y+1)+').')}catch(e){gmsg('No se pudo descargar el calendario.')}});
+function gsDraw(){var b=$('gsh-b');b.textContent='';Object.keys(GFN).forEach(function(k){var r=el('button',{type:'button',cls:'gfr','aria-pressed':GD[k]?'true':'false'},[el('i',{cls:'dt',style:'background:var(--c-'+k+')'}),el('span',{text:GFN[k]}),el('span',{cls:'ck',text:'✓'})]);r.addEventListener('click',function(){GD[k]=!GD[k];gsDraw()});b.appendChild(r)});
+var n=Object.keys(GD).filter(function(k){return GD[k]}).length,all=n===Object.keys(GFN).length;$('gsh-ok').textContent='Aplicar filtros ('+n+')';$('gsh-ok').disabled=!n;$('gsh-all').textContent=all?'Quitar todo':'Seleccionar todo'}
+function gsOpen(){GD={};Object.keys(GFN).forEach(function(k){GD[k]=!!GF[k]});gsDraw();$('gsheet').hidden=false;document.body.style.overflow='hidden';$('gsh-ok').focus()}
+function gsClose(){$('gsheet').hidden=true;document.body.style.overflow=''}
+$('gfbtn').addEventListener('click',gsOpen);
+$('gsh-all').addEventListener('click',function(){var all=Object.keys(GD).every(function(k){return GD[k]});Object.keys(GD).forEach(function(k){GD[k]=!all});gsDraw()});
+$('gsh-ok').addEventListener('click',function(){Object.keys(GD).forEach(function(k){GF[k]=GD[k]});gsClose();gRender()});
+$('gsheet').addEventListener('click',function(e){if(e.target===$('gsheet'))gsClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('gsheet').hidden)gsClose()});
+function gSetV(v){GV=v;try{localStorage.setItem('eco:gview',v)}catch(e){}gRender()}
+$('gvm').addEventListener('click',function(){gSetV('month')});$('gvl').addEventListener('click',function(){gSetV('list')});
+function ginit(){gload();$('gadd').hidden=!isAdmin();gRender();window.addEventListener('hashchange',function(){if((location.hash||'')==='#general'){gshow('main');gRender()}})}
 
 load();seed();load();renderDir();renderM();/* ---------- Contactos de apoyo ---------- */
 var CCATS=['Sacerdote','Diácono','Charlista','Coordinador','Hermano vecino','Vendedor','Casa de retiro'],CT=[],cfilt='';
