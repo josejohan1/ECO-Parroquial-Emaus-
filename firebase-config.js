@@ -26,3 +26,4 @@ window.ECO_FIREBASE = {
 // window.ECO_GCAL = { apiKey: "AIza..." };
 // El calendario ya está puesto (office.admin@stmichaelnetcong.org). La llave no da acceso a nada privado.
 window.ECO_GCAL = { apiKey: "AIzaSyB3rKzB1kmw0ZMAp4SI26iKAVZwqZDWNGg" };
+window.ECO_VAPID = "BAvitpXPVmqyoaz0XKtEoPmn1qAl2-Vz7V5UZcsK4MujhrkcXRttuNKii6AC813ApJc5zVjuOaojiVjfPMfIxrQ";
