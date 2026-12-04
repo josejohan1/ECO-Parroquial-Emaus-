@@ -940,9 +940,9 @@ function renderDir(){var D=dirGet(),box=$('dlist');box.textContent='';
 CARGOS.forEach(function(c){var p=D.p[c.id]||{},card=el('div',{cls:'card dc'});card.appendChild(el('h2',{text:c.n}));
 if(editingC===c.id){
 var f=function(id,lab,ty,val,ph){return el('div',{cls:'fld'},[el('label',{for:id,text:lab}),el('input',{type:ty,id:id,value:val||'',placeholder:ph||'',autocomplete:'off'})])};
-card.appendChild(f('de-n','Nombre','text',p.name,'Nombre y apellido'));card.appendChild(f('de-p','Teléfono','tel',p.phone,''));card.appendChild(f('de-m','Correo','email',p.email,''));
+card.appendChild(f('de-n','Nombre','text',p.name,'Nombre y apellido'));card.appendChild(f('de-p','Teléfono','tel',p.phone,''));window.ecoPhoneAuto(card.lastChild.querySelector('input'));card.appendChild(f('de-m','Correo','email',p.email,''));
 var sv=el('button',{type:'button',cls:'sm',text:'Guardar'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});
-sv.addEventListener('click',function(){var d=dirGet();d.p[c.id]={name:$('de-n').value.trim(),phone:$('de-p').value.trim(),email:$('de-m').value.trim()};Store.set('eco:dir',d);editingC=null;renderDir()});
+sv.addEventListener('click',function(){var d=dirGet();d.p[c.id]={name:$('de-n').value.trim(),phone:window.ecoFmtPhone($('de-p').value),email:$('de-m').value.trim()};Store.set('eco:dir',d);editingC=null;renderDir()});
 cn.addEventListener('click',function(){editingC=null;renderDir()});card.appendChild(sv);card.appendChild(cn);
 }else{
 if(c.d)card.appendChild(el('div',{cls:'dd',text:c.d}));
@@ -1025,7 +1025,7 @@ function renderStats(){var c={ok:0,risk:0,off:0,inf:0};MB.forEach(function(m){c[
 ['ok','risk','off','inf'].forEach(function(k){var b=el('button',{type:'button',cls:'sb','data-k':k,'aria-pressed':filt===k?'true':'false'},[el('b',{text:String(c[k])}),el('span',{text:({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Excusados'})[k]})]);
 b.addEventListener('click',function(){filt=filt===k?null:k;tab='m';renderM()});box.appendChild(b)})}
 function renderMembers(){var box=$('mlist'),q=$('msearch').value.trim().toLowerCase();box.textContent='';
-var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0)});
+var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||phq(m.phone,q))});
 if(!MB.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay miembros. Toca el botón de persona con + para agregar.'}));return}
 if(filt){var fb=el('button',{type:'button',text:'Quitar filtro'});fb.addEventListener('click',function(){filt=null;renderM()});box.appendChild(el('div',{cls:'mfil'},[el('span',{text:'Mostrando: '+({ok:'Activos',risk:'En riesgo',off:'Inactivos',inf:'Excusados'})[filt]}),fb]))}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay hermanos con ese filtro.'}));return}
@@ -1143,7 +1143,7 @@ function openDl(){DS=dlLoad();if(filt)DS.memF=filt;var ids={};MT.forEach(functio
 dlMain();$('msheet').hidden=false;document.body.style.overflow='hidden';$('msh-x').focus()}
 $('mpdf').addEventListener('click',openDl);
 $('mcopy').addEventListener('click',function(){var q=$('msearch').value.trim().toLowerCase();
-var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0)});
+var l=sortedM().filter(function(m){return(!filt||status(m)===filt)&&(!q||m.name.toLowerCase().indexOf(q)>=0||phq(m.phone,q))});
 if(!l.length){mst('No hay nadie en la lista para copiar.');return}
 var t=(filt?ST[filt]+': ':'Miembros: ')+l.length+'\n'+l.map(function(m){var la=lastAtt(m.id);return m.name+' · '+ST[status(m)]+(m.phone?' · '+m.phone:'')+' · '+(la?'última asistencia '+fd(pd(la)):'sin asistencias')}).join('\n');
 var a=$('mtx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();mst('Selecciona el texto y cópialo.')}
@@ -1154,7 +1154,7 @@ function openMember(id){editM=id||null;var m=id?MB.filter(function(x){return x.i
 var box=$('medit');box.textContent='';box.appendChild(el('h2',{text:id?'Editar miembro':'Agregar miembro',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'});
 function f(i,lab,ty,v,ph){return el('div',{cls:'fld'},[el('label',{for:i,text:lab}),el('input',{type:ty,id:i,value:v||'',placeholder:ph||'',autocomplete:'off'})])}
-card.appendChild(f('me-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('me-p','Teléfono','tel',m.phone));card.appendChild(f('me-m','Correo (opcional)','email',m.email));card.appendChild(f('me-j','Fecha de ingreso a la Hermandad','date',m.joined));
+card.appendChild(f('me-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('me-p','Teléfono','tel',m.phone));window.ecoPhoneAuto(card.lastChild.querySelector('input'));card.appendChild(f('me-m','Correo (opcional)','email',m.email));card.appendChild(f('me-j','Fecha de ingreso a la Hermandad','date',m.joined));
 card.appendChild(el('div',{cls:'ms',text:'Sin detalles personales ni de salud.'}));
 card.appendChild(el('div',{id:'me-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
@@ -1162,7 +1162,7 @@ if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Eliminar'});dl.addEv
 MB=MB.filter(function(x){return x.id!==id});MT.forEach(function(r){r.present=r.present.filter(function(p){return p!==id});r.exc=(r.exc||[]).filter(function(p){return p!==id})});save();closeForm('Miembro eliminado.')});card.appendChild(dl)}
 box.appendChild(card);show('member');$('me-n').focus();
 sv.addEventListener('click',function(){var n=$('me-n').value.trim();if(!n){$('me-e').textContent='Escribe el nombre.';$('me-n').focus();return}
-var o=id?MB.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=$('me-p').value.trim();o.email=$('me-m').value.trim();o.joined=$('me-j').value||iso(today());delete o.informed;if(!id)MB.push(o);save();closeForm(id?'Cambios guardados.':'Miembro agregado.')});
+var o=id?MB.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=window.ecoFmtPhone($('me-p').value);o.email=$('me-m').value.trim();o.joined=$('me-j').value||iso(today());delete o.informed;if(!id)MB.push(o);save();closeForm(id?'Cambios guardados.':'Miembro agregado.')});
 cn.addEventListener('click',function(){closeForm('')})}
 function closeForm(msg){editM=null;editR=null;show('list');renderM();mst(msg||'')}
 $('madd').addEventListener('click',function(){openMember(null)});
@@ -1247,12 +1247,19 @@ var dk=0;M.forEach(function(r){r.forEach(function(c){if(c)dk++})});s+=Math.floor
 var best=0,bp=1e9;for(var m=0;m<8;m++){apply(m);fmt(m);var p=pen();if(p<bp){bp=p;best=m}apply(m)}
 apply(best);fmt(best);return{size:N,mods:M,ver:ver}}
 
-var ECO_AREAS=['Departamento de palanca','Líder de mesa','Limpieza','Comedor de caminantes','Comedor de servidores','Cocina','Salón de charla','Suministro','Charlista','Música','Intercesión / Santísimo','Moderador','Otros'];window.ECO_AREAS=ECO_AREAS;
+var ECO_AREAS=['Primera vez sirviendo','Departamento de palanca','Líder de mesa','Limpieza','Comedor de caminantes','Comedor de servidores','Cocina','Salón de charla','Suministro','Charlista','Música','Intercesión / Santísimo','Moderador','Otros'];window.ECO_AREAS=ECO_AREAS;
 function areaPick(host,sel,other){host.textContent='';host.className='arg';var oi=null;
 ECO_AREAS.forEach(function(a){var c=el('input',{type:'checkbox','data-a':a});if((sel||[]).indexOf(a)>=0)c.checked=true;var l=el('label',{cls:'ck'},[c,el('span',{text:a})]);host.appendChild(l);
 if(a==='Otros'){oi=el('input',{type:'text',placeholder:'¿Cuál otra área?',maxlength:'100',value:other||'','aria-label':'Otra área',style:'margin:4px 0 6px;width:100%;box-sizing:border-box'});oi.hidden=!c.checked;host.appendChild(oi);c.addEventListener('change',function(){oi.hidden=!c.checked;if(c.checked)oi.focus()})}});
+host.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-a')||!t.checked)return;var first=t.getAttribute('data-a')==='Primera vez sirviendo';
+host.querySelectorAll('input[data-a]').forEach(function(c){if(c===t)return;var cf=c.getAttribute('data-a')==='Primera vez sirviendo';if(first||cf){c.checked=false;if(c.getAttribute('data-a')==='Otros'&&oi)oi.hidden=true}})});
 return function(){var a=[];host.querySelectorAll('input[data-a]').forEach(function(c){if(c.checked)a.push(c.getAttribute('data-a'))});return{areas:a,other:a.indexOf('Otros')>=0&&oi?oi.value.trim():''}}}
 window.ecoAreaPick=areaPick;
+function phq(p,q){p=String(p||'');if(p.indexOf(q)>=0)return true;var d=String(q).replace(/\D/g,'');return d.length>0&&p.replace(/\D/g,'').indexOf(d)>=0}
+function fmtPhone(v){v=String(v||'');if(/^\s*\+/.test(v))return v.trim();var d=v.replace(/\D/g,'');if(d.length>10&&d.charAt(0)==='1')d=d.slice(1);d=d.slice(0,10);if(!d)return '';
+if(d.length<=3)return '('+d;if(d.length<=6)return '('+d.slice(0,3)+') '+d.slice(3);return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}
+function phoneAuto(inp){inp.setAttribute('maxlength','20');inp.setAttribute('placeholder','(973) 555-1234');inp.addEventListener('input',function(){var f=fmtPhone(inp.value);if(f!==inp.value)inp.value=f});inp.addEventListener('blur',function(){inp.value=fmtPhone(inp.value)});if(inp.value)inp.value=fmtPhone(inp.value)}
+window.ecoFmtPhone=fmtPhone;window.ecoPhoneAuto=phoneAuto;
 function areasText(m){var a=(m.areas||[]).map(function(x){return x==='Otros'&&m.areaOther?'Otros: '+m.areaOther:x});return a.join(', ')}
 /* ---------- Servidores del retiro ---------- */
 var SKINDS={prep:'Preparación de retiro',srv:'Retiro de servidores',otra:'Otra reunión'};
@@ -1296,7 +1303,7 @@ var tot=Math.min(np,9)+Math.min(ns,1);$('spb').style.width=(tot*10)+'%';$('spt')
 $('stabs').setAttribute('aria-pressed',sTab==='s'?'true':'false');$('stabr').setAttribute('aria-pressed',sTab==='r'?'true':'false');
 $('sreg').hidden=sTab!=='r';$('sqr').hidden=sTab!=='s';if(sWid!==sSel){sWid=sSel;sInsWatch()}$('ssearchw').hidden=sTab!=='s';$('scopy').hidden=sTab!=='s';$('spdf').hidden=false;
 var box=$('slist');box.textContent='';
-if(sTab==='s'){var q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0||(m.parish||'').toLowerCase().indexOf(q)>=0});
+if(sTab==='s'){var q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||phq(m.phone,q)||(m.parish||'').toLowerCase().indexOf(q)>=0});
 if(!R.servers.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay servidores en este retiro. Toca el botón de persona con + para agregarlos.'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay servidores con esa búsqueda.'}));return}
 l.forEach(function(m){var a=sAtt(R,m),row=el('div',{cls:'mrow2'});row.appendChild(el('div',{cls:'mav','aria-hidden':'true',text:initials(m.name)}));
@@ -1341,7 +1348,7 @@ rs.forEach(function(r){var st=r.present.indexOf(m.id)>=0?'Presente':((r.exc||[])
 function sOpenServer(id){var R=sRT(),m=id?R.servers.filter(function(x){return x.id===id})[0]:{name:'',phone:'',email:'',parish:'',areas:[],areaOther:''};if(!m)return;
 var box=$('sform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar servidor':'Agregar servidor',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'});function f(i,lab,ty,v,ph){return el('div',{cls:'fld'},[el('label',{for:i,text:lab}),el('input',{type:ty,id:i,value:v||'',placeholder:ph||'',autocomplete:'off'})])}
-card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));card.appendChild(f('sv-q','Parroquia o hermandad de qué parroquia','text',m.parish,'Ej.: San José, Dover'));
+card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));phoneAuto(card.lastChild.querySelector('input'));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));card.appendChild(f('sv-q','Parroquia o hermandad de qué parroquia','text',m.parish,'Ej.: San José, Dover'));
 var arl=el('div',{cls:'fld'},[el('label',{text:'Áreas en las que ha servido antes'})]),arh=el('div');arl.appendChild(arh);card.appendChild(arl);var arGet=areaPick(arh,m.areas,m.areaOther);
 card.appendChild(el('div',{id:'sv-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
@@ -1349,7 +1356,7 @@ if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Quitar de este retir
 var R2=sRT();R2.servers=R2.servers.filter(function(x){return x.id!==id});R2.meetings.forEach(function(r){r.present=r.present.filter(function(p){return p!==id});r.exc=(r.exc||[]).filter(function(p){return p!==id})});sWrite(R2);sClose('Servidor quitado.')});card.appendChild(dl)}
 box.appendChild(card);sShow('form');$('sv-n').focus();
 sv.addEventListener('click',function(){var n=$('sv-n').value.trim();if(!n){$('sv-e').textContent='Escribe el nombre.';$('sv-n').focus();return}
-var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=$('sv-p').value.trim();o.email=$('sv-m').value.trim();o.parish=$('sv-q').value.trim();var ag=arGet();o.areas=ag.areas;o.areaOther=ag.other;if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
+var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=fmtPhone($('sv-p').value);o.email=$('sv-m').value.trim();o.parish=$('sv-q').value.trim();var ag=arGet();o.areas=ag.areas;o.areaOther=ag.other;if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
 cn.addEventListener('click',function(){sClose('')})}
 function sClose(msg){sShow('list');renderS();sst(msg||'')}
 /* formulario de reunión de servidores */
@@ -1401,7 +1408,7 @@ function sInsWatch(){if(sUn){try{sUn()}catch(e){}sUn=null}var db=window.ecoDB&&w
 try{sUn=db.collection('inscripciones').where('retiro','==',id).onSnapshot(function(q){if(sSel!==id||q.empty)return;var R=sRT(),dig=function(t){return String(t||'').replace(/\D/g,'')},n=0,docs=[];
 q.forEach(function(d){docs.push(d.id);var x=d.data()||{};if(R.servers.some(function(s){return s.id===d.id}))return;var nm=String(x.name||'').trim();if(!nm)return;
 var dup=R.servers.some(function(s){return s.name.trim().toLowerCase()===nm.toLowerCase()||(dig(x.phone).length>6&&dig(s.phone)===dig(x.phone))});if(dup)return;
-R.servers.push({id:d.id,name:nm,phone:String(x.phone||''),email:String(x.email||''),parish:String(x.parish||''),areas:Array.isArray(x.areas)?x.areas.map(String):[],areaOther:String(x.areaOther||''),via:'qr'});n++});
+R.servers.push({id:d.id,name:nm,phone:fmtPhone(x.phone),email:String(x.email||''),parish:String(x.parish||''),areas:Array.isArray(x.areas)?x.areas.map(String):[],areaOther:String(x.areaOther||''),via:'qr'});n++});
 if(n){sWrite(R);renderS();sst(n===1?'Se inscribió 1 servidor con el código QR.':'Se inscribieron '+n+' servidores con el código QR.')}
 docs.forEach(function(i){db.collection('inscripciones').doc(i).delete().catch(function(){})})},function(){})}catch(e){}}
 function qrDraw(cv,r,px){var q=4,n=r.size+q*2;cv.width=n*px;cv.height=n*px;var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#111';
@@ -1547,7 +1554,7 @@ var bk=el('button',{type:'button',cls:'sm',text:'Volver'});bk.addEventListener('
 
 /* copiar y PDF */
 function sRetName(){var rt=sRets().filter(function(r){return r.id===sSel})[0];return rt?rt.t:'Retiro'}
-$('scopy').addEventListener('click',function(){var R=sRT(),q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||(m.phone||'').indexOf(q)>=0||(m.parish||'').toLowerCase().indexOf(q)>=0});
+$('scopy').addEventListener('click',function(){var R=sRT(),q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||phq(m.phone,q)||(m.parish||'').toLowerCase().indexOf(q)>=0});
 if(!l.length){sst('No hay nadie en la lista para copiar.');return}
 var t='Servidores · '+sRetName()+': '+l.length+'\n'+l.map(function(m){var a=sAtt(R,m);return m.name+(m.phone?' · '+m.phone:'')+(m.parish?' · '+m.parish:'')+(areasText(m)?' · Áreas: '+areasText(m):'')+(a.N?' · asistencia '+a.n+'/'+a.N:'')}).join('\n');
 var a=$('stx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();sst('Selecciona el texto y cópialo.')}
@@ -2009,7 +2016,7 @@ var has={};CT.forEach(function(c){has[c.cat]=1});
 [''].concat(cats.filter(function(c){return has[c]})).forEach(function(c){var b=el('button',{type:'button',cls:'cchip',text:c||'Todos'});b.setAttribute('aria-pressed',cfilt===c?'true':'false');b.addEventListener('click',function(){cfilt=c;renderCats();renderContacts()});box.appendChild(b)});
 if(cfilt&&!has[cfilt]){cfilt='';renderCats()}}
 function renderContacts(){var box=$('clist');box.textContent='';var q=cnorm($('cq').value.trim());
-var l=CT.filter(function(c){return(!cfilt||c.cat===cfilt)&&(!q||cnorm([c.name,c.cat,c.phone,c.email,c.notes].join(' ')).indexOf(q)>=0)}).sort(function(a,b){return cnorm(a.name)<cnorm(b.name)?-1:1});
+var l=CT.filter(function(c){return(!cfilt||c.cat===cfilt)&&(!q||(cnorm([c.name,c.cat,c.phone,c.email,c.notes].join(' ')).indexOf(q)>=0||(q.replace(/\D/g,'').length>2&&String(c.phone||'').replace(/\D/g,'').indexOf(q.replace(/\D/g,''))>=0)))}).sort(function(a,b){return cnorm(a.name)<cnorm(b.name)?-1:1});
 if(!CT.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay contactos. Toca "Agregar contacto".'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay contactos con esa búsqueda.'}));return}
 l.forEach(function(c){var row=el('div',{cls:'mrow'});row.appendChild(el('div',{cls:'mh'},[el('b',{text:c.name}),el('span',{cls:'pill p-nb',text:c.cat||'Otro'})]));
@@ -2032,7 +2039,7 @@ var known=CCATS.indexOf(w.cat)>=0;cs.value=known?w.cat:'Otra...';
 card.appendChild(fld('Categoría','ct-c',cs));
 var oi=fld('Escribe la categoría','ct-o',el('input',{type:'text',id:'ct-o',value:known?'':w.cat,maxlength:'40',autocomplete:'off'}));card.appendChild(oi);
 function sy(){oi.hidden=cs.value!=='Otra...'}cs.addEventListener('change',sy);sy();
-card.appendChild(fld('Teléfono','ct-p',el('input',{type:'tel',id:'ct-p',value:w.phone||'',maxlength:'30',inputmode:'tel',placeholder:'(555) 123-4567',autocomplete:'off'})));
+card.appendChild(fld('Teléfono','ct-p',(function(){var i=el('input',{type:'tel',id:'ct-p',value:w.phone||'',inputmode:'tel',autocomplete:'off'});window.ecoPhoneAuto(i);return i})()));
 card.appendChild(fld('Correo electrónico (opcional)','ct-e',el('input',{type:'email',id:'ct-e',value:w.email||'',maxlength:'100',inputmode:'email',autocomplete:'off'})));
 var ta=el('textarea',{id:'ct-t',maxlength:'300',rows:'2'});ta.value=w.notes||'';card.appendChild(fld('Notas (opcional)','ct-t',ta));
 card.appendChild(el('div',{id:'ct-x',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:4px'}));
@@ -2041,7 +2048,7 @@ if(id){var dd=el('button',{type:'button',cls:'sm dng',text:'Eliminar',style:'mar
 box.appendChild(card);cshow('form');$('ct-n').focus();
 sv.addEventListener('click',function(){var n=$('ct-n').value.trim(),em=$('ct-e').value.trim(),c=cs.value==='Otra...'?$('ct-o').value.trim():cs.value,X=$('ct-x');
 if(!n){X.textContent='Escribe el nombre.';$('ct-n').focus();return}if(!c){X.textContent='Escribe la categoría.';$('ct-o').focus();return}if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){X.textContent='El correo no parece válido.';$('ct-e').focus();return}
-w.name=n;w.cat=c;w.phone=$('ct-p').value.trim();w.email=em;w.notes=$('ct-t').value.trim();
+w.name=n;w.cat=c;w.phone=window.ecoFmtPhone($('ct-p').value);w.email=em;w.notes=$('ct-t').value.trim();
 if(src)CT=CT.map(function(x){return x.id===id?w:x});else CT.push(w);csave();cclose(src?'Cambios guardados.':'Contacto agregado.')});
 cn.addEventListener('click',function(){cclose('')})}
 $('cadd').addEventListener('click',function(){openContact(null)});$('cq').addEventListener('input',renderContacts);
@@ -2064,7 +2071,7 @@ function csvParse(t){var R=csvRows(t);if(R.length<2)return[];var H=R[0].map(cnor
 var n=ix(/^(name|nombre|full name|display name)$/),g=ix(/^(first name|given name|nombre de pila)$/),fm=ix(/^(last name|family name|apellido)$/),p=ix(/phone.*value|^(phone|telefono|tel|mobile|movil|celular)/),e=ix(/e-?mail.*value|^(e-?mail|correo)/);var out=[];
 R.slice(1).forEach(function(r){var nm=n>=0?r[n]:((g>=0?r[g]:'')+' '+(fm>=0?r[fm]:'')).trim(),ph=p>=0?(r[p]||''):'',em=e>=0?(r[e]||''):'';nm=(nm||'').trim();ph=(ph||'').split(':::')[0].trim();if(nm||ph)out.push({name:nm||ph,phone:ph,email:(em||'').split(':::')[0].trim()})});return out}
 function cdup(c){var d=String(c.phone).replace(/\D/g,'');return CT.some(function(x){return cnorm(x.name)===cnorm(c.name)&&String(x.phone).replace(/\D/g,'')===d})}
-function cpreview(list){var seen={};list=list.filter(function(c){c.name=String(c.name||'').trim().slice(0,80);c.phone=String(c.phone||'').trim().slice(0,30);c.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';if(!c.name)return false;var k=cnorm(c.name)+'|'+c.phone.replace(/\D/g,'');if(seen[k])return false;seen[k]=1;return true});
+function cpreview(list){var seen={};list=list.filter(function(c){c.name=String(c.name||'').trim().slice(0,80);c.phone=window.ecoFmtPhone(String(c.phone||'').trim().slice(0,30));c.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';if(!c.name)return false;var k=cnorm(c.name)+'|'+c.phone.replace(/\D/g,'');if(seen[k])return false;seen[k]=1;return true});
 if(!list.length){cmsg('No se encontraron contactos en ese archivo.');return}
 var box=$('cform');box.textContent='';box.appendChild(el('h2',{text:'Revisa los contactos',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'}),cs=el('select',{id:'cp-c'});CCATS.forEach(function(c){cs.appendChild(el('option',{value:c,text:c}))});cs.value=cfilt&&CCATS.indexOf(cfilt)>=0?cfilt:'Sacerdote';
@@ -2182,10 +2189,10 @@ function go(){var fb=window.firebase,db;try{fb.initializeApp(window.ECO_FIREBASE
 db.collection('qr_retiros').doc(id).get().then(function(d){var x=d.exists?(d.data()||{}):null;if(!x||x.open===false){msg('Esta inscripción está cerrada. Si crees que es un error, avisa al equipo de coordinación.');return}
 $('pub-load').hidden=true;$('pub-form').hidden=false;$('pub-t').textContent=x.t||'Retiro';
 if(x.d){var p=String(x.d).split('-');if(p.length===3){var f=new Date(+p[0],+p[1]-1,+p[2]);$('pub-d').textContent='Retiro: viernes '+f.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}}
-var get=window.ecoAreaPick($('pub-a'),[],'');
+window.ecoPhoneAuto($('pub-p'));var get=window.ecoAreaPick($('pub-a'),[],'');
 $('pub-form').addEventListener('submit',function(e){e.preventDefault();var n=$('pub-n').value.trim(),ph=$('pub-p').value.trim(),q=$('pub-q').value.trim(),er=$('pub-e');
 if(n.length<2){er.textContent='Escribe tu nombre y apellido.';$('pub-n').focus();return}
-if(ph.replace(/\D/g,'').length<7){er.textContent='Escribe tu número de teléfono.';$('pub-p').focus();return}
+ph=window.ecoFmtPhone(ph);$('pub-p').value=ph;if(ph.replace(/\D/g,'').length<10){er.textContent='Escribe tu teléfono completo, con código de área (10 números).';$('pub-p').focus();return}
 if(!q){er.textContent='Escribe tu parroquia (o de qué parroquia es tu hermandad).';$('pub-q').focus();return}
 var ag=get();er.textContent='';var b=$('pub-s');b.disabled=true;b.textContent='Enviando...';
 db.collection('inscripciones').add({retiro:id,name:n,phone:ph,email:$('pub-m').value.trim(),parish:q,areas:ag.areas,areaOther:ag.other,t:fb.firestore.FieldValue.serverTimestamp()}).then(function(){
