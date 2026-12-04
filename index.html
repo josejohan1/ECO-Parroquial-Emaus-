@@ -410,6 +410,7 @@ body{padding-bottom:64px}
 .recd{border:1px solid var(--line,#2a3a5c);border-radius:12px;padding:0 12px}.recd summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:24px}.recl{max-height:280px;overflow-y:auto;padding-bottom:8px}
 .gpl{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:15px;color:var(--text);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--line,#e3e8ef)}.gpl[hidden]{display:none}.gpl input{width:22px;height:22px;flex:none;margin:0}.gpl span{color:var(--text)!important;text-transform:none!important;font-size:15px!important}
 .shg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.shc{position:relative;display:block;text-transform:none!important;letter-spacing:0!important;margin:0}.shc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.shc span{display:flex;align-items:center;justify-content:center;min-width:84px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--text)!important;font:600 .95rem system-ui,sans-serif!important;text-transform:none!important}.shc input:checked+span{border-color:var(--a);background:var(--a);color:var(--bg)!important}.shc input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}
+.pay{font-weight:600}.pay.pay-f{color:var(--b)!important}.pay.pay-p{color:#b7791f!important}.pay.pay-n{color:var(--c)!important}.pays{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:.92rem/1.5 system-ui,sans-serif;color:var(--text)}.pays b{font-weight:700}.pays button{margin-top:8px}.pays .fe{display:flex;gap:8px;align-items:center;margin-top:8px}.pays .fe input{width:110px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font:1rem system-ui,sans-serif;background:var(--bg);color:var(--text)}
 </style>
 <script src="firebase-config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -997,7 +998,7 @@ function sortedM(){return MB.slice().sort(function(a,b){return a.name.localeComp
 
 function ratio2(m){var rs=MT.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,8).filter(function(r){return !m.joined||r.date>=m.joined});var n=0,e=0;rs.forEach(function(r){if(r.present.indexOf(m.id)>=0)n++;else if((r.exc||[]).indexOf(m.id)>=0)e++});return{n:n,N:rs.length,e:e,f:rs.length-n-e}}
 function initials(s){var w=s.trim().split(/\s+/).filter(Boolean);return((w[0]||'?').charAt(0)+(w.length>1?w[1].charAt(0):'')).toUpperCase()}
-var SVG={user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3M3 4v4h4M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13v3l2 1"/>',msg:'<path d="M4 5h16v11H9l-5 4V5z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',dots:'<circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>'};
+var SVG={money:'<circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.4-.9-1.3-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.2 1.4 5.2 4.2 0 1.2-1.1 2.1-2.6 2.1-1.3 0-2.3-.5-2.7-1.5M12 6.5V8M12 16v1.5"/>',user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3M3 4v4h4M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13v3l2 1"/>',msg:'<path d="M4 5h16v11H9l-5 4V5z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',dots:'<circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>'};
 function svg(k,sz){return '<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="'+(k==='dots'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SVG[k]+'</svg>'}
 function shItem(tag,k,text,attrs,fn){var b=el(tag,attrs||{});b.className='shi';var ic=el('span');ic.innerHTML=svg(k);b.appendChild(ic);b.appendChild(el('span',{text:text}));if(fn)b.addEventListener('click',fn);return b}
 function shOpen(m){SHMENU=shMenu;shMenu(m);$('msheet').hidden=false;document.body.style.overflow='hidden';$('msh-x').focus()}
@@ -1276,6 +1277,12 @@ function shirtPick(host,val){host.textContent='';host.className='shg';var nm='sh
 TALLAS.forEach(function(t){var r=el('input',{type:'radio',name:nm,value:t});if(t===val)r.checked=true;host.appendChild(el('label',{cls:'shc'},[r,el('span',{text:t})]))});
 return function(){var c=host.querySelector('input:checked');return c?c.value:''}}
 window.ecoShirtPick=shirtPick;
+function usd(n){n=Math.round((+n||0)*100)/100;return '$'+n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function feeOf(R){var f=+R.fee;return f>0?f:100}
+function payAmt(m){var a=+m.pay;return a>0?a:0}
+function payState(R,m){var f=feeOf(R),a=payAmt(m);return a<=0?'n':a>=f?'f':'p'}
+function payText(R,m){var f=feeOf(R),a=payAmt(m),st=payState(R,m);return st==='n'?'Ficha: no ha pagado ('+usd(f)+')':st==='f'?'Ficha: pagó completa ('+usd(a)+')':'Ficha: pago parcial · pagó '+usd(a)+' · faltan '+usd(f-a)}
+function paySummary(R){var f=feeOf(R),c=0,nf=0,np=0,nn=0;R.servers.forEach(function(m){var st=payState(R,m);c+=payAmt(m);if(st==='f')nf++;else if(st==='p')np++;else nn++});return{f:f,c:c,tot:f*R.servers.length,nf:nf,np:np,nn:nn}}
 function shirtSummary(R){var c={};R.servers.forEach(function(m){if(m.shirt)c[m.shirt]=(c[m.shirt]||0)+1});var l=TALLAS.filter(function(t){return c[t]}).map(function(t){return t+' '+c[t]});return l.length?'Camisas: '+l.join(' · '):''}
 var ECO_PAR=[['Perth Amboy','Santo Nombre de Jesús'],['Perth Amboy','Nuestra Señora de Fátima'],['Clifton','San Brendan y San George'],['Paterson','Santa Teresita'],['Morristown','Santa Margarita de Escocia'],['Passaic','San Antonio de Padua'],['Union City','San José y San Miguel'],['Bergenfield','San Juan Evangelista'],['Paterson','María Auxiliadora'],['Paterson','Santa Inés'],['Dover','San Clemente'],['Garfield','Santo Nombre'],['Paterson','Catedral San Juan el Bautista'],['Madison','San Vicente Mártir'],['Camden','San José Pro-Catedral'],['North Plainfield','San José'],['Hackensack','Santísima Trinidad (Holy Trinity)'],['Netcong','San Miguel Arcángel']];
 function parishPick(host,val,id){host.textContent='';var cur=val||'',other=false,tw={};ECO_PAR.forEach(function(q){(tw[q[0]]=tw[q[0]]||[]).push(q[1])});
@@ -1374,8 +1381,15 @@ if(sTab==='s'){var q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).fi
 if(!R.servers.length){box.appendChild(el('div',{cls:'days',text:'Aún no hay servidores en este retiro. Toca el botón de persona con + para agregarlos.'}));return}
 if(!l.length){box.appendChild(el('div',{cls:'days',text:'No hay servidores con esa búsqueda.'}));return}
 var shs=shirtSummary(R);if(shs)box.appendChild(el('div',{cls:'ms',style:'padding:2px 4px 10px',text:shs}));
+var ps=paySummary(R),pb=el('div',{cls:'pays'});pb.appendChild(el('div',{},[el('b',{text:'Ficha: '+usd(ps.f)+' por servidor'})]));
+pb.appendChild(el('div',{text:'Cobrado '+usd(ps.c)+' de '+usd(ps.tot)+' · Faltan '+usd(Math.max(ps.tot-ps.c,0))}));
+pb.appendChild(el('div',{text:'Pagaron '+ps.nf+' · Parcial '+ps.np+' · Sin pagar '+ps.nn}));
+var fb=el('button',{type:'button',cls:'sm',text:'Cambiar valor de la ficha'});pb.appendChild(fb);
+fb.addEventListener('click',function(){fb.hidden=true;var w=el('div',{cls:'fe'}),inp=el('input',{type:'text',inputmode:'decimal',value:String(ps.f),'aria-label':'Valor de la ficha en dólares'}),ok=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:0'});w.appendChild(el('span',{text:'$'}));w.appendChild(inp);w.appendChild(ok);pb.appendChild(w);inp.focus();inp.select();
+ok.addEventListener('click',function(){var v=parseFloat(String(inp.value).replace(',','.'));if(!(v>0)){inp.focus();return}var R2=sRT();R2.fee=Math.round(v*100)/100;sWrite(R2);renderS();sst('Valor de la ficha guardado.')})});
+box.appendChild(pb);
 l.forEach(function(m){var a=sAtt(R,m),row=el('div',{cls:'mrow2'});row.appendChild(el('div',{cls:'mav','aria-hidden':'true',text:initials(m.name)}));
-row.appendChild(el('div',{cls:'mi'},[el('b',{text:m.name}),(m.parish||m.shirt||(m.areas&&m.areas.length))?el('div',{cls:'ms',text:[m.parish,areasText(m),m.shirt?'Camisa '+m.shirt:''].filter(Boolean).join(' · ')}):el('i',{style:'display:none'}),el('div',{cls:'ms',text:a.N?('Asistencia: '+a.n+'/'+a.N+(a.f?' · '+a.f+' sin aviso':'')):'Aún sin reuniones'})]));
+row.appendChild(el('div',{cls:'mi'},[el('b',{text:m.name}),(m.parish||m.shirt||(m.areas&&m.areas.length))?el('div',{cls:'ms',text:[m.parish,areasText(m),m.shirt?'Camisa '+m.shirt:''].filter(Boolean).join(' · ')}):el('i',{style:'display:none'}),el('div',{cls:'ms pay pay-'+payState(R,m),text:payText(R,m)}),el('div',{cls:'ms',text:a.N?('Asistencia: '+a.n+'/'+a.N+(a.f?' · '+a.f+' sin aviso':'')):'Aún sin reuniones'})]));
 var dt=el('button',{type:'button',cls:'mdots'});dt.innerHTML=svg('dots',20);dt.setAttribute('aria-label','Acciones de '+m.name);row.appendChild(dt);
 row.addEventListener('click',function(){sOpenSheet(m)});box.appendChild(row)})}
 else{var ml=sAll(R),t0=iso(today()),nx=null;
@@ -1402,12 +1416,26 @@ function sOpenSheet(m){SHMENU=sMenu;sMenu(m);$('msheet').hidden=false;document.b
 function sMenu(m){$('msh-t').textContent=m.name;var b=$('msh-b');b.textContent='';
 b.appendChild(shItem('button','user','Ver perfil',{type:'button'},function(){sProfile(m)}));
 b.appendChild(shItem('button','edit','Editar información',{type:'button'},function(){shClose();sOpenServer(m.id)}));
+b.appendChild(shItem('button','money','Pago de la ficha',{type:'button'},function(){sPay(m)}));
 b.appendChild(shItem('button','hist','Historial de asistencia',{type:'button'},function(){sHist(m)}));
 b.appendChild(shItem('button','phone','Contactar servidor',{type:'button'},function(){shContact(m)}))}
 function sProfile(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var R=sRT(),a=sAtt(R,m),last=null;R.meetings.forEach(function(r){if(r.present.indexOf(m.id)>=0){var d=sEff(R,r).date;if(!last||d>last)last=d}});
 var ph=el('div',{cls:'shk'},[el('span',{text:'Teléfono'})]);if(m.phone){ph.appendChild(el('a',{href:'tel:'+m.phone.replace(/[^\d+]/g,''),text:m.phone,style:'color:var(--a)'}))}else ph.appendChild(el('span',{text:'No registrado'}));b.appendChild(ph);
-b.appendChild(shRow('Correo',m.email||'No registrado'));b.appendChild(shRow('Parroquia o hermandad',m.parish||'No registrada'));b.appendChild(shRow('Áreas donde ha servido',areasText(m)||'No registradas'));b.appendChild(shRow('Talla de camisa',m.shirt||'No registrada'));if(m.via==='qr')b.appendChild(shRow('Registro','Se inscribió con el código QR'));b.appendChild(shRow('Última asistencia',last?fd(pd(last)):'Aún sin asistencias'));
+b.appendChild(shRow('Correo',m.email||'No registrado'));b.appendChild(shRow('Parroquia o hermandad',m.parish||'No registrada'));b.appendChild(shRow('Áreas donde ha servido',areasText(m)||'No registradas'));b.appendChild(shRow('Talla de camisa',m.shirt||'No registrada'));b.appendChild(shRow('Ficha',payText(R,m).replace('Ficha: ','')));if(m.via==='qr')b.appendChild(shRow('Registro','Se inscribió con el código QR'));b.appendChild(shRow('Última asistencia',last?fd(pd(last)):'Aún sin asistencias'));
 b.appendChild(el('div',{cls:'shn',text:a.N?('Asistió a '+a.n+' de '+a.N+' reuniones de este retiro'+(a.e||a.f?' · '+a.e+' con aviso · '+a.f+' sin aviso':'')+'.'):'Aún no se ha tomado asistencia en este retiro.'}))}
+function sPay(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var R=sRT(),f=feeOf(R),cur=payState(R,m);
+b.appendChild(el('div',{cls:'shn',style:'margin:6px 0 10px',text:'Valor de la ficha: '+usd(f)+'. Elige cómo va el pago de '+m.name+'.'}));
+var host=el('div',{cls:'shg'}),nm='pay'+(++shirtSeq),opts=[['n','No ha pagado'],['p','Pago parcial'],['f','Pagó completo']];
+opts.forEach(function(o){var r=el('input',{type:'radio',name:nm,value:o[0]});if(o[0]===cur)r.checked=true;host.appendChild(el('label',{cls:'shc'},[r,el('span',{text:o[1]})]))});b.appendChild(host);
+var amt=el('div',{cls:'fld'},[el('label',{for:'pay-a',text:'¿Cuánto ha pagado? (dólares)'}),el('input',{type:'text',id:'pay-a',inputmode:'decimal',autocomplete:'off',placeholder:'Ejemplo: 50',value:cur==='p'?String(payAmt(m)):''})]);b.appendChild(amt);
+var info=el('div',{cls:'shn',role:'status',style:'min-height:1.4em;margin:6px 0 8px'}),err=el('div',{role:'alert',style:'color:var(--c);font:.88rem system-ui,sans-serif;min-height:1.2em'});b.appendChild(info);b.appendChild(err);
+function sel(){var c=host.querySelector('input:checked');return c?c.value:'n'}
+function upd(){var st=sel(),a=parseFloat(String($('pay-a').value).replace(',','.'));amt.hidden=st!=='p';err.textContent='';
+info.textContent=st==='n'?'Debe '+usd(f)+'.':st==='f'?'Pagó '+usd(f)+'. No debe nada.':(a>0&&a<f?'Pagó '+usd(a)+' · faltan '+usd(f-a)+'.':'Escribe cuánto pagó (menos de '+usd(f)+').')}
+host.addEventListener('change',upd);$('pay-a').addEventListener('input',upd);upd();
+var sv=el('button',{type:'button',cls:'act',text:'Guardar pago',style:'margin-top:6px'});b.appendChild(sv);
+sv.addEventListener('click',function(){var st=sel(),v=0;if(st==='f')v=f;else if(st==='p'){v=parseFloat(String($('pay-a').value).replace(',','.'));if(!(v>0)||v>=f){err.textContent='Escribe cuánto pagó: un número mayor que 0 y menor que '+usd(f)+'.';$('pay-a').focus();return}}
+var R2=sRT(),o=R2.servers.filter(function(x){return x.id===m.id})[0];if(!o)return;o.pay=Math.round(v*100)/100;sWrite(R2);shClose();renderS();sst('Pago guardado: '+m.name+'.')})}
 function sHist(m){var b=$('msh-b');b.textContent='';b.appendChild(shBack(m));var R=sRT();
 var rs=R.meetings.slice().sort(function(a,c){var x=sEff(R,a).date,y=sEff(R,c).date;return x<y?1:-1});
 if(!rs.length){b.appendChild(el('div',{cls:'shn',text:'Aún no se ha tomado asistencia en este retiro.'}));return}
@@ -1624,14 +1652,14 @@ var bk=el('button',{type:'button',cls:'sm',text:'Volver'});bk.addEventListener('
 function sRetName(){var rt=sRets().filter(function(r){return r.id===sSel})[0];return rt?rt.t:'Retiro'}
 $('scopy').addEventListener('click',function(){var R=sRT(),q=$('ssearch').value.trim().toLowerCase();var l=sSorted(R).filter(function(m){return!q||m.name.toLowerCase().indexOf(q)>=0||phq(m.phone,q)||(m.parish||'').toLowerCase().indexOf(q)>=0});
 if(!l.length){sst('No hay nadie en la lista para copiar.');return}
-var t='Servidores · '+sRetName()+': '+l.length+'\n'+l.map(function(m){var a=sAtt(R,m);return m.name+(m.phone?' · '+m.phone:'')+(m.parish?' · '+m.parish:'')+(areasText(m)?' · Áreas: '+areasText(m):'')+(m.shirt?' · Camisa: '+m.shirt:'')+(a.N?' · asistencia '+a.n+'/'+a.N:'')}).join('\n');
+var t='Servidores · '+sRetName()+': '+l.length+'\n'+l.map(function(m){var a=sAtt(R,m);return m.name+(m.phone?' · '+m.phone:'')+(m.parish?' · '+m.parish:'')+(areasText(m)?' · Áreas: '+areasText(m):'')+(m.shirt?' · Camisa: '+m.shirt:'')+' · '+payText(R,m)+(a.N?' · asistencia '+a.n+'/'+a.N:'')}).join('\n');
 var a=$('stx');function fb(){a.style.display='block';a.value=t;a.focus();a.select();sst('Selecciona el texto y cópialo.')}
 try{navigator.clipboard.writeText(t).then(function(){sst('Lista copiada.');a.style.display='none'},fb)}catch(e){fb()}});
 $('spdf').addEventListener('click',function(){var R=sRT(),P=window.ECO_PDF;if(!R.servers.length&&!R.meetings.length&&!sCurRet()){sst('Aún no hay datos para el PDF.');return}
-var rows=sSorted(R).map(function(m,i){var a=sAtt(R,m);return[String(i+1),m.name,m.phone||'—',m.parish||'—',areasText(m)||'—',m.shirt||'—',a.N?(a.n+' de '+a.N):'—']});
+var rows=sSorted(R).map(function(m,i){var a=sAtt(R,m);return[String(i+1),m.name,m.phone||'—',m.parish||'—',areasText(m)||'—',m.shirt||'—',payText(R,m).replace('Ficha: ','').replace('pago parcial · ','parcial: '),a.N?(a.n+' de '+a.N):'—']});
 var mrows=sAll(R).map(function(it,i){return[String(i+1),fdl(pd(it.date)),it.label,it.tema||'—',it.rec?(it.rec.present.length+' de '+R.servers.length):'Pendiente']});
 var doc={title:'Servidores · '+sRetName(),subtitle:R.servers.length+' servidores · '+R.meetings.length+' reuniones con asistencia · Equipo de Coordinación Parroquial',blocks:[
-{h:'Servidores'},{table:{cols:[{h:'#',w:.5,a:'c'},{h:'Nombre',w:2.6,b:true},{h:'Teléfono',w:1.8},{h:'Parroquia',w:2.2},{h:'Áreas',w:2.4},{h:'Camisa',w:1.2},{h:'Asist.',w:1.1}],rows:rows,size:8.5}},
+{h:'Servidores'},{table:{cols:[{h:'#',w:.5,a:'c'},{h:'Nombre',w:2.6,b:true},{h:'Teléfono',w:1.8},{h:'Parroquia',w:2.2},{h:'Áreas',w:2.4},{h:'Camisa',w:1.1},{h:'Ficha',w:2.2},{h:'Asist.',w:1}],rows:rows,size:8.5}},
 {h:'Reuniones'},{table:{cols:[{h:'#',w:.6,a:'c'},{h:'Fecha',w:2.6},{h:'Tipo',w:2.6},{h:'Tema',w:2.6},{h:'Presentes',w:1.4}],rows:mrows,size:8.5}}]};
 P.make('servidores-del-retiro.pdf',doc,sst)});
 window.addEventListener('hashchange',function(){if((location.hash||'')==='#servidores'){sSel=null;renderS()}});
