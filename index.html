@@ -413,7 +413,7 @@ body{padding-bottom:64px}
 <div class="fld"><label for="pub-n">Nombre y apellido</label><input type="text" id="pub-n" maxlength="100" autocomplete="name"></div>
 <div class="fld"><label for="pub-p">Teléfono</label><input type="tel" id="pub-p" maxlength="30" autocomplete="tel" inputmode="tel"></div>
 <div class="fld"><label for="pub-m">Correo (opcional)</label><input type="email" id="pub-m" maxlength="120" autocomplete="email" inputmode="email"></div>
-<div class="fld"><label for="pub-q">Parroquia o hermandad de qué parroquia</label><input type="text" id="pub-q" maxlength="120" placeholder="Ej.: San José, Dover" autocomplete="off"></div>
+<div class="fld"><label for="pub-qs">Parroquia o hermandad de qué parroquia</label><div id="pub-q"></div></div>
 <div class="fld"><label>Áreas en las que has servido antes</label><div id="pub-a"></div></div>
 <div id="pub-e" role="alert" style="font:.9rem system-ui,sans-serif;color:var(--ot);min-height:1.3em;margin:6px 0"></div>
 <button type="submit" class="act" id="pub-s" style="width:100%;margin:0">Enviar mis datos</button></form></div></section>
@@ -1255,11 +1255,32 @@ host.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute
 host.querySelectorAll('input[data-a]').forEach(function(c){if(c===t)return;var cf=c.getAttribute('data-a')==='Primera vez sirviendo';if(first||cf){c.checked=false;if(c.getAttribute('data-a')==='Otros'&&oi)oi.hidden=true}})});
 return function(){var a=[];host.querySelectorAll('input[data-a]').forEach(function(c){if(c.checked)a.push(c.getAttribute('data-a'))});return{areas:a,other:a.indexOf('Otros')>=0&&oi?oi.value.trim():''}}}
 window.ecoAreaPick=areaPick;
+var ECO_PAR=[['Perth Amboy','Santo Nombre de Jesús'],['Perth Amboy','Nuestra Señora de Fátima'],['Clifton','San Brendan y San George'],['Paterson','Santa Teresita'],['Morristown','Santa Margarita de Escocia'],['Passaic','San Antonio de Padua'],['Union City','San José y San Miguel'],['Bergenfield','San Juan Evangelista'],['Paterson','María Auxiliadora'],['Paterson','Santa Inés'],['Dover','San Clemente'],['Garfield','Santo Nombre'],['Paterson','Catedral San Juan el Bautista'],['Madison','San Vicente Mártir'],['Camden','San José Pro-Catedral'],['North Plainfield','San José'],['Hackensack','Santísima Trinidad (Holy Trinity)'],['Netcong','San Miguel Arcángel']];
+function parishPick(host,val,id){host.textContent='';var sel=el('select',{id:id,'aria-label':'Parroquia'});sel.appendChild(el('option',{value:'',text:'Elige tu parroquia'}));var tw={};ECO_PAR.forEach(function(q){(tw[q[0]]=tw[q[0]]||[]).push(q[1])});
+Object.keys(tw).sort(function(a,b){return a.localeCompare(b,'es')}).forEach(function(t){var g=el('optgroup',{label:t});tw[t].sort(function(a,b){return a.localeCompare(b,'es')}).forEach(function(n){g.appendChild(el('option',{value:n+' ('+t+')',text:n}))});sel.appendChild(g)});
+sel.appendChild(el('option',{value:'__otra',text:'Otra parroquia…'}));
+var oi=el('input',{type:'text',maxlength:'100',placeholder:'Escribe la parroquia y el pueblo','aria-label':'Otra parroquia',autocomplete:'off',style:'margin-top:8px'});oi.hidden=true;host.appendChild(sel);host.appendChild(oi);
+if(val){var f=false;Array.prototype.forEach.call(sel.options,function(o){if(o.value===val)f=true});if(f)sel.value=val;else{sel.value='__otra';oi.value=val;oi.hidden=false}}
+sel.addEventListener('change',function(){oi.hidden=sel.value!=='__otra';if(!oi.hidden)oi.focus()});
+return function(){return sel.value==='__otra'?oi.value.trim():sel.value}}
+window.ecoParishPick=parishPick;
 function phq(p,q){p=String(p||'');if(p.indexOf(q)>=0)return true;var d=String(q).replace(/\D/g,'');return d.length>0&&p.replace(/\D/g,'').indexOf(d)>=0}
 function fmtPhone(v){v=String(v||'');if(/^\s*\+/.test(v))return v.trim();var d=v.replace(/\D/g,'');if(d.length>10&&d.charAt(0)==='1')d=d.slice(1);d=d.slice(0,10);if(!d)return '';
 if(d.length<=3)return '('+d;if(d.length<=6)return '('+d.slice(0,3)+') '+d.slice(3);return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}
 function phoneAuto(inp){inp.setAttribute('maxlength','20');inp.setAttribute('placeholder','(973) 555-1234');inp.addEventListener('input',function(){var f=fmtPhone(inp.value);if(f!==inp.value)inp.value=f});inp.addEventListener('blur',function(){inp.value=fmtPhone(inp.value)});if(inp.value)inp.value=fmtPhone(inp.value)}
 window.ecoFmtPhone=fmtPhone;window.ecoPhoneAuto=phoneAuto;
+var NPART={de:1,del:1,la:1,las:1,los:1,y:1,e:1,da:1,do:1,dos:1,das:1,van:1,von:1,di:1};
+function fmtName(v){return String(v||'').split(' ').map(function(w,i){if(!w)return w;var lo=w.toLowerCase(),up=w.toUpperCase();
+if(/^(ii|iii|iv)$/i.test(w))return up;
+if(w===lo||w===up){return lo.replace(/(^|[-'’])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()})}
+return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
+window.ecoFmtName=fmtName;
+var NAMEIDS={'pub-n':1,'de-n':1,'me-n':1,'sv-n':1,'ct-n':1,'mf-vn':1,'un':1};
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&NAMEIDS[t.id]){t.setAttribute('autocapitalize','words');t.setAttribute('autocorrect','off')}});
+document.addEventListener('input',function(e){var t=e.target;if(!t||!NAMEIDS[t.id]||(e.inputType||'').indexOf('delete')===0)return;if(t.selectionStart!==t.value.length)return;var f=fmtName(t.value);if(f!==t.value)t.value=f},true);
+function nameAll(){Object.keys(NAMEIDS).forEach(function(i){var t=document.getElementById(i);if(t&&t.value){var f=fmtName(t.value.replace(/\s+$/,''));if(f!==t.value)t.value=f}})}
+document.addEventListener('focusout',function(e){var t=e.target;if(t&&NAMEIDS[t.id]&&t.value)t.value=fmtName(t.value.trim())});
+document.addEventListener('click',nameAll,true);document.addEventListener('submit',nameAll,true);
 function areasText(m){var a=(m.areas||[]).map(function(x){return x==='Otros'&&m.areaOther?'Otros: '+m.areaOther:x});return a.join(', ')}
 /* ---------- Servidores del retiro ---------- */
 var SKINDS={prep:'Preparación de retiro',srv:'Retiro de servidores',otra:'Otra reunión'};
@@ -1348,7 +1369,7 @@ rs.forEach(function(r){var st=r.present.indexOf(m.id)>=0?'Presente':((r.exc||[])
 function sOpenServer(id){var R=sRT(),m=id?R.servers.filter(function(x){return x.id===id})[0]:{name:'',phone:'',email:'',parish:'',areas:[],areaOther:''};if(!m)return;
 var box=$('sform');box.textContent='';box.appendChild(el('h2',{text:id?'Editar servidor':'Agregar servidor',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'});function f(i,lab,ty,v,ph){return el('div',{cls:'fld'},[el('label',{for:i,text:lab}),el('input',{type:ty,id:i,value:v||'',placeholder:ph||'',autocomplete:'off'})])}
-card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));phoneAuto(card.lastChild.querySelector('input'));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));card.appendChild(f('sv-q','Parroquia o hermandad de qué parroquia','text',m.parish,'Ej.: San José, Dover'));
+card.appendChild(f('sv-n','Nombre','text',m.name,'Nombre y apellido'));card.appendChild(f('sv-p','Teléfono','tel',m.phone));phoneAuto(card.lastChild.querySelector('input'));card.appendChild(f('sv-m','Correo (opcional)','email',m.email));var pql=el('div',{cls:'fld'},[el('label',{for:'sv-qs',text:'Parroquia o hermandad de qué parroquia'})]),pqh=el('div');pql.appendChild(pqh);card.appendChild(pql);var pqGet=parishPick(pqh,m.parish,'sv-qs');
 var arl=el('div',{cls:'fld'},[el('label',{text:'Áreas en las que ha servido antes'})]),arh=el('div');arl.appendChild(arh);card.appendChild(arl);var arGet=areaPick(arh,m.areas,m.areaOther);
 card.appendChild(el('div',{id:'sv-e',role:'alert',style:'font:.85rem system-ui,sans-serif;color:var(--ot);min-height:1.2em;margin-top:8px'}));
 var sv=el('button',{type:'button',cls:'act',text:'Guardar',style:'margin:8px 8px 0 0'}),cn=el('button',{type:'button',cls:'sm',text:'Cancelar'});card.appendChild(sv);card.appendChild(cn);
@@ -1356,7 +1377,7 @@ if(id){var dl=el('button',{type:'button',cls:'sm dng',text:'Quitar de este retir
 var R2=sRT();R2.servers=R2.servers.filter(function(x){return x.id!==id});R2.meetings.forEach(function(r){r.present=r.present.filter(function(p){return p!==id});r.exc=(r.exc||[]).filter(function(p){return p!==id})});sWrite(R2);sClose('Servidor quitado.')});card.appendChild(dl)}
 box.appendChild(card);sShow('form');$('sv-n').focus();
 sv.addEventListener('click',function(){var n=$('sv-n').value.trim();if(!n){$('sv-e').textContent='Escribe el nombre.';$('sv-n').focus();return}
-var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=fmtPhone($('sv-p').value);o.email=$('sv-m').value.trim();o.parish=$('sv-q').value.trim();var ag=arGet();o.areas=ag.areas;o.areaOther=ag.other;if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
+var R2=sRT(),o=id?R2.servers.filter(function(x){return x.id===id})[0]:{id:uid()};o.name=n;o.phone=fmtPhone($('sv-p').value);o.email=$('sv-m').value.trim();o.parish=pqGet();var ag=arGet();o.areas=ag.areas;o.areaOther=ag.other;if(!id)R2.servers.push(o);sWrite(R2);sClose(id?'Cambios guardados.':'Servidor agregado.')});
 cn.addEventListener('click',function(){sClose('')})}
 function sClose(msg){sShow('list');renderS();sst(msg||'')}
 /* formulario de reunión de servidores */
@@ -1406,7 +1427,7 @@ cn.addEventListener('click',function(){sClose('')})}
 /* inscripción por QR */
 function sInsWatch(){if(sUn){try{sUn()}catch(e){}sUn=null}var db=window.ecoDB&&window.ecoDB();if(!db||!sSel)return;var id=sSel;
 try{sUn=db.collection('inscripciones').where('retiro','==',id).onSnapshot(function(q){if(sSel!==id||q.empty)return;var R=sRT(),dig=function(t){return String(t||'').replace(/\D/g,'')},n=0,docs=[];
-q.forEach(function(d){docs.push(d.id);var x=d.data()||{};if(R.servers.some(function(s){return s.id===d.id}))return;var nm=String(x.name||'').trim();if(!nm)return;
+q.forEach(function(d){docs.push(d.id);var x=d.data()||{};if(R.servers.some(function(s){return s.id===d.id}))return;var nm=fmtName(String(x.name||'').trim());if(!nm)return;
 var dup=R.servers.some(function(s){return s.name.trim().toLowerCase()===nm.toLowerCase()||(dig(x.phone).length>6&&dig(s.phone)===dig(x.phone))});if(dup)return;
 R.servers.push({id:d.id,name:nm,phone:fmtPhone(x.phone),email:String(x.email||''),parish:String(x.parish||''),areas:Array.isArray(x.areas)?x.areas.map(String):[],areaOther:String(x.areaOther||''),via:'qr'});n++});
 if(n){sWrite(R);renderS();sst(n===1?'Se inscribió 1 servidor con el código QR.':'Se inscribieron '+n+' servidores con el código QR.')}
@@ -2071,7 +2092,7 @@ function csvParse(t){var R=csvRows(t);if(R.length<2)return[];var H=R[0].map(cnor
 var n=ix(/^(name|nombre|full name|display name)$/),g=ix(/^(first name|given name|nombre de pila)$/),fm=ix(/^(last name|family name|apellido)$/),p=ix(/phone.*value|^(phone|telefono|tel|mobile|movil|celular)/),e=ix(/e-?mail.*value|^(e-?mail|correo)/);var out=[];
 R.slice(1).forEach(function(r){var nm=n>=0?r[n]:((g>=0?r[g]:'')+' '+(fm>=0?r[fm]:'')).trim(),ph=p>=0?(r[p]||''):'',em=e>=0?(r[e]||''):'';nm=(nm||'').trim();ph=(ph||'').split(':::')[0].trim();if(nm||ph)out.push({name:nm||ph,phone:ph,email:(em||'').split(':::')[0].trim()})});return out}
 function cdup(c){var d=String(c.phone).replace(/\D/g,'');return CT.some(function(x){return cnorm(x.name)===cnorm(c.name)&&String(x.phone).replace(/\D/g,'')===d})}
-function cpreview(list){var seen={};list=list.filter(function(c){c.name=String(c.name||'').trim().slice(0,80);c.phone=window.ecoFmtPhone(String(c.phone||'').trim().slice(0,30));c.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';if(!c.name)return false;var k=cnorm(c.name)+'|'+c.phone.replace(/\D/g,'');if(seen[k])return false;seen[k]=1;return true});
+function cpreview(list){var seen={};list=list.filter(function(c){c.name=window.ecoFmtName(String(c.name||'').trim().slice(0,80));c.phone=window.ecoFmtPhone(String(c.phone||'').trim().slice(0,30));c.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email||'')?c.email:'';if(!c.name)return false;var k=cnorm(c.name)+'|'+c.phone.replace(/\D/g,'');if(seen[k])return false;seen[k]=1;return true});
 if(!list.length){cmsg('No se encontraron contactos en ese archivo.');return}
 var box=$('cform');box.textContent='';box.appendChild(el('h2',{text:'Revisa los contactos',style:'font:700 1.15rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px'}));
 var card=el('div',{cls:'card'}),cs=el('select',{id:'cp-c'});CCATS.forEach(function(c){cs.appendChild(el('option',{value:c,text:c}))});cs.value=cfilt&&CCATS.indexOf(cfilt)>=0?cfilt:'Sacerdote';
@@ -2189,15 +2210,15 @@ function go(){var fb=window.firebase,db;try{fb.initializeApp(window.ECO_FIREBASE
 db.collection('qr_retiros').doc(id).get().then(function(d){var x=d.exists?(d.data()||{}):null;if(!x||x.open===false){msg('Esta inscripción está cerrada. Si crees que es un error, avisa al equipo de coordinación.');return}
 $('pub-load').hidden=true;$('pub-form').hidden=false;$('pub-t').textContent=x.t||'Retiro';
 if(x.d){var p=String(x.d).split('-');if(p.length===3){var f=new Date(+p[0],+p[1]-1,+p[2]);$('pub-d').textContent='Retiro: viernes '+f.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}}
-window.ecoPhoneAuto($('pub-p'));var get=window.ecoAreaPick($('pub-a'),[],'');
-$('pub-form').addEventListener('submit',function(e){e.preventDefault();var n=$('pub-n').value.trim(),ph=$('pub-p').value.trim(),q=$('pub-q').value.trim(),er=$('pub-e');
+window.ecoPhoneAuto($('pub-p'));var pqg=window.ecoParishPick($('pub-q'),'','pub-qs');var get=window.ecoAreaPick($('pub-a'),[],'');
+$('pub-form').addEventListener('submit',function(e){e.preventDefault();var n=$('pub-n').value.trim(),ph=$('pub-p').value.trim(),q=pqg(),er=$('pub-e');
 if(n.length<2){er.textContent='Escribe tu nombre y apellido.';$('pub-n').focus();return}
 ph=window.ecoFmtPhone(ph);$('pub-p').value=ph;if(ph.replace(/\D/g,'').length<10){er.textContent='Escribe tu teléfono completo, con código de área (10 números).';$('pub-p').focus();return}
-if(!q){er.textContent='Escribe tu parroquia (o de qué parroquia es tu hermandad).';$('pub-q').focus();return}
+if(!q){er.textContent='Elige tu parroquia en la lista. Si no aparece, elige "Otra parroquia" y escríbela.';$('pub-qs').focus();return}
 var ag=get();er.textContent='';var b=$('pub-s');b.disabled=true;b.textContent='Enviando...';
 db.collection('inscripciones').add({retiro:id,name:n,phone:ph,email:$('pub-m').value.trim(),parish:q,areas:ag.areas,areaOther:ag.other,t:fb.firestore.FieldValue.serverTimestamp()}).then(function(){
 msg('¡Listo, '+n.split(' ')[0]+'! Tus datos fueron enviados. Gracias por servir. Ya puedes cerrar esta página.',true);
-var again=document.createElement('button');again.type='button';again.className='sm';again.textContent='Inscribir a otra persona';again.addEventListener('click',function(){$('pub-form').reset();$('pub-msg').hidden=true;$('pub-form').hidden=false;b.disabled=false;b.textContent='Enviar mis datos';get=window.ecoAreaPick($('pub-a'),[],'');window.scrollTo(0,0)});$('pub-msg').appendChild(document.createElement('br'));$('pub-msg').appendChild(again)
+var again=document.createElement('button');again.type='button';again.className='sm';again.textContent='Inscribir a otra persona';again.addEventListener('click',function(){$('pub-form').reset();$('pub-msg').hidden=true;$('pub-form').hidden=false;b.disabled=false;b.textContent='Enviar mis datos';get=window.ecoAreaPick($('pub-a'),[],'');pqg=window.ecoParishPick($('pub-q'),'','pub-qs');window.scrollTo(0,0)});$('pub-msg').appendChild(document.createElement('br'));$('pub-msg').appendChild(again)
 }).catch(function(x){b.disabled=false;b.textContent='Enviar mis datos';er.textContent=(x&&x.code==='permission-denied')?'Esta inscripción está cerrada o no está disponible.':'No se pudo enviar. Revisa tu internet e intenta otra vez.'})})
 }).catch(function(){msg('No se pudo abrir la inscripción. Revisa tu internet e intenta otra vez.')})}
 if(window.firebase&&window.firebase.firestore)return go();
