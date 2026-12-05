@@ -1604,7 +1604,7 @@ var n=qr.size+8,cs=138/n,ox=416+ (138-cs*n)/2,oy=548;
 P.push(C([17,17,17])+' rg');for(var y=0;y<qr.size;y++){var x=0;while(x<qr.size){if(qr.mods[y][x]){var x1=x;while(x1<qr.size&&qr.mods[y][x1])x1++;P.push((ox+(x+4)*cs-.15).toFixed(2)+' '+Y(oy+(y+5)*cs-.15)+' '+((x1-x)*cs+.3).toFixed(2)+' '+(cs+.3).toFixed(2)+' re');x=x1}else x++}}P.push('f');
 /* instrucciones */
 line(48,716,W-48,716,[225,215,195],.8);txt('CÓMO INSCRIBIRTE',48,731,'B',8.5,BRN,'l',3);
-var ST=['Abre la cámara de tu celular.','Apunta al código QR y toca el enlace que aparece.','Llena tu nombre, teléfono, parroquia y áreas donde has servido.','Toca «Enviar mis datos». ¡Listo!'];
+var ST=['Abre la cámara de tu celular.','Apunta al código QR y toca el enlace que aparece.','Llena tus datos: nombre, teléfono, parroquia, áreas y talla de camisa.','Toca «Enviar mis datos». ¡Listo!'];
 ST.forEach(function(s,i){var x=48+i*131;ell(x+8,750,8,8,GOLD);txt(String(i+1),x+8,753.5,'B',10,PUR,'c');fwrap(s,'H',8.8,104).slice(0,3).forEach(function(l,j){txt(l,x+22,748+j*10.5,'H',8.8,INK,'l')})});
 txt('Hermandad de Emaús · Parroquia San Miguel Arcángel',W/2,786,'H',7.5,GRY,'c');
 /* ensamblar */
