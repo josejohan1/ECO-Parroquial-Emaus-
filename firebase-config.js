@@ -25,5 +25,8 @@ window.ECO_FIREBASE = {
 // Cuando termines la GUIA-CALENDARIO-PARROQUIA, pega aquí tu llave, por ejemplo:
 // window.ECO_GCAL = { apiKey: "AIza..." };
 // El calendario ya está puesto (office.admin@stmichaelnetcong.org). La llave no da acceso a nada privado.
-window.ECO_GCAL = { apiKey: "AIzaSyB3rKzB1kmw0ZMAp4SI26iKAVZwqZDWNGg" };
-window.ECO_VAPID = "BAvitpXPVmqyoaz0XKtEoPmn1qAl2-Vz7V5UZcsK4MujhrkcXRttuNKii6AC813ApJc5zVjuOaojiVjfPMfIxrQ";
+window.ECO_GCAL = { apiKey: "AIzaSyB83whDOYLuX_-CiIgGTMCNhzGPxwmXSyA" };
+
+// Llave para avisos con la app cerrada (Firebase > Configuración del proyecto > Cloud Messaging > Certificados push web > Par de claves).
+// Pega aquí la clave pública, entre comillas. Ejemplo: window.ECO_VAPID = "BNx...";
+window.ECO_VAPID = "";
