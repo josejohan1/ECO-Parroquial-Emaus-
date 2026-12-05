@@ -502,8 +502,9 @@ go(0);play()})()</script><div class="card" id="hbd" hidden></div><h2 class="sech
 <div class="stat"><b id="s3">0</b><span>avisos litúrgicos</span></div>
 </div>
 
-<details class="fold prep" id="prep"><summary><span><span class="tag">Preparación</span><b>Reuniones de preparación de servidores</b><small id="prsum">9 jueves antes del retiro de servidores</small></span></summary><div class="foldb">
-<div class="days" style="margin-bottom:6px">9 jueves consecutivos antes del retiro de servidores. Puedes cambiar cualquier fecha a mano y anotar el tema y el responsable de cada charla.</div>
+<details class="fold prep" id="prep"><summary><span><span class="tag">Preparación</span><b>Reuniones de preparación de servidores</b><small id="prsum">9 reuniones antes del retiro de servidores</small></span></summary><div class="foldb">
+<div class="fld" style="margin-bottom:10px"><label for="dw"><b>Día de las reuniones</b></label><select id="dw"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option></select><div class="days" id="dwn" style="margin-top:6px">Al cambiar el día, las 9 reuniones y el recibimiento se mueven solos. Las fechas cambiadas a mano se restablecen.</div></div>
+<div class="days" style="margin-bottom:6px" id="prtxt">9 reuniones consecutivas antes del retiro de servidores. Puedes cambiar cualquier fecha a mano y anotar el tema y el responsable de cada charla.</div>
 <ol id="list"></ol></div></details>
 <div class="card r2"><div class="tag">Retiro de servidores</div>
 <div class="big" id="srv"></div><div class="days" id="srvd"></div><div id="srvn"></div></div>
@@ -759,7 +760,7 @@ function _b(){window.ecoBalance()}if(document.readyState==='loading')document.ad
 </script>
 <script>
 (function(){
-var DAY=86400000,ov={},tm={};
+var DAY=86400000,ov={},tm={};window.ECO_DW0=4;var DW0=window.ECO_DW0,dw=DW0,DWP=['domingos','lunes','martes','miércoles','jueves','viernes','sábados'],DWN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];try{var _dw=localStorage.getItem('eco:dw');if(_dw)dw=+_dw}catch(e){}
 var fmt=function(d){return d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 var short=function(d){return d.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})};
 var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
@@ -792,14 +793,15 @@ document.getElementById('retn').innerHTML=notes(d,true)+notes(sat,true)+notes(su
 document.getElementById('srv').textContent=cap(fmt(srv));
 document.getElementById('srvd').textContent=rel(srv,t);
 document.getElementById('srvn').innerHTML=notes(srv,false);
-var rnb=add(sun,4),rnd=ov.rn||rnb;
-document.getElementById('rn').textContent=cap(fmt(rnd));document.getElementById('rnd').textContent=rel(rnd,t)+(ov.rn?' · cambiada a mano':'')+' · jueves después del retiro';
+var rnb=add(sun,dw||7),rnd=ov.rn||rnb;
+document.getElementById('rn').textContent=cap(fmt(rnd));document.getElementById('rnd').textContent=rel(rnd,t)+(ov.rn?' · cambiada a mano':'')+' · '+DWN[dw]+' después del retiro';
 document.getElementById('rnn').innerHTML=notes(rnd,false);
 document.getElementById('rn-d').value=rnd.getFullYear()+'-'+String(rnd.getMonth()+1).padStart(2,'0')+'-'+String(rnd.getDate()).padStart(2,'0');document.getElementById('rn-r').hidden=!ov.rn;
+document.getElementById('dw').value=String(dw);document.getElementById('prsum').textContent='9 '+DWP[dw]+' antes del retiro de servidores';document.getElementById('prtxt').textContent='9 '+DWP[dw]+' consecutivos antes del retiro de servidores. Puedes cambiar cualquier fecha a mano y anotar el tema y el responsable de cada charla.';
 document.getElementById('fsum').textContent='Retiro: '+short(d)+' – '+short(sun)+' '+d.getFullYear()+' · servidores, 9 reuniones y recibimiento';
 document.getElementById('s1').textContent=Math.round((d-t)/DAY);
 var html='',pend=0,ms=[];
-for(var k=1;k<=9;k++){var base=add(srv,-2-7*(9-k)),m=ov[k]||base,past=m<t;if(!past)pend++;
+for(var k=1;k<=9;k++){var base=add(srv,dw-6-7*(9-k)),m=ov[k]||base,past=m<t;if(!past)pend++;
 var L=info(m),hard=L.some(function(z){return z.l===2});if(L.length)cnt++;ms.push({k:k,m:m,L:L});
 var sg='';
 if(hard){var c=[-1,1,-2,2,-3,3].map(function(n){return add(m,n)}).filter(free).slice(0,2);
@@ -887,7 +889,7 @@ if(!T()){sv.textContent='Escribe primero el nombre del retiro.';return}
 if(!cur)return;var l=lsLoad(),o={};Object.keys(ov).forEach(function(k){o[k]=iso(ov[k])});
 var e=null;l.forEach(function(r){if(r.id===curId)e=r});
 if(!e){e={id:String(Date.now())};l.push(e)}
-e.t=T();e.lm=LM();e.d=iso(cur.d);e.ov=o;e.tm=JSON.parse(JSON.stringify(tm));curId=e.id;
+e.t=T();e.lm=LM();e.d=iso(cur.d);e.ov=o;e.dw=dw;e.tm=JSON.parse(JSON.stringify(tm));curId=e.id;
 sv.textContent=lsSave(l)?'Retiro guardado. Ya aparece en la lista de retiros.':'No se pudo guardar en este navegador.';ht();drawSaved()});
 document.getElementById('bnew').addEventListener('click',function(){curId=null;ov={};tm={};document.getElementById('t').value='';document.getElementById('lm').value='';ht();sv.textContent='Retiro nuevo: escribe el nombre, elige la fecha y guarda.';render();showDet()});
 document.getElementById('rback').addEventListener('click',showList);
@@ -895,7 +897,7 @@ document.querySelectorAll('a[data-v="calendario"]').forEach(function(a){a.addEve
 window.addEventListener('hashchange',function(){if((location.hash||'')==='#calendario')showList()});
 document.getElementById('saved').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.getAttribute('data-id'),l=lsLoad();
 if(b.getAttribute('data-op')==='open'){var r=null;l.forEach(function(x){if(x.id===id)r=x});if(!r)return;
-curId=id;document.getElementById('t').value=r.t;document.getElementById('lm').value=r.lm||'';tm=JSON.parse(JSON.stringify(r.tm||{}));ht();document.getElementById('f').value=r.d;ov={};Object.keys(r.ov||{}).forEach(function(k){ov[k]=pd(r.ov[k])});
+curId=id;document.getElementById('t').value=r.t;document.getElementById('lm').value=r.lm||'';tm=JSON.parse(JSON.stringify(r.tm||{}));ht();document.getElementById('f').value=r.d;dw=(r.dw==null?(window.ECO_DW0||4):r.dw);ov={};Object.keys(r.ov||{}).forEach(function(k){ov[k]=pd(r.ov[k])});
 render();sv.textContent='';showDet()}
 else{if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='¿Seguro? Toca otra vez';return}
 l=l.filter(function(x){return x.id!==id});lsSave(l);if(curId===id)curId=null;drawSaved()}});
@@ -908,6 +910,7 @@ else if(b.classList.contains('rst')){delete ov[k]}render()});
 ls.addEventListener('change',function(e){var i=e.target;if(!i.classList.contains('dp')||!i.value)return;var q=i.value.split('-');ov[i.getAttribute('data-k')]=new Date(+q[0],+q[1]-1,+q[2],12);render()});
 document.getElementById('rn-d').addEventListener('change',function(e){var v=e.target.value;if(!v)return;var q=v.split('-');ov.rn=new Date(+q[0],+q[1]-1,+q[2],12);render()});
 document.getElementById('rn-r').addEventListener('click',function(){delete ov.rn;render()});
+document.getElementById('dw').addEventListener('change',function(e){var v=+e.target.value;if(!(v>=1&&v<=5))return;dw=v;ov={};try{localStorage.setItem('eco:dw',String(dw))}catch(x){}render()});
 var FD=document.getElementById('fechas');try{FD.open=localStorage.getItem('eco:fechas-open')==='1'}catch(e){}
 var PP=document.getElementById('prep');try{PP.open=localStorage.getItem('eco:prep-open')==='1'}catch(e){}
 PP.addEventListener('toggle',function(){try{localStorage.setItem('eco:prep-open',PP.open?'1':'0')}catch(e){}});
@@ -1375,8 +1378,8 @@ function sst(m){$('sst').textContent=m||''}
 function sShow(mode){$('smain').hidden=mode!=='list';$('sform').hidden=mode!=='form';window.scrollTo(0,0)}
 function sSorted(R){return R.servers.slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')})}
 function sCurRet(){return sRets().filter(function(r){return r.id===sSel})[0]||null}
-function sSlots(rt){var out=[];if(!rt)return out;var f=pd(rt.d),srv=addD(f,-6);
-for(var k=1;k<=9;k++){var base=addD(srv,-2-7*(9-k)),ds=(rt.ov&&rt.ov[k])||iso(base),z=(rt.tm&&rt.tm[k])||{};out.push({slot:'p'+k,kind:'prep',n:k,date:ds,tema:z.t||'',resp:z.r||''})}
+function sSlots(rt){var out=[];if(!rt)return out;var f=pd(rt.d),srv=addD(f,-6),w=(rt.dw==null?(window.ECO_DW0||4):rt.dw);
+for(var k=1;k<=9;k++){var base=addD(srv,w-6-7*(9-k)),ds=(rt.ov&&rt.ov[k])||iso(base),z=(rt.tm&&rt.tm[k])||{};out.push({slot:'p'+k,kind:'prep',n:k,date:ds,tema:z.t||'',resp:z.r||''})}
 out.push({slot:'srv',kind:'srv',n:0,date:iso(srv),tema:'',resp:''});return out}
 function sSlotOf(rt,slot){return sSlots(rt).filter(function(x){return x.slot===slot})[0]||null}
 function sEff(R,r){var s=r.slot?sSlotOf(sCurRet(),r.slot):null;return{date:s?s.date:r.date,tema:s?s.tema:(r.tema||''),resp:s?s.resp:'',kind:s?s.kind:r.kind,n:s?s.n:0,other:r.other||''}}
@@ -1962,11 +1965,11 @@ put(R(-46),'Miércoles de Ceniza','fi','Ayuno y abstinencia');put(R(-3),'Jueves 
 put(R(50),'María, Madre de la Iglesia','fi');put(R(68),'Sagrado Corazón de Jesús','fi');put(R(69),'Inmaculado Corazón de María','fi');
 LITC[y]=M;return M}
 function gRet(){var l=[];try{l=JSON.parse(localStorage.getItem('emaus:retiros')||'[]')}catch(e){}var out=[];
-(Array.isArray(l)?l:[]).forEach(function(r){if(!r||!r.d)return;var d=pd(r.d),srv=addD(d,-6),ov=r.ov||{},tm=r.tm||{},nm=r.t||'sin nombre';
+(Array.isArray(l)?l:[]).forEach(function(r){if(!r||!r.d)return;var d=pd(r.d),srv=addD(d,-6),w=(r.dw==null?(window.ECO_DW0||4):r.dw),ov=r.ov||{},tm=r.tm||{},nm=r.t||'sin nombre';
 out.push({date:r.d,end:iso(addD(d,2)),t:'Retiro de Emaús: '+nm,c:'re',key:'ret-'+r.id});
 out.push({date:iso(srv),t:'Retiro de servidores: '+nm,c:'re',key:'srv-'+r.id});
-out.push({date:ov.rn||iso(addD(d,6)),t:'Recibimiento de los nuevos hermanos: '+nm,c:'re',key:'rec-'+r.id});
-for(var k=1;k<=9;k++){var dd=ov[k]||iso(addD(srv,-2-7*(9-k))),te=(tm[k]||{}).t;out.push({date:dd,t:'Reunión de preparación '+k+' de 9'+(te?': '+te:''),c:'re',key:'prep-'+r.id+'-'+k,note:nm})}});
+out.push({date:ov.rn||iso(addD(d,((w-5+7)%7)||7)),t:'Recibimiento de los nuevos hermanos: '+nm,c:'re',key:'rec-'+r.id});
+for(var k=1;k<=9;k++){var dd=ov[k]||iso(addD(srv,w-6-7*(9-k))),te=(tm[k]||{}).t;out.push({date:dd,t:'Reunión de preparación '+k+' de 9'+(te?': '+te:''),c:'re',key:'prep-'+r.id+'-'+k,note:nm})}});
 return out}
 function occ(a,from,to,all){var r=[],ex=all?[]:(a.ex||[]);
 if(!a.rep||a.rep==='none'){if(a.date>=from&&a.date<=to&&ex.indexOf(a.date)<0)r.push(a.date);return r}
