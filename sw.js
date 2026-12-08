@@ -1,28 +1,10 @@
-/* Service worker: guarda la app y las librerías para que funcione sin internet */
-const CACHE = 'magnificat-v10';
-const CORE = ['./', './index.html', './shim.js', './firebase-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
-const LIBS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'
-];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(LIBS.map(u => fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {}))))));
-  self.skipWaiting();
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const same = url.origin === self.location.origin;
-  const lib = /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(url.host) || (url.host === 'www.gstatic.com' && url.pathname.indexOf('/firebasejs/') === 0);
-  if (!same && !lib) return;
-  if (same && (req.mode === 'navigate' || /\.(html|js|json)$/.test(url.pathname))) {
-    // la página: primero la red (para recibir actualizaciones), si no hay red, la copia guardada
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
-    return;
-  }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })));
-});
+var C='emaus-v137',F=['./','index.html','h.html','m.html','slide1.jpg','slide2.jpg','slide3.jpg','slide4.jpg','slide5.jpg','slide6.jpg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x.indexOf('emaus-')===0}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
+self.addEventListener('fetch',function(e){var r=e.request,u=new URL(r.url);
+if(r.method==='POST'&&u.origin===location.origin&&u.pathname.slice(-12)==='share-target'){e.respondWith((async function(){try{var fd=await r.formData(),fs=fd.getAll('contacts'),t=[];for(var i=0;i<fs.length;i++){if(fs[i]&&fs[i].text)t.push(await fs[i].text())}var c=await caches.open('eco-share');await c.put('shared-contacts',new Response(JSON.stringify(t)))}catch(x){}return Response.redirect(new URL('index.html?share=1',self.registration.scope).href,303)})());return}
+if(r.method!=='GET')return;if(u.origin!==location.origin)return;
+if(u.pathname.slice(-18)==='firebase-config.js'){e.respondWith(fetch(r).catch(function(){return caches.match(r)}));return}
+e.respondWith(caches.match(r,{ignoreSearch:u.search==='?share=1'||u.search.indexOf('?servidor=')===0}).then(function(x){return x||fetch(r)}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){return l.length?l[0].focus():self.clients.openWindow('./')}))});
+self.addEventListener('push',function(e){var j={};try{j=e.data?e.data.json():{}}catch(x){}var d=j.data||j.notification||j;var t=d.title||'ECO Emaús',o={body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'eco-aviso'};e.waitUntil(self.registration.showNotification(t,o))});
